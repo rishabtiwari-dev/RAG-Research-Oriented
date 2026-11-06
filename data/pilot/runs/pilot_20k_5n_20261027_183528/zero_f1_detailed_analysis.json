@@ -1,0 +1,979 @@
+{
+  "Q17": {
+    "manifest_idx": 17,
+    "query_id": "5a7a15d35542996a35c170c4",
+    "question": "In what city does a Christian minister who won the singles title with Jan Kodes in the 1970 French Open currently reside?",
+    "question_type": "bridge",
+    "hops": 2,
+    "gold_answer": "Perth, Western Australia",
+    "gold_evidence": [
+      {
+        "evidence_id": "5a7a15d35542996a35c170c4_e00",
+        "document_id": "doc_1970_French_Open",
+        "doc_title": "1970 French Open",
+        "sentence_id": 2,
+        "sentence_text": "Jan Kodeš and Margaret Court won the singles titles."
+      },
+      {
+        "evidence_id": "5a7a15d35542996a35c170c4_e01",
+        "document_id": "doc_Margaret_Court",
+        "doc_title": "Margaret Court",
+        "sentence_id": 1,
+        "sentence_text": "She is currently a Christian minister in Perth, Western Australia."
+      }
+    ],
+    "is_valid_pair": true,
+    "status": "SUCCESS",
+    "no_ce_em": 0.0,
+    "no_ce_f1": 0.0,
+    "ce_em": 0.0,
+    "ce_f1": 0.0,
+    "delta_f1": 0.0,
+    "coverage_pool": {
+      "query_id": "5a7a15d35542996a35c170c4",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7a15d35542996a35c170c4_e00": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_1970_French_Open_c000": 1,
+          "doc_Kim_Warwick_c001": 0,
+          "doc_Marc_Rosset_c002": 0,
+          "doc_Richard_Gasquet_c003": 0,
+          "doc_Martin_Legner_c004": 0,
+          "doc_Fiorella_Bonicelli_c005": 0,
+          "doc_Dinara_Safina_career_statistics_c006": 0,
+          "doc_Francesca_Schiavone_c007": 0,
+          "doc_1972_French_Open_Mens_Singles_c008": 0,
+          "doc_Fabio_Fognini_c009": 0,
+          "doc_Lucie_Šafářová_c010": 0,
+          "doc_Ana_Ivanovic_career_statistics_c011": 0,
+          "doc_2009_Roger_Federer_tennis_season_c012": 0,
+          "doc_Lucie_Hradecká_c013": 0,
+          "doc_František_Čermák_c014": 0,
+          "doc_Ocean_City_Open_c015": 0,
+          "doc_Ernests_Gulbis_c016": 0,
+          "doc_Samantha_Stosur_career_statistics_c017": 0,
+          "doc_Yevgeny_Kafelnikov_c018": 0,
+          "doc_Petra_Kvitová_career_statistics_c019": 0
+        }
+      }
+    },
+    "no_ce_top5_docs": [
+      "doc_1970_French_Open_c000",
+      "doc_Kim_Warwick_c001",
+      "doc_Marc_Rosset_c002",
+      "doc_Richard_Gasquet_c003",
+      "doc_Martin_Legner_c004"
+    ],
+    "no_ce_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_ce_coverage": {
+      "query_id": "5a7a15d35542996a35c170c4",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7a15d35542996a35c170c4_e00": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_1970_French_Open_c000": 1,
+          "doc_Kim_Warwick_c001": 0,
+          "doc_Marc_Rosset_c002": 0,
+          "doc_Richard_Gasquet_c003": 0,
+          "doc_Martin_Legner_c004": 0
+        }
+      }
+    },
+    "no_ce_gen_answer": "Unanswerable",
+    "no_ce_raw_response": "Unanswerable",
+    "no_ce_tokens": {
+      "prompt": 981,
+      "completion": 3,
+      "total": 1104
+    },
+    "ce_top5_docs": [
+      "doc_1970_French_Open_c000",
+      "doc_Kim_Warwick_c001",
+      "doc_1972_French_Open_Mens_Singles_c008",
+      "doc_Marc_Rosset_c002",
+      "doc_Fiorella_Bonicelli_c005"
+    ],
+    "ce_orig_ranks": [
+      1,
+      2,
+      9,
+      3,
+      6
+    ],
+    "ce_reranked_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ce_coverage": {
+      "query_id": "5a7a15d35542996a35c170c4",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7a15d35542996a35c170c4_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7a15d35542996a35c170c4_e00": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_1970_French_Open_c000": 1,
+          "doc_Kim_Warwick_c001": 0,
+          "doc_1972_French_Open_Mens_Singles_c008": 0,
+          "doc_Marc_Rosset_c002": 0,
+          "doc_Fiorella_Bonicelli_c005": 0
+        }
+      }
+    },
+    "ce_gen_answer": "Unanswerable",
+    "ce_raw_response": "Unanswerable",
+    "ce_tokens": {
+      "prompt": 809,
+      "completion": 3,
+      "total": 932
+    }
+  },
+  "Q18": {
+    "manifest_idx": 18,
+    "query_id": "5a7b1023554299042af8f6c2",
+    "question": "Which movie did Disney produce first,  The Many Adventures of Winnie the Pooh or Ride a Wild Pony?",
+    "question_type": "comparison",
+    "hops": 2,
+    "gold_answer": "Ride a Wild Pony",
+    "gold_evidence": [
+      {
+        "evidence_id": "5a7b1023554299042af8f6c2_e00",
+        "document_id": "doc_Ride_a_Wild_Pony",
+        "doc_title": "Ride a Wild Pony",
+        "sentence_id": 0,
+        "sentence_text": "Ride a Wild Pony is a 1975 American-Australian family adventure film produced by Walt Disney Productions, directed by Don Chaffey and based on the novel \"A Sporting Proposition\" by James Aldridge."
+      },
+      {
+        "evidence_id": "5a7b1023554299042af8f6c2_e01",
+        "document_id": "doc_The_Many_Adventures_of_Winnie_the_Pooh",
+        "doc_title": "The Many Adventures of Winnie the Pooh",
+        "sentence_id": 0,
+        "sentence_text": "The Many Adventures of Winnie the Pooh is a 1977 American animated film produced by Walt Disney Productions and distributed by Buena Vista Distribution."
+      }
+    ],
+    "is_valid_pair": true,
+    "status": "SUCCESS",
+    "no_ce_em": 0.0,
+    "no_ce_f1": 0.0,
+    "ce_em": 1.0,
+    "ce_f1": 1.0,
+    "delta_f1": 1.0,
+    "coverage_pool": {
+      "query_id": "5a7b1023554299042af8f6c2",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 1.0,
+      "matched_evidence_ids": [
+        "5a7b1023554299042af8f6c2_e00",
+        "5a7b1023554299042af8f6c2_e01"
+      ],
+      "unmatched_evidence_ids": [],
+      "evidence_to_ranks": {
+        "5a7b1023554299042af8f6c2_e00": [
+          14
+        ],
+        "5a7b1023554299042af8f6c2_e01": [
+          5
+        ]
+      },
+      "is_complete": true,
+      "is_zero": false,
+      "is_partial": false,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_The_Wonderful_Thing_About_Tiggers_c000": 0,
+          "doc_The_Rain_Rain_Rain_Came_Down_Down_Down_c001": 0,
+          "doc_Heffalumps_and_Woozles_c002": 0,
+          "doc_A_Valentine_for_You_c003": 0,
+          "doc_The_Many_Adventures_of_Winnie_the_Pooh_c004": 1,
+          "doc_Springtime_with_Roo_c005": 0,
+          "doc_Winnie_the_Pooh_and_the_Blustery_Day_c006": 0,
+          "doc_Little_Black_Rain_Cloud_c007": 0,
+          "doc_Hip_Hip_Pooh_Ray_c008": 0,
+          "doc_Winnie_the_Pooh_song_c009": 0,
+          "doc_Dan_Crow_musician_c010": 0,
+          "doc_Buddy_Baker_composer_c011": 0,
+          "doc_Winnie_the_Pooh_2011_film_c012": 0,
+          "doc_Ride_a_Wild_Pony_c013": 1,
+          "doc_Up_Down_and_Touch_the_Ground_c014": 0,
+          "doc_Disneys_Adventures_of_the_Gummi_Bears_c015": 0,
+          "doc_A_Rather_Blustery_Day_c016": 0,
+          "doc_Mr_Toads_Wild_Ride_c017": 0,
+          "doc_Christopher_Robin_c018": 0,
+          "doc_When_We_Were_Very_Young_c019": 0
+        }
+      }
+    },
+    "no_ce_top5_docs": [
+      "doc_The_Wonderful_Thing_About_Tiggers_c000",
+      "doc_The_Rain_Rain_Rain_Came_Down_Down_Down_c001",
+      "doc_Heffalumps_and_Woozles_c002",
+      "doc_A_Valentine_for_You_c003",
+      "doc_The_Many_Adventures_of_Winnie_the_Pooh_c004"
+    ],
+    "no_ce_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_ce_coverage": {
+      "query_id": "5a7b1023554299042af8f6c2",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7b1023554299042af8f6c2_e01"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7b1023554299042af8f6c2_e00"
+      ],
+      "evidence_to_ranks": {
+        "5a7b1023554299042af8f6c2_e01": [
+          5
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_The_Wonderful_Thing_About_Tiggers_c000": 0,
+          "doc_The_Rain_Rain_Rain_Came_Down_Down_Down_c001": 0,
+          "doc_Heffalumps_and_Woozles_c002": 0,
+          "doc_A_Valentine_for_You_c003": 0,
+          "doc_The_Many_Adventures_of_Winnie_the_Pooh_c004": 1
+        }
+      }
+    },
+    "no_ce_gen_answer": "Unanswerable",
+    "no_ce_raw_response": "Unanswerable",
+    "no_ce_tokens": {
+      "prompt": 873,
+      "completion": 3,
+      "total": 997
+    },
+    "ce_top5_docs": [
+      "doc_The_Many_Adventures_of_Winnie_the_Pooh_c004",
+      "doc_Ride_a_Wild_Pony_c013",
+      "doc_Winnie_the_Pooh_and_the_Blustery_Day_c006",
+      "doc_Winnie_the_Pooh_2011_film_c012",
+      "doc_Disneys_Adventures_of_the_Gummi_Bears_c015"
+    ],
+    "ce_orig_ranks": [
+      5,
+      14,
+      7,
+      13,
+      16
+    ],
+    "ce_reranked_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ce_coverage": {
+      "query_id": "5a7b1023554299042af8f6c2",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 1.0,
+      "matched_evidence_ids": [
+        "5a7b1023554299042af8f6c2_e00",
+        "5a7b1023554299042af8f6c2_e01"
+      ],
+      "unmatched_evidence_ids": [],
+      "evidence_to_ranks": {
+        "5a7b1023554299042af8f6c2_e00": [
+          2
+        ],
+        "5a7b1023554299042af8f6c2_e01": [
+          1
+        ]
+      },
+      "is_complete": true,
+      "is_zero": false,
+      "is_partial": false,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_The_Many_Adventures_of_Winnie_the_Pooh_c004": 1,
+          "doc_Ride_a_Wild_Pony_c013": 1,
+          "doc_Winnie_the_Pooh_and_the_Blustery_Day_c006": 0,
+          "doc_Winnie_the_Pooh_2011_film_c012": 0,
+          "doc_Disneys_Adventures_of_the_Gummi_Bears_c015": 0
+        }
+      }
+    },
+    "ce_gen_answer": "Ride a Wild Pony",
+    "ce_raw_response": "Ride a Wild Pony",
+    "ce_tokens": {
+      "prompt": 1058,
+      "completion": 4,
+      "total": 1178
+    }
+  },
+  "Q19": {
+    "manifest_idx": 19,
+    "query_id": "5a7b78c35542997c3ec971a9",
+    "question": "What year was the voice actress of an animated television series premiered on Cartoon Network born?",
+    "question_type": "bridge",
+    "hops": 4,
+    "gold_answer": "1967",
+    "gold_evidence": [
+      {
+        "evidence_id": "5a7b78c35542997c3ec971a9_e00",
+        "document_id": "doc_Lara_Jill_Miller",
+        "doc_title": "Lara Jill Miller",
+        "sentence_id": 0,
+        "sentence_text": "Lara Jill Miller (born April 20, 1967) is an American actress and voice actress."
+      },
+      {
+        "evidence_id": "5a7b78c35542997c3ec971a9_e01",
+        "document_id": "doc_Lara_Jill_Miller",
+        "doc_title": "Lara Jill Miller",
+        "sentence_id": 5,
+        "sentence_text": "In cartoons, she voices the title characters in \"Clifford's Puppy Days\", \"The Life and Times of Juniper Lee\" and \"Henry Hugglemonster\"."
+      },
+      {
+        "evidence_id": "5a7b78c35542997c3ec971a9_e02",
+        "document_id": "doc_The_Life_and_Times_of_Juniper_Lee",
+        "doc_title": "The Life and Times of Juniper Lee",
+        "sentence_id": 0,
+        "sentence_text": "The Life and Times of Juniper Lee is an American animated television series, created by former MTV reality star Judd Winick for Cartoon Network."
+      },
+      {
+        "evidence_id": "5a7b78c35542997c3ec971a9_e03",
+        "document_id": "doc_The_Life_and_Times_of_Juniper_Lee",
+        "doc_title": "The Life and Times of Juniper Lee",
+        "sentence_id": 2,
+        "sentence_text": "It premiered on Cartoon Network on May 30, 2005, and ended its run on April 9, 2007."
+      }
+    ],
+    "is_valid_pair": false,
+    "status": "QUOTA_EXHAUSTED",
+    "no_ce_em": null,
+    "no_ce_f1": null,
+    "ce_em": null,
+    "ce_f1": null,
+    "delta_f1": null,
+    "coverage_pool": {
+      "query_id": "5a7b78c35542997c3ec971a9",
+      "total_required_evidence": 4,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e02",
+        "5a7b78c35542997c3ec971a9_e03"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e00",
+        "5a7b78c35542997c3ec971a9_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7b78c35542997c3ec971a9_e02": [
+          4
+        ],
+        "5a7b78c35542997c3ec971a9_e03": [
+          4
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Sheep_in_the_Big_City_c000": 0,
+          "doc_List_of_Johnny_Bravo_episodes_c001": 0,
+          "doc_Cory_Doran_c002": 0,
+          "doc_The_Life_and_Times_of_Juniper_Lee_c003": 2,
+          "doc_Generator_Rex_c004": 0,
+          "doc_Aimee_Carrero_c005": 0,
+          "doc_List_of_Dexters_Laboratory_episodes_c006": 0,
+          "doc_6teen_c007": 0,
+          "doc_Out_of_Jimmys_Head_c008": 0,
+          "doc_Kyle_Carrozza_c009": 0,
+          "doc_Johnny_Test_season_6_c010": 0,
+          "doc_Krypto_the_Superdog_c011": 0,
+          "doc_Samurai_Jack_The_Shadow_of_Aku_c012": 0,
+          "doc_Right_Now_Kapow_c013": 0,
+          "doc_Whatever_Happened_to_Robot_Jones_c014": 0,
+          "doc_Justin_Roiland_c015": 0,
+          "doc_Titan_Maximum_c016": 0,
+          "doc_The_Moxy_Show_c017": 0,
+          "doc_Storm_Hawks_c018": 0,
+          "doc_Teen_Titans_Trouble_in_Tokyo_c019": 0
+        }
+      }
+    },
+    "no_ce_top5_docs": [
+      "doc_Sheep_in_the_Big_City_c000",
+      "doc_List_of_Johnny_Bravo_episodes_c001",
+      "doc_Cory_Doran_c002",
+      "doc_The_Life_and_Times_of_Juniper_Lee_c003",
+      "doc_Generator_Rex_c004"
+    ],
+    "no_ce_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_ce_coverage": {
+      "query_id": "5a7b78c35542997c3ec971a9",
+      "total_required_evidence": 4,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e02",
+        "5a7b78c35542997c3ec971a9_e03"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e00",
+        "5a7b78c35542997c3ec971a9_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7b78c35542997c3ec971a9_e02": [
+          4
+        ],
+        "5a7b78c35542997c3ec971a9_e03": [
+          4
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Sheep_in_the_Big_City_c000": 0,
+          "doc_List_of_Johnny_Bravo_episodes_c001": 0,
+          "doc_Cory_Doran_c002": 0,
+          "doc_The_Life_and_Times_of_Juniper_Lee_c003": 2,
+          "doc_Generator_Rex_c004": 0
+        }
+      }
+    },
+    "no_ce_gen_answer": "Unanswerable",
+    "no_ce_raw_response": "Unanswerable",
+    "no_ce_tokens": {
+      "prompt": 647,
+      "completion": 3,
+      "total": 768
+    },
+    "ce_top5_docs": [
+      "doc_List_of_Dexters_Laboratory_episodes_c006",
+      "doc_Aimee_Carrero_c005",
+      "doc_Cory_Doran_c002",
+      "doc_List_of_Johnny_Bravo_episodes_c001",
+      "doc_The_Life_and_Times_of_Juniper_Lee_c003"
+    ],
+    "ce_orig_ranks": [
+      7,
+      6,
+      3,
+      2,
+      4
+    ],
+    "ce_reranked_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ce_coverage": {
+      "query_id": "5a7b78c35542997c3ec971a9",
+      "total_required_evidence": 4,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e02",
+        "5a7b78c35542997c3ec971a9_e03"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e00",
+        "5a7b78c35542997c3ec971a9_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7b78c35542997c3ec971a9_e02": [
+          5
+        ],
+        "5a7b78c35542997c3ec971a9_e03": [
+          5
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_List_of_Dexters_Laboratory_episodes_c006": 0,
+          "doc_Aimee_Carrero_c005": 0,
+          "doc_Cory_Doran_c002": 0,
+          "doc_List_of_Johnny_Bravo_episodes_c001": 0,
+          "doc_The_Life_and_Times_of_Juniper_Lee_c003": 2
+        }
+      }
+    },
+    "ce_gen_answer": "",
+    "ce_raw_response": "",
+    "ce_tokens": {
+      "prompt": null,
+      "completion": null,
+      "total": null
+    }
+  },
+  "Q20": {
+    "manifest_idx": 20,
+    "query_id": "5a7c084d5542997c3ec972c8",
+    "question": "Syracuse Orange men's basketball team was part of a conference that participated in how many total sports?",
+    "question_type": "bridge",
+    "hops": 2,
+    "gold_answer": "24",
+    "gold_evidence": [
+      {
+        "evidence_id": "5a7c084d5542997c3ec972c8_e00",
+        "document_id": "doc_201112_Syracuse_Orange_mens_basketball_team",
+        "doc_title": "2011–12 Syracuse Orange men's basketball team",
+        "sentence_id": 2,
+        "sentence_text": "The team played its home games at the Carrier Dome in Syracuse, New York and is a member of the Big East Conference."
+      },
+      {
+        "evidence_id": "5a7c084d5542997c3ec972c8_e01",
+        "document_id": "doc_Big_East_Conference_19792013",
+        "doc_title": "Big East Conference (1979–2013)",
+        "sentence_id": 1,
+        "sentence_text": "The conference's members participated in 24 NCAA sports."
+      }
+    ],
+    "is_valid_pair": true,
+    "status": "SUCCESS",
+    "no_ce_em": 0.0,
+    "no_ce_f1": 0.0,
+    "ce_em": 0.0,
+    "ce_f1": 0.0,
+    "delta_f1": 0.0,
+    "coverage_pool": {
+      "query_id": "5a7c084d5542997c3ec972c8",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7c084d5542997c3ec972c8_e00": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_201112_Syracuse_Orange_mens_basketball_team_c000": 1,
+          "doc_ConnecticutSyracuse_mens_basketball_rivalry_c001": 0,
+          "doc_Carrier_Dome_c002": 0,
+          "doc_Syracuse_Orange_mens_basketball_c003": 0,
+          "doc_201011_Syracuse_Orange_mens_basketball_team_c004": 0,
+          "doc_Pete_MacRae_c005": 0,
+          "doc_201314_Syracuse_Orange_mens_basketball_team_c006": 0,
+          "doc_201516_Syracuse_Orange_mens_basketball_team_c007": 0,
+          "doc_200405_Syracuse_Orange_mens_basketball_team_c008": 0,
+          "doc_Vermont_Catamounts_mens_basketball_c009": 0,
+          "doc_Divya_Singh_c010": 0,
+          "doc_Manley_Field_House_c011": 0,
+          "doc_Tyler_Ulis_c012": 0,
+          "doc_Hampton_Pirates_mens_basketball_c013": 0,
+          "doc_201718_Seton_Hall_Pirates_mens_basketball_team_c014": 0,
+          "doc_Frank_Martin_basketball_c015": 0,
+          "doc_Marc_Guley_c016": 0,
+          "doc_Oklahoma_Sooners_mens_basketball_c017": 0,
+          "doc_200001_UCLA_Bruins_mens_basketball_team_c018": 0,
+          "doc_Esporte_Clube_Pinheiros_basketball_c019": 0
+        }
+      }
+    },
+    "no_ce_top5_docs": [
+      "doc_201112_Syracuse_Orange_mens_basketball_team_c000",
+      "doc_ConnecticutSyracuse_mens_basketball_rivalry_c001",
+      "doc_Carrier_Dome_c002",
+      "doc_Syracuse_Orange_mens_basketball_c003",
+      "doc_201011_Syracuse_Orange_mens_basketball_team_c004"
+    ],
+    "no_ce_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_ce_coverage": {
+      "query_id": "5a7c084d5542997c3ec972c8",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7c084d5542997c3ec972c8_e00": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_201112_Syracuse_Orange_mens_basketball_team_c000": 1,
+          "doc_ConnecticutSyracuse_mens_basketball_rivalry_c001": 0,
+          "doc_Carrier_Dome_c002": 0,
+          "doc_Syracuse_Orange_mens_basketball_c003": 0,
+          "doc_201011_Syracuse_Orange_mens_basketball_team_c004": 0
+        }
+      }
+    },
+    "no_ce_gen_answer": "Unanswerable",
+    "no_ce_raw_response": "Unanswerable",
+    "no_ce_tokens": {
+      "prompt": 792,
+      "completion": 3,
+      "total": 913
+    },
+    "ce_top5_docs": [
+      "doc_Syracuse_Orange_mens_basketball_c003",
+      "doc_201011_Syracuse_Orange_mens_basketball_team_c004",
+      "doc_201516_Syracuse_Orange_mens_basketball_team_c007",
+      "doc_201112_Syracuse_Orange_mens_basketball_team_c000",
+      "doc_201314_Syracuse_Orange_mens_basketball_team_c006"
+    ],
+    "ce_orig_ranks": [
+      4,
+      5,
+      8,
+      1,
+      7
+    ],
+    "ce_reranked_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ce_coverage": {
+      "query_id": "5a7c084d5542997c3ec972c8",
+      "total_required_evidence": 2,
+      "matched_required_evidence": 1,
+      "achieved_coverage": 0.5,
+      "matched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e00"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e01"
+      ],
+      "evidence_to_ranks": {
+        "5a7c084d5542997c3ec972c8_e00": [
+          4
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Syracuse_Orange_mens_basketball_c003": 0,
+          "doc_201011_Syracuse_Orange_mens_basketball_team_c004": 0,
+          "doc_201516_Syracuse_Orange_mens_basketball_team_c007": 0,
+          "doc_201112_Syracuse_Orange_mens_basketball_team_c000": 1,
+          "doc_201314_Syracuse_Orange_mens_basketball_team_c006": 0
+        }
+      }
+    },
+    "ce_gen_answer": "Unanswerable",
+    "ce_raw_response": "Unanswerable",
+    "ce_tokens": {
+      "prompt": 955,
+      "completion": 3,
+      "total": 1076
+    }
+  },
+  "Q22": {
+    "manifest_idx": 22,
+    "query_id": "5a7d26bd554299452d57bb28",
+    "question": "Who was born earlier, Johnny Lujack or Jim Kelly?",
+    "question_type": "bridge",
+    "hops": 3,
+    "gold_answer": "Jim Kelly",
+    "gold_evidence": [
+      {
+        "evidence_id": "5a7d26bd554299452d57bb28_e00",
+        "document_id": "doc_Johnny_Lujack",
+        "doc_title": "Johnny Lujack",
+        "sentence_id": 0,
+        "sentence_text": "John Christopher Lujack Jr. (pronounced Lu' jack; born January 4, 1925) is a former American football quarterback and 1947 Heisman Trophy winner."
+      },
+      {
+        "evidence_id": "5a7d26bd554299452d57bb28_e01",
+        "document_id": "doc_Johnny_Lujack",
+        "doc_title": "Johnny Lujack",
+        "sentence_id": 3,
+        "sentence_text": "Others include Pro Football Hall of Fame members Johnny Unitas, Joe Namath, Dan Marino, Jim Kelly, Joe Montana and George Blanda."
+      },
+      {
+        "evidence_id": "5a7d26bd554299452d57bb28_e02",
+        "document_id": "doc_Jim_Kelly",
+        "doc_title": "Jim Kelly",
+        "sentence_id": 0,
+        "sentence_text": "James Edward Kelly (born February 14, 1960) is a former American football quarterback who played in the National Football League (NFL) for eleven seasons and spent the entirety of his NFL career with the Buffalo Bills."
+      }
+    ],
+    "is_valid_pair": true,
+    "status": "SUCCESS",
+    "no_ce_em": 0.0,
+    "no_ce_f1": 0.0,
+    "ce_em": 0.0,
+    "ce_f1": 0.0,
+    "delta_f1": 0.0,
+    "coverage_pool": {
+      "query_id": "5a7d26bd554299452d57bb28",
+      "total_required_evidence": 3,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.666667,
+      "matched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e00",
+        "5a7d26bd554299452d57bb28_e01"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e02"
+      ],
+      "evidence_to_ranks": {
+        "5a7d26bd554299452d57bb28_e00": [
+          1
+        ],
+        "5a7d26bd554299452d57bb28_e01": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Johnny_Lujack_c000": 2,
+          "doc_One_Down_Two_to_Go_film_c001": 0,
+          "doc_Jim_Kelly_Peak_c002": 0,
+          "doc_Jim_Kelly_author_c003": 0,
+          "doc_List_of_ESPN_National_Hockey_Night_personalities_c004": 0,
+          "doc_Hot_Potato_1976_film_c005": 0,
+          "doc_Jim_Kelly_martial_artist_c006": 0,
+          "doc_Morgans_Ferry_c007": 0,
+          "doc_Johnny_John_Farnham_album_c008": 0,
+          "doc_Leonard_Hofstadter_c009": 0,
+          "doc_List_of_Oregon_Ducks_head_football_coaches_c010": 0,
+          "doc_The_History_of_Sex_c011": 0,
+          "doc_Tori_Kelly_c012": 0,
+          "doc_Shes_Got_That_Vibe_c013": 0,
+          "doc_Elaine_Duke_c014": 0,
+          "doc_1891_Cincinnati_Kellys_Killers_season_c015": 0,
+          "doc_Melinda_film_c016": 0,
+          "doc_Carnac_the_Magnificent_c017": 0,
+          "doc_John_Twomey_musician_c018": 0,
+          "doc_Brodie_ski_area_c019": 0
+        }
+      }
+    },
+    "no_ce_top5_docs": [
+      "doc_Johnny_Lujack_c000",
+      "doc_One_Down_Two_to_Go_film_c001",
+      "doc_Jim_Kelly_Peak_c002",
+      "doc_Jim_Kelly_author_c003",
+      "doc_List_of_ESPN_National_Hockey_Night_personalities_c004"
+    ],
+    "no_ce_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_ce_coverage": {
+      "query_id": "5a7d26bd554299452d57bb28",
+      "total_required_evidence": 3,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.666667,
+      "matched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e00",
+        "5a7d26bd554299452d57bb28_e01"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e02"
+      ],
+      "evidence_to_ranks": {
+        "5a7d26bd554299452d57bb28_e00": [
+          1
+        ],
+        "5a7d26bd554299452d57bb28_e01": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Johnny_Lujack_c000": 2,
+          "doc_One_Down_Two_to_Go_film_c001": 0,
+          "doc_Jim_Kelly_Peak_c002": 0,
+          "doc_Jim_Kelly_author_c003": 0,
+          "doc_List_of_ESPN_National_Hockey_Night_personalities_c004": 0
+        }
+      }
+    },
+    "no_ce_gen_answer": "Unanswerable",
+    "no_ce_raw_response": "Unanswerable",
+    "no_ce_tokens": {
+      "prompt": 539,
+      "completion": 3,
+      "total": 660
+    },
+    "ce_top5_docs": [
+      "doc_Johnny_Lujack_c000",
+      "doc_Jim_Kelly_martial_artist_c006",
+      "doc_Jim_Kelly_author_c003",
+      "doc_Jim_Kelly_Peak_c002",
+      "doc_One_Down_Two_to_Go_film_c001"
+    ],
+    "ce_orig_ranks": [
+      1,
+      7,
+      4,
+      3,
+      2
+    ],
+    "ce_reranked_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ce_coverage": {
+      "query_id": "5a7d26bd554299452d57bb28",
+      "total_required_evidence": 3,
+      "matched_required_evidence": 2,
+      "achieved_coverage": 0.666667,
+      "matched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e00",
+        "5a7d26bd554299452d57bb28_e01"
+      ],
+      "unmatched_evidence_ids": [
+        "5a7d26bd554299452d57bb28_e02"
+      ],
+      "evidence_to_ranks": {
+        "5a7d26bd554299452d57bb28_e00": [
+          1
+        ],
+        "5a7d26bd554299452d57bb28_e01": [
+          1
+        ]
+      },
+      "is_complete": false,
+      "is_zero": false,
+      "is_partial": true,
+      "diagnostics": {
+        "duplicate_match_occurrences": 0,
+        "candidate_match_counts": {
+          "doc_Johnny_Lujack_c000": 2,
+          "doc_Jim_Kelly_martial_artist_c006": 0,
+          "doc_Jim_Kelly_author_c003": 0,
+          "doc_Jim_Kelly_Peak_c002": 0,
+          "doc_One_Down_Two_to_Go_film_c001": 0
+        }
+      }
+    },
+    "ce_gen_answer": "Johnny",
+    "ce_raw_response": "Johnny",
+    "ce_tokens": {
+      "prompt": 604,
+      "completion": 1,
+      "total": 728
+    }
+  }
+}

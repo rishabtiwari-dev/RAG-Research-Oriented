@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Generation Telemetry, Reasoning Overhead, and Truncation Forensics.} Comparison between the Exploratory Pilot ($N = 50$ pairs, $100$ branches) and the Confirmatory Evaluation ($N = 1{,}700$ pairs, $3{,}400$ branches). Both protocols use the Google Gemini Flash thinking model (\texttt{gemini-2.5-flash} API tier at \$0.075 input and \$0.30 output-plus-thinking per $1\text{M}$ tokens, recorded under the harness configuration identifier \texttt{gemini-3.8-flash} in \texttt{run\_config.json}, \texttt{evaluation\_records.jsonl}, and the frozen SHA-256 configuration fingerprints) under greedy decoding ($T = 0.0$, top\_p $= 1.0$) with identical prompt construction. In the Exploratory Pilot, internal reasoning tokens are inferred to have competed with visible answer generation under a shared $128$-token ceiling; $36$ of $100$ branches ($36.0\%$) ended at the observed $124$-token output limit. Raising the output budget to $1{,}024$ tokens in the Confirmatory Evaluation reduced ceiling terminations to $2$ of $3{,}400$ branches ($99.94\%$ clean \textsc{Stop} terminations).}
+\label{tab:telemetry_and_truncation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Protocol Parameter / Telemetry Metric} & \textbf{Exploratory Pilot ($N = 50$)} & \textbf{Confirmatory Evaluation ($N = 1{,}700$)} \\
+\midrule
+\multicolumn{3}{l}{\textit{\textbf{Panel A: Generation Configuration \& Operational Parameters}}} \\
+Generator Model Identifier (Harness / API Tier) & \texttt{gemini-3.8-flash} (\texttt{gemini-2.5-flash} tier) & \texttt{gemini-3.8-flash} (\texttt{gemini-2.5-flash} tier) \\
+Decoding Strategy & Greedy ($T = 0.0$, top\_p $= 1.0$) & Greedy ($T = 0.0$, top\_p $= 1.0$) \\
+Configured Output Token Ceiling (\texttt{max\_tokens}) & $128$ tokens & $1{,}024$ tokens \\
+Configuration Fingerprint & \texttt{cdfed6b312bd09642ee825c95ffc0dc2...} & \texttt{184e9d8dd2db2dafd08994cd0f4e8b56...} \\
+Total Evaluated Branch Generations & $100$ branches ($50$ valid pairs) & $3{,}400$ branches ($1{,}700$ valid pairs) \\
+\midrule
+\multicolumn{3}{l}{\textit{\textbf{Panel B: Token Accounting (Measured vs. Inferred Distributions)}}} \\
+Prompt Tokens: Total (Mean $\pm$ SD) & $72{,}729$ ($727.3 \pm 151.4$) & $2{,}455{,}785$ ($722.3 \pm 162.2$) \\
+Visible Completion Tokens: Total (Mean $\pm$ SD) & $294$ ($2.94 \pm 1.75$) & $12{,}411$ ($3.65 \pm 3.11$, Median: $3$) \\
+Thinking Tokens: Measurement Status & \textbf{Inferred} (total $-$ prompt $-$ completion) & \textbf{Measured} (API usage metadata) \\
+Thinking Tokens: Total (Mean $\pm$ SD, Range) & $11{,}545$ ($115.5 \pm 10.1$, Range: $75$--$123$) & $782{,}227$ ($230.07 \pm 204.86$, Median: $162.0$, Range: $45$--$984$) \\
+Total Tokens: Total (Exact Sum Identity) & $84{,}568$ ($72{,}729 + 294 + 11{,}545$) & $3{,}250{,}423$ ($2{,}455{,}785 + 12{,}411 + 782{,}227$) \\
+\midrule
+\multicolumn{3}{l}{\textit{\textbf{Panel C: Termination Status \& Truncation Forensics}}} \\
+Clean Termination (\textsc{Stop}) Count (\%) & Not recorded by the legacy API schema & $3{,}398$ / $3{,}400$ ($99.94\%$) \\
+Output Ceiling Collisions & $36$ / $100$ branches ($36.0\%$, at $124$ tokens; 15 No-CE, 21 CE) & $2$ / $3{,}400$ branches (\textsc{Max\_Tokens}, $0.06\%$, $981$ thinking tokens) \\
+Verified Truncated Queries & Identified by token ceiling only (no finish reason) & \texttt{5a7736bc554299373536021b} (index 148, NO-CE), \texttt{5a84b2995542994c784dda11} (index 500, NO-CE) \\
+\midrule
+\multicolumn{3}{l}{\textit{\textbf{Panel D: Cost Accounting \& Financial Transparency (three-way disclosure)}}} \\
+(i) Local Script Estimate (USD / INR) & \$0.0090 USD / \rupee0.76 INR & \$0.4226 USD / \rupee35.50 INR \\
+(ii) Spending-Cap Observation & Not recorded & Monthly cap \rupee100 reached after $380$ pairs (HTTP 429); cap raised to \rupee500 \\
+(iii) Provider-Billed Cost & Unverified locally & Unverified locally (no billing export stored) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} In Panel A, generation uses the Google Gemini Flash thinking model (\texttt{gemini-2.5-flash} API tier), recorded under the harness configuration identifier \texttt{gemini-3.8-flash} in \texttt{run\_config.json}, \texttt{evaluation\_records.jsonl}, and the frozen configuration fingerprints (\texttt{cdfed6b3...} and \texttt{184e9d8d...}). In Panel B, pilot thinking tokens were not stored by the legacy API response schema and are inferred as $\text{total\_tokens} - (\text{prompt\_tokens} + \text{completion\_tokens})$, whereas confirmatory thinking tokens and finish reasons were recorded directly from API usage metadata. Standard deviations are sample standard deviations. In Panel C, the pilot ceiling of $124$ tokens is the maximum total output observed under $\text{max\_tokens} = 128$. In the Confirmatory Evaluation, 2 branches terminated with \textsc{Max\_Tokens} after internal reasoning of $981$ thinking tokens, while $3{,}398$ branches terminated cleanly. The run counter logged $770 + 1 + 2{,}638 = 3{,}409$ dispatched calls against $3{,}400$ reconciled branches; the difference of $9$ consists of superseded failed or skipped branch records from the interrupted checkpoint, which are excluded from all analyses. In Panel D, (i) applies the published rates \$0.075 / 1M prompt tokens and \$0.30 / 1M output (completion $+$ thinking) tokens at \rupee84.00 INR/USD to locally recorded token counts; (ii) is a historical run observation; (iii) cannot be verified because no provider invoice is stored in the repository, although total spend remained below the authorized \rupee500 cap.
+\end{minipage}
+\end{table*}

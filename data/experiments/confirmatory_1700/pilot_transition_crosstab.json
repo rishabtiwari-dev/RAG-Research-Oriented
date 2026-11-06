@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "total_valid_pairs": 50,
+    "categories_evaluated": [
+      "PROMOTED",
+      "ALREADY_SATURATED",
+      "UNRECOVERED",
+      "DEMOTED",
+      "INCOMPLETE_POOL"
+    ]
+  },
+  "categories": {
+    "PROMOTED": {
+      "category": "PROMOTED",
+      "count": 14,
+      "total_valid_pairs": 50,
+      "percentage": 28.000000000000004,
+      "mean_no_ce_em": 0.21428571428571427,
+      "mean_ce_em": 0.5714285714285714,
+      "delta_em": 0.3571428571428571,
+      "mean_no_ce_f1": 0.3071428571428571,
+      "mean_ce_f1": 0.7595285714285714,
+      "delta_f1": 0.45238571428571434,
+      "context_changes": {
+        "DIFFERENT_TOP_N_SET": 14
+      },
+      "query_ids": [
+        "5a73677455429901807db030",
+        "5a73520c5542994cef4bc53f",
+        "5a7542425542996c70cfaecc",
+        "5a74bfa55542996c70cfadcf",
+        "5a76e88555429972597f13f4",
+        "5a77cba65542995d831812e2",
+        "5a78d9c455429970f5fffda7",
+        "5a79118755429974737f7962",
+        "5a79abef5542994bb9457035",
+        "5a7b1023554299042af8f6c2",
+        "5a826d2f5542995ce29dcd05",
+        "5a84f7255542991dd0999e33",
+        "5a85d4ad5542997175ce2050",
+        "5a8efb5a55429918e830d172"
+      ]
+    },
+    "ALREADY_SATURATED": {
+      "category": "ALREADY_SATURATED",
+      "count": 18,
+      "total_valid_pairs": 50,
+      "percentage": 36.0,
+      "mean_no_ce_em": 0.6111111111111112,
+      "mean_ce_em": 0.4444444444444444,
+      "delta_em": -0.16666666666666674,
+      "mean_no_ce_f1": 0.7031722222222222,
+      "mean_ce_f1": 0.6480111111111112,
+      "delta_f1": -0.055161111111110994,
+      "context_changes": {
+        "DIFFERENT_TOP_N_SET": 16,
+        "REORDERED_ONLY": 2
+      },
+      "query_ids": [
+        "5a732aa055429901807daf9f",
+        "5a7757215542993569682d58",
+        "5a78ae8b5542990784727730",
+        "5a799dfb5542994bb9457029",
+        "5a81018755429938b6142287",
+        "5a8209845542990a1d231f1f",
+        "5a8220db5542995ce29dccc1",
+        "5a8315c055429966c78a6b2d",
+        "5a8359c7554299123d8c20fb",
+        "5a84a97f5542992a431d1a87",
+        "5a86294e5542994775f60715",
+        "5a875154554299211dda2be7",
+        "5a8769475542993e715abf2b",
+        "5a8c616f5542995e66a475de",
+        "5a8e276b5542995a26add468",
+        "5a8e7c095542990e94052b22",
+        "5a8fdd9c55429916514e73de",
+        "5a90692f5542990a98493625"
+      ]
+    },
+    "UNRECOVERED": {
+      "category": "UNRECOVERED",
+      "count": 2,
+      "total_valid_pairs": 50,
+      "percentage": 4.0,
+      "mean_no_ce_em": 0.0,
+      "mean_ce_em": 0.0,
+      "delta_em": 0.0,
+      "mean_no_ce_f1": 0.0,
+      "mean_ce_f1": 0.0,
+      "delta_f1": 0.0,
+      "context_changes": {
+        "DIFFERENT_TOP_N_SET": 2
+      },
+      "query_ids": [
+        "5a731a635542994cef4bc458",
+        "5a809b575542996402f6a59c"
+      ]
+    },
+    "DEMOTED": {
+      "category": "DEMOTED",
+      "count": 1,
+      "total_valid_pairs": 50,
+      "percentage": 2.0,
+      "mean_no_ce_em": 1.0,
+      "mean_ce_em": 1.0,
+      "delta_em": 0.0,
+      "mean_no_ce_f1": 1.0,
+      "mean_ce_f1": 1.0,
+      "delta_f1": 0.0,
+      "context_changes": {
+        "DIFFERENT_TOP_N_SET": 1
+      },
+      "query_ids": [
+        "5a835b88554299123d8c2101"
+      ]
+    },
+    "INCOMPLETE_POOL": {
+      "category": "INCOMPLETE_POOL",
+      "count": 15,
+      "total_valid_pairs": 50,
+      "percentage": 30.0,
+      "mean_no_ce_em": 0.06666666666666667,
+      "mean_ce_em": 0.06666666666666667,
+      "delta_em": 0.0,
+      "mean_no_ce_f1": 0.12000000000000001,
+      "mean_ce_f1": 0.12000000000000001,
+      "delta_f1": 0.0,
+      "context_changes": {
+        "DIFFERENT_TOP_N_SET": 15
+      },
+      "query_ids": [
+        "5a714b645542994082a3e78b",
+        "5a78d01d55429974737f78b3",
+        "5a7a15d35542996a35c170c4",
+        "5a7d26bd554299452d57bb28",
+        "5a7c084d5542997c3ec972c8",
+        "5a7b78c35542997c3ec971a9",
+        "5a7d109855429909bec7692f",
+        "5a7d68e25542995f4f402270",
+        "5a7da0de5542990b8f5039d7",
+        "5a81e4e8554299676cceb140",
+        "5a866b5b554299211dda2b23",
+        "5a87aa135542996e4f3088b8",
+        "5a87ab905542996e4f3088c1",
+        "5a886c0c55429938390d3f51",
+        "5a8bc29a5542995d1e6f1446"
+      ]
+    }
+  }
+}

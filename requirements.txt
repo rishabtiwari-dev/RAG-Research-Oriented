@@ -1,0 +1,26 @@
+# RAG Research Framework — pinned dependencies
+# Install with: pip install -r requirements.txt
+
+# --- Document ingestion ---
+pypdf>=4.0.0,<5.0.0
+
+# --- Chunking ---
+langchain-text-splitters>=0.3.0,<1.0.0
+
+# --- Embeddings ---
+sentence-transformers>=3.0.0,<4.0.0
+
+# --- Vector store ---
+chromadb>=0.6.0,<1.0.0
+
+# --- LLM generation ---
+google-genai>=1.0.0
+
+# --- Config ---
+pyyaml>=6.0.0,<7.0.0
+
+# --- Utilities ---
+numpy>=1.24.0
+
+# --- Dashboard ---
+streamlit>=1.35.0

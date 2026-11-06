@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{\textbf{Overall Benchmark Paired Generation Performance ($N = 1{,}700$).} Primary confirmatory comparison between un-reranked first-stage BM25 selection (No-CE) and cross-encoder reranking (CE) across $1{,}700$ multi-hop queries ($3{,}400$ paired branch generations). Both branches use the identical prompt template and greedy generator (Google Gemini Flash thinking model, \texttt{gemini-2.5-flash} API tier recorded under harness configuration identifier \texttt{gemini-3.8-flash}, $T = 0.0$, budget $= 1{,}024$ tokens). Differences ($\Delta$) represent paired treatment effects (CE $-$ No-CE) in percentage points. Intervals are 95\% paired percentile bootstrap confidence intervals ($B = 2{,}000$ resamples, seed $= 42$). Significance is evaluated using two-sided exact McNemar tests for Exact Match and two-sided Pratt-Wilcoxon signed-rank tests for Token $F_1$, with the familywise error rate controlled at $\alpha_{\text{FWER}} = 0.05$ across the two primary metrics via Holm-Bonferroni step-down correction ($m = 2$). Discordant counts are CE wins / No-CE wins.}
+\label{tab:overall_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c r r c c c c c c@{}}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Pairs ($N$)} & \textbf{No-CE} & \textbf{CE} & \textbf{Paired $\Delta$ (pp)} & \textbf{95\% Bootstrap CI} & \textbf{Paired $d_z$} & \textbf{Discordant ($b / c$)} & \textbf{Raw $p$} & \textbf{Adjusted $p_{\text{HB}}$} \\
+\midrule
+Exact Match (EM) & 1{,}700 & 32.00\% & 40.12\% & +8.12~pp & [+6.41, +9.82] & +0.2232 & 187 / 49 & $3.52 \times 10^{-20}$ & $3.52 \times 10^{-20}$ \\
+Token $F_1$ Score & 1{,}700 & 40.94\% & 51.46\% & +10.52~pp & [+8.75, +12.16] & +0.2925 & 283 / 75 & $4.27 \times 10^{-29}$ & $8.53 \times 10^{-29}$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} On EM, $b = 187$ CE wins and $c = 49$ No-CE wins (236 discordant pairs); $1{,}464$ queries were concordant ($969$ both incorrect, $495$ both correct). The Edwards continuity-corrected statistic is $\chi^2_{\text{Edwards}} = 79.53$. On Token $F_1$, CE scored higher on $283$ queries, No-CE scored higher on $75$, and $1{,}342$ were tied (Pratt-Wilcoxon $W = 110,882.0$). $p_{\text{HB}}$ denotes the Holm-Bonferroni adjusted $p$-value within the primary family. Paired Cohen's $d_z = \bar{\Delta} / s_{\Delta}$ uses the within-query difference standard deviations ($s_{\Delta,\text{EM}} = 0.3637$, $s_{\Delta,F_1} = 0.3598$).
+\end{minipage}
+\end{table*}

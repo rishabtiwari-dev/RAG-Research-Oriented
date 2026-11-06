@@ -1,0 +1,110 @@
+% paper/sections/04_experimental_setup.tex
+% Experimental Setup, Telemetry, and Statistical Protocol
+
+\section{Experimental Setup, Telemetry, and Statistical Protocol}
+\label{sec:experimental_setup}
+
+\subsection{Benchmark Dataset and Eligibility Filtering}
+\label{subsec:dataset_eligibility}
+
+We conduct our evaluation on the standard multi-hop benchmark HotpotQA in its distractor split (\texttt{dev\_distractor}). The raw split contains $7{,}405$ multi-hop questions, each accompanied by $10$ candidate Wikipedia paragraphs ($2$ gold supporting articles and $8$ distractor articles). Rather than restricting retrieval to the $10$ closed-context paragraphs per query or indexing the $5.2\text{M}$-article \texttt{dev\_fullwiki} dump, our dataset preparation pipeline pooled and deduplicated by article title all gold and distractor paragraphs across all $7{,}405$ \texttt{dev\_distractor} instances into a unified open-retrieval corpus $\mathcal{D}$ of $|\mathcal{D}| = 66{,}576$ unique Wikipedia articles. To guarantee unambiguous ground-truth evaluation, we apply an automated eligibility audit verifying that: (1) all annotated supporting facts map deterministically to sentence offsets within the pooled corpus, and (2) all gold evidence units are free of annotation corruption. Exactly one question (\texttt{5ae61bfd5542992663a4f261}) failed deterministic sentence containment due to an upstream text offset mismatch and was excluded, yielding an eligible population of $7{,}404$ queries ($99.99\%$ eligibility rate, containing $18{,}005$ sentence-level supporting evidence units).
+
+From this eligible population, the \textbf{Confirmatory Evaluation ($N = 1{,}700$)} sample was drawn using stratified random sampling with fixed seed $42$. Sampling was stratified across question topology (Bridge vs. Comparison) and evidence hop count to preserve the structural distribution of the benchmark:
+\begin{itemize}
+    \item 2-Hop Bridge: $n = 882$ ($51.88\%$)
+    \item 2-Hop Comparison: $n = 263$ ($15.47\%$)
+    \item 3-Hop Bridge: $n = 352$ ($20.71\%$)
+    \item 3-Hop Comparison: $n = 56$ ($3.29\%$)
+    \item 4+-Hop Bridge: $n = 124$ ($7.29\%$)
+    \item 4+-Hop Comparison: $n = 23$ ($1.35\%$)
+\end{itemize}
+These strata yield total topology counts of $1{,}358$ Bridge queries ($79.88\%$) and $342$ Comparison queries ($20.12\%$), and hop-count unit counts of $1{,}145$ 2-hop queries ($67.35\%$), $408$ 3-hop queries ($24.00\%$), and $147$ 4+-hop queries ($8.65\%$). The sample manifest was cryptographically frozen under SHA-256 fingerprint \texttt{3ca604fb85a444bd83eaa7173a3124986cf6bfed9c7b11129e08a7c1f31b3ca2}.
+
+Prior to confirmatory evaluation, an initial \textbf{Exploratory Pilot ($N = 50$)} sample of $50$ valid pairs ($100$ branch generations reconciled from $85$ physical JSONL lines in the pilot ledger, nested within the $1{,}700$-query confirmatory manifest via the 100-query pilot manifest \texttt{086f5ce4d99ef7fd153625c7b5435b8be9c2543a4a0d8944404b25640e26aae6}) was executed to validate pipeline stability, token telemetry, and power requirements.
+
+\subsection{Retrieval, Reranking, and Generator Pipeline}
+\label{subsec:pipeline_specifications}
+
+\paragraph{First-Stage Retrieval.}
+We index the pooled \texttt{dev\_distractor} corpus of $|\mathcal{D}| = 66{,}576$ unique Wikipedia articles ($18{,}005$ sentence-level supporting evidence units) using BM25 with default parameters ($k_1 = 1.5, b = 0.75$). For each query $q$, BM25 scores the entire $66{,}576$-article corpus and returns the top $K = 20$ candidate documents. This fixed candidate pool $\mathcal{C}_{20}(q)$ is stored with its SHA-256 hash to ensure that both evaluation branches receive identical candidates.
+
+\paragraph{Cross-Encoder Reranking.}
+The CE branch employs \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}, a standard 6-layer cross-attention transformer pretrained on MS MARCO. The model scores each of the $20$ candidate documents independently via joint query--passage cross-attention, and the top $N = 5$ ranked candidates form the final context $\mathcal{S}_{\text{CE}}(q)$. In the No-CE branch, the top $N = 5$ documents by BM25 score form $\mathcal{S}_{\text{No-CE}}(q)$ with zero additional compute.
+
+\paragraph{Generator Model and Decoding Parameters.}
+Both branches pass their respective 5-document contexts into the Google Gemini Flash thinking model using the official Google GenAI SDK. Specifically, generation uses the \texttt{gemini-2.5-flash} API tier (priced at \$0.075 input and \$0.30 output-plus-thinking per $1\text{M}$ tokens), which is recorded under the internal harness configuration identifier \texttt{gemini-3.8-flash} in \texttt{run\_config.json}, \texttt{evaluation\_records.jsonl}, and the frozen SHA-256 configuration fingerprints. Decoding uses fixed greedy parameters ($T = 0.0$, $\text{top\_p} = 1.0$) to eliminate decoding-time sampling variance. Both branches use an identical prompt template instructing the model to answer the multi-hop question concisely using only the provided facts. Gold answers and gold annotations are strictly isolated from the generation harness and are accessible only to the offline evaluation ledger.
+
+\paragraph{Configuration Fingerprints and Budget Hardening.}
+In the Exploratory Pilot ($N = 50$), the generator (\texttt{gemini-2.5-flash} API tier logged under harness alias \texttt{gemini-3.8-flash}) was configured with $\text{max\_tokens} = 128$ (configuration fingerprint \texttt{cdfed6b312bd09642ee825c95ffc0dc20f870f5cc34f779ffdc28b42cb914680}). In the Confirmatory Evaluation ($N = 1{,}700$), the output ceiling was expanded to $\text{max\_tokens} = 1{,}024$ (configuration fingerprint \texttt{184e9d8dd2db2dafd08994cd0f4e8b56bbf94b12d5c939b508009bd58508dd1f}).
+
+\subsection{Evaluation Metrics and Paired Statistical Protocol}
+\label{subsec:metrics_and_tests}
+
+\paragraph{Downstream Evaluation Metrics.}
+Generated answers are evaluated against gold reference strings using standard SQuAD and HotpotQA normalization protocols (lower-casing, removing punctuation, and stripping articles):
+\begin{itemize}
+    \item \textbf{Exact Match (EM):} A binary indicator $\text{EM}_i \in \{0, 1\}$ equal to $1$ if the normalized generated answer matches any normalized reference answer string exactly.
+    \item \textbf{Token $F_1$ Score:} The harmonic mean of token precision and recall between the generated answer bag-of-words and the gold answer string, $\text{F1}_i \in [0.0, 1.0]$.
+\end{itemize}
+
+\paragraph{Paired Hypothesis Tests.}
+Because each query $q_i$ yields an un-reranked response $a_{\text{No-CE}}(q_i)$ and a reranked response $a_{\text{CE}}(q_i)$ under identical conditions, all evaluations are conducted within-query:
+\begin{enumerate}
+    \item \textbf{Exact Match:} Evaluated using the exact two-sided McNemar test based on the exact binomial distribution on discordant pairs:
+    \begin{equation}
+        p_{\text{McNemar}} = 2 \cdot \sum_{k=0}^{\min(b, c)} \binom{b + c}{k} 0.5^{b + c},
+    \end{equation}
+    where $b$ is the number of queries where CE is correct and No-CE is incorrect (CE wins), and $c$ is the reverse (No-CE wins). Concordant ties ($n_{00}$ and $n_{11}$) do not affect the test statistic. Edwards' continuity-corrected chi-square statistic is reported alongside exact $p$-values: $\chi^2_{\text{Edwards}} = (|b - c| - 1)^2 / (b + c)$.
+    \item \textbf{Token $F_1$ Score:} Evaluated using the two-sided Pratt-Wilcoxon signed-rank test on paired differences $\Delta_i^{(F_1)} = \text{F1}_{i, \text{CE}} - \text{F1}_{i, \text{No-CE}}$. The Pratt method retains zero-difference ties in the rank standardization rather than discarding them, providing conservative protection against inflated significance.
+    \item \textbf{Effect Sizes:} Paired Cohen's $d_z = \bar{\Delta} / s_{\Delta}$ is computed directly from within-query paired differences using sample standard deviation ($ddof = 1$). When differences have zero variance ($s_{\Delta} = 0$), $d_z$ is marked as undefined.
+    \item \textbf{Confidence Intervals:} Non-parametric 95\% percentile bootstrap confidence intervals are computed over query-level paired differences $d_i = M_{\text{CE},i} - M_{\text{No-CE},i}$ with $B = 2{,}000$ resamples drawn from a PCG64 generator seeded with $42$ (\texttt{numpy.random.default\_rng(42)}, bit-identical to \texttt{Generator(PCG64(42))}); the same $(2{,}000, n)$ index matrix resamples both branches through the paired differences, and endpoints are the $2.5$th and $97.5$th percentiles. Strata whose differences are all identical are marked degenerate. With $B = 2{,}000$, the Monte Carlo standard error of each interval endpoint is approximately $6\%$ of the standard error of the mean difference, i.e.\ $\approx \pm 0.05$ percentage points for the overall comparison ($\pm 0.0527$ pp for EM and $\pm 0.0521$ pp for $F_1$), and seed pinning makes every interval exactly reproducible.
+\end{enumerate}
+
+\paragraph{Multiplicity-Control Architecture.}
+To avoid false discoveries from multiple hypothesis testing while preventing selective family splitting, we implement a partition-aligned Holm-Bonferroni step-down protocol:
+\begin{itemize}
+    \item \textbf{Primary Confirmatory Family ($m = 2$):} Controls familywise error rate at $\alpha_{\text{FWER}} = 0.05$ across the overall benchmark EM and Token $F_1$ tests.
+    \item \textbf{Predefined Secondary Families:} Each secondary analysis corresponds to a predefined, mutually exclusive partition:
+    \begin{itemize}
+        \item Pre-reranking candidate pool completeness partition: $m = 2$ per metric ($2m = 4$ joint)
+        \item Pre-reranking granular coverage fractions: $m = 5$ per metric ($2m = 10$ joint)
+        \item Post-reranking transition categories: $m = 5$ per metric ($2m = 10$ joint)
+        \item Pre-reranking question topology partition: $m = 2$ per metric ($2m = 4$ joint)
+        \item Pre-reranking hop-count units partition: $m = 3$ per metric ($2m = 6$ joint)
+        \item Post-reranking context-change categories: $m = 3$ per metric ($2m = 6$ joint)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Reasoning Overhead, Telemetry, and Truncation Forensics}
+\label{subsec:telemetry_and_truncation}
+
+\paragraph{Token Accounting and Sum Identity.}
+The evaluation harness records full token usage directly from API response metadata for all $3{,}400$ evaluated branches ($1{,}700$ valid complete pairs):
+\begin{itemize}
+    \item Prompt tokens: $2{,}455{,}785$ (mean $722.29 \pm 162.22$)
+    \item Visible completion tokens: $12{,}411$ (mean $3.65 \pm 3.11$, median $3.0$, IQR $[3, 3]$, $99\%$ require $\le 15$ tokens; $18$ branches with an empty visible answer are counted as $0$)
+    \item Thinking tokens: $782{,}227$ (mean $230.07 \pm 204.86$, median $162.0$, IQR $[109, 248]$, range $45$--$984$)
+    \item Total tokens: $3{,}250{,}423$
+\end{itemize}
+Standard deviations are sample standard deviations ($ddof = 1$) over the $3{,}400$ branches. Unlike the pilot, confirmatory thinking tokens and finish reasons are recorded directly from API usage metadata (\texttt{thoughts\_token\_count}, \texttt{finish\_reason}) under $\text{max\_tokens} = 1{,}024$.
+The exact additive identity is verified without exception:
+\begin{equation}
+    2{,}455{,}785 + 12{,}411 + 782{,}227 = 3{,}250{,}423.
+\end{equation}
+
+\paragraph{Termination Reasons and Truncation Forensics.}
+Across the $3{,}400$ confirmatory branches, $3{,}398$ generations terminated cleanly with \textsc{Stop} ($99.94\%$). Exactly two generations terminated with \textsc{Max\_Tokens} ($0.06\%$). Inspection of the raw evaluation ledger verifies that both occurrences took place on the No-CE branch:
+\begin{enumerate}
+    \item Query ID \texttt{5a7736bc554299373536021b} (Manifest index 148, raw line 149): Generated $570$ prompt tokens, $39$ completion tokens, and $981$ thinking tokens (total $1{,}590$).
+    \item Query ID \texttt{5a84b2995542994c784dda11} (Manifest index 500, raw line 506): Generated $448$ prompt tokens, $39$ completion tokens, and $981$ thinking tokens (total $1{,}468$).
+\end{enumerate}
+Both queries encountered internal reasoning loops reaching $981$ thinking tokens before truncating the answer entity.
+
+\paragraph{Branch Reconciliation: 3,400 Evaluated vs.\ 3,409 Logged Calls.}
+All analyses use exactly $3{,}400$ reconciled branches ($1{,}700$ valid complete pairs). The runner's call counter logged $3{,}409$ dispatched calls because the run was interrupted once and resumed. At resumption, $770$ branch records were already counted ($760$ branches from the $380$ valid pairs plus $10$ branch records from $5$ unresolved failed records), after which $1$ replacement call regenerated the missing branch of query $381$ and $2{,}638$ paired calls covered queries $382$--$1{,}700$, giving $770 + 1 + 2{,}638 = 3{,}409$. The $5$ failed records contained one valid branch and nine failed or skipped branch records with no finish reason; these nine were later superseded by successful records, leaving none among the $3{,}400$ reconciled branches ($3{,}398$ \textsc{Stop} $+$ $2$ \textsc{Max\_Tokens} $= 3{,}400$).
+
+\paragraph{Exploratory Pilot Telemetry and Honest Accounting.}
+In the Exploratory Pilot ($N = 50$), the legacy API response schema did not separately report thinking tokens or termination finish reasons. Telemetry analysis shows that total output tokens (calculated as $\text{total\_tokens} - \text{prompt\_tokens}$) were bounded at an observed maximum of $124$ tokens under the configured $\text{max\_tokens} = 128$. Exactly $36$ of the $100$ pilot branch outputs ($36.0\%$) hit this $124$-token ceiling. Thinking tokens in the pilot are therefore \textit{inferred} as $\text{total\_tokens} - (\text{prompt\_tokens} + \text{completion\_tokens})$, with a mean of $115.5$ tokens (range $75$--$123$), while completion tokens averaged $2.94$ tokens. While the observed correlation between high inferred thinking tokens and truncated answers is consistent with token ceiling competition, we distinguish the directly observed $124$-token output ceiling from the inferred causal mechanism of reasoning-token competition. Expanding the budget to $1{,}024$ tokens in the Confirmatory Evaluation completely eliminated this ceiling artifact.
+
+\paragraph{Financial and Billing Transparency.}
+We report cost in three separate, non-interchangeable ways. (i) \textit{Local script estimate:} applying the published rates (\$0.075 per 1M prompt tokens and \$0.30 per 1M completion-plus-thinking tokens at \rupee84.00 INR/USD) to the locally recorded token counts gives \$0.4226 USD (\rupee35.50 INR) for the Confirmatory Evaluation and \$0.0090 USD (\rupee0.76 INR) for the Exploratory Pilot; this is a theoretical calculation, not a billed amount. (ii) \textit{Spending-cap observation:} after $380$ valid pairs the provider returned an HTTP 429 monthly-spending-cap error under the initial \rupee100 project cap, which was then raised to \rupee500; any console meter reading from the provider interface is a historical run note that is not stored in the repository. (iii) \textit{Provider-billed amount:} because no billing export or invoice is stored locally, the actual billed amounts for both runs are formally reported as unverified, although total project spend remained below the authorized \rupee500 cap.

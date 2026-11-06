@@ -1,0 +1,14 @@
+{
+  "total_evidence_units": 18005,
+  "exact_matches": 18004,
+  "mismatches": 1,
+  "mismatch_details": [
+    {
+      "question_id": "5ae61bfd5542992663a4f261",
+      "reason": "SENT_INDEX_OUT_OF_BOUNDS:Jimmy Butler (basketball):902",
+      "status": "CORPUS_MISMATCH"
+    }
+  ],
+  "mapping_success_rate": 0.999944,
+  "mapping_method": "deterministic_exact_sentence_id"
+}

@@ -1,0 +1,13 @@
+stratum,total_queries,pool_complete,promoted,already_saturated,unrecovered,demoted,incomplete_pool
+OVERALL,1700,1111,380,566,131,34,589
+hop_2-hop,1145,733,275,361,81,16,412
+hop_3-hop,408,271,72,152,35,12,137
+hop_4plus-hop,147,107,33,53,15,6,40
+type_bridge,1358,833,231,450,118,34,525
+type_comparison,342,278,149,116,13,0,64
+2-hop_bridge,882,518,157,272,73,16,364
+2-hop_comparison,263,215,118,89,8,0,48
+3-hop_bridge,352,227,50,135,30,12,125
+3-hop_comparison,56,44,22,17,5,0,12
+4plus-hop_bridge,124,88,24,43,15,6,36
+4plus-hop_comparison,23,19,9,10,0,0,4

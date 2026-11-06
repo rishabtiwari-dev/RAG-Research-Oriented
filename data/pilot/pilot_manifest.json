@@ -1,0 +1,1378 @@
+{
+  "manifest_version": "sprint4_4_feasibility_pilot_v1",
+  "created_at": "2026-10-13T19:50:11.361005+00:00",
+  "seed": 42,
+  "target_n": 100,
+  "total_selected": 100,
+  "manifest_fingerprint": "086f5ce4d99ef7fd153625c7b5435b8be9c2543a4a0d8944404b25640e26aae6",
+  "strata_counts": {
+    "2-hop_bridge": 52,
+    "2-hop_comparison": 15,
+    "3-hop_bridge": 21,
+    "3-hop_comparison": 3,
+    "4plus-hop_bridge": 7,
+    "4plus-hop_comparison": 2
+  },
+  "source_artifacts": {
+    "population_jsonl": {
+      "path": "data\\dataset_preparation\\eligibility\\population.jsonl",
+      "sha256": "710077185788b1e955a1b0f30148adbd4fff28053f4259411a247bdea12354c3"
+    },
+    "questions_jsonl": {
+      "path": "data\\dataset_preparation\\questions.jsonl",
+      "sha256": "1cf9aa47e01f2aeb767e9f2b202ce537e669abf24bf594bf4a1668c1fbbc48dc"
+    },
+    "required_evidence_jsonl": {
+      "path": "data\\dataset_preparation\\evidence\\required_evidence.jsonl",
+      "sha256": "6ce86e1276dff2f1be97cf349cd26f13e20925b90ead722e1dd6be592bc42e6b"
+    },
+    "corpus_documents_jsonl": {
+      "path": "data\\dataset_preparation\\corpus\\corpus_documents.jsonl",
+      "sha256": "20906d9c48878c9a2ccd2071a79747a6ad389f184e42fb8f14aa84f15351a668"
+    }
+  },
+  "questions": [
+    {
+      "question_id": "5a714b645542994082a3e78b",
+      "question": "What year did Lindsey Broad star in the movie with Russell Brand and Jonah Hill?",
+      "gold_answer": "2010",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a714b645542994082a3e78b_e00",
+        "5a714b645542994082a3e78b_e01"
+      ]
+    },
+    {
+      "question_id": "5a731a635542994cef4bc458",
+      "question": "What series has Smith worked on that is based on a novel by Margaret Atwood?",
+      "gold_answer": "The Handmaid's Tale",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a731a635542994cef4bc458_e00",
+        "5a731a635542994cef4bc458_e01"
+      ]
+    },
+    {
+      "question_id": "5a732aa055429901807daf9f",
+      "question": "What year did the largest convention center in the U.S. state of Georgia open?",
+      "gold_answer": "1976",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a732aa055429901807daf9f_e00",
+        "5a732aa055429901807daf9f_e01"
+      ]
+    },
+    {
+      "question_id": "5a73520c5542994cef4bc53f",
+      "question": "What is the name the Columbian film loosely based on a story about a dying child's dreams and hope first published in 1845 by Hans Christian Andersen?",
+      "gold_answer": "The Little Match Girl",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a73520c5542994cef4bc53f_e00",
+        "5a73520c5542994cef4bc53f_e01"
+      ]
+    },
+    {
+      "question_id": "5a73677455429901807db030",
+      "question": "Of the companies that sponsor the British League Riders Championship, which is owned and operated by Goodyear Tire and Rubber Company?",
+      "gold_answer": "Dunlop",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a73677455429901807db030_e00",
+        "5a73677455429901807db030_e01"
+      ]
+    },
+    {
+      "question_id": "5a74bfa55542996c70cfadcf",
+      "question": "Which star of the 1986 movie \"Castaway\" was an owner of a Panther De Ville?",
+      "gold_answer": "Robert Oliver Reed",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a74bfa55542996c70cfadcf_e00",
+        "5a74bfa55542996c70cfadcf_e01",
+        "5a74bfa55542996c70cfadcf_e02"
+      ]
+    },
+    {
+      "question_id": "5a7542425542996c70cfaecc",
+      "question": "Who was born first, Karen Joy Fowler or Bruce Chatwin?",
+      "gold_answer": "Bruce Chatwin",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a7542425542996c70cfaecc_e00",
+        "5a7542425542996c70cfaecc_e01"
+      ]
+    },
+    {
+      "question_id": "5a76e88555429972597f13f4",
+      "question": "Which film starring Patrick Tatten is based on a book written by Steve Lopez?",
+      "gold_answer": "The Soloist",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a76e88555429972597f13f4_e00",
+        "5a76e88555429972597f13f4_e01",
+        "5a76e88555429972597f13f4_e02"
+      ]
+    },
+    {
+      "question_id": "5a7757215542993569682d58",
+      "question": "What 2016 film stars actor Xavier Samuel and an actress who portrayed Vasilisa Dragomir in the film \"Vampire Academy\"?",
+      "gold_answer": "Mr. Church",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a7757215542993569682d58_e00",
+        "5a7757215542993569682d58_e01",
+        "5a7757215542993569682d58_e02"
+      ]
+    },
+    {
+      "question_id": "5a77cba65542995d831812e2",
+      "question": "The movie Chariots of Fire was based on the true story of which Scottish Christian athlete?",
+      "gold_answer": "Eric Liddell",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a77cba65542995d831812e2_e00",
+        "5a77cba65542995d831812e2_e01"
+      ]
+    },
+    {
+      "question_id": "5a78ae8b5542990784727730",
+      "question": "How far from Sacramento is the flight school in Atwater?",
+      "gold_answer": "about 115 miles (185 km)",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a78ae8b5542990784727730_e00",
+        "5a78ae8b5542990784727730_e01",
+        "5a78ae8b5542990784727730_e02"
+      ]
+    },
+    {
+      "question_id": "5a78d01d55429974737f78b3",
+      "question": "The singer known as the \"Ballad Prince\" was on a romantic comedy that aired on what state-run channel from August 11 to September 30, 2010?",
+      "gold_answer": "SBS",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a78d01d55429974737f78b3_e00",
+        "5a78d01d55429974737f78b3_e01"
+      ]
+    },
+    {
+      "question_id": "5a78d9c455429970f5fffda7",
+      "question": "The 1st Alabama Siege Artillery Unit were massacred by Confederate troops under whose command?",
+      "gold_answer": "Major General Nathan Bedford Forrest",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a78d9c455429970f5fffda7_e00",
+        "5a78d9c455429970f5fffda7_e01"
+      ]
+    },
+    {
+      "question_id": "5a79118755429974737f7962",
+      "question": "Which band formed first, Awolnation or Foo Fighters?",
+      "gold_answer": "Foo Fighters",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a79118755429974737f7962_e00",
+        "5a79118755429974737f7962_e01"
+      ]
+    },
+    {
+      "question_id": "5a799dfb5542994bb9457029",
+      "question": "Former race car driver Jeff Wood made his CART debut at which 1983 Nissan/Datsun-sponsored race?",
+      "gold_answer": "Caesars Palace Grand Prix",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a799dfb5542994bb9457029_e00",
+        "5a799dfb5542994bb9457029_e01"
+      ]
+    },
+    {
+      "question_id": "5a79abef5542994bb9457035",
+      "question": "The Church at Hoxne was dedicated to Edmund the Martyr who was the king of where?",
+      "gold_answer": "king of East Anglia",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a79abef5542994bb9457035_e00",
+        "5a79abef5542994bb9457035_e01"
+      ]
+    },
+    {
+      "question_id": "5a7a15d35542996a35c170c4",
+      "question": "In what city does a Christian minister who won the singles title with Jan Kodes in the 1970 French Open currently reside?",
+      "gold_answer": "Perth, Western Australia",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a7a15d35542996a35c170c4_e00",
+        "5a7a15d35542996a35c170c4_e01"
+      ]
+    },
+    {
+      "question_id": "5a7b1023554299042af8f6c2",
+      "question": "Which movie did Disney produce first,  The Many Adventures of Winnie the Pooh or Ride a Wild Pony?",
+      "gold_answer": "Ride a Wild Pony",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a7b1023554299042af8f6c2_e00",
+        "5a7b1023554299042af8f6c2_e01"
+      ]
+    },
+    {
+      "question_id": "5a7b78c35542997c3ec971a9",
+      "question": "What year was the voice actress of an animated television series premiered on Cartoon Network born?",
+      "gold_answer": "1967",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5a7b78c35542997c3ec971a9_e00",
+        "5a7b78c35542997c3ec971a9_e01",
+        "5a7b78c35542997c3ec971a9_e02",
+        "5a7b78c35542997c3ec971a9_e03"
+      ]
+    },
+    {
+      "question_id": "5a7c084d5542997c3ec972c8",
+      "question": "Syracuse Orange men's basketball team was part of a conference that participated in how many total sports?",
+      "gold_answer": "24",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a7c084d5542997c3ec972c8_e00",
+        "5a7c084d5542997c3ec972c8_e01"
+      ]
+    },
+    {
+      "question_id": "5a7d109855429909bec7692f",
+      "question": "The director of Panic 5 Bravo was born in what year?",
+      "gold_answer": "1978",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a7d109855429909bec7692f_e00",
+        "5a7d109855429909bec7692f_e01"
+      ]
+    },
+    {
+      "question_id": "5a7d26bd554299452d57bb28",
+      "question": "Who was born earlier, Johnny Lujack or Jim Kelly?",
+      "gold_answer": "Jim Kelly",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a7d26bd554299452d57bb28_e00",
+        "5a7d26bd554299452d57bb28_e01",
+        "5a7d26bd554299452d57bb28_e02"
+      ]
+    },
+    {
+      "question_id": "5a7d68e25542995f4f402270",
+      "question": "Oklahoma State Cowboys are part of what NCAA Division?",
+      "gold_answer": "NCAA Division I",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a7d68e25542995f4f402270_e00",
+        "5a7d68e25542995f4f402270_e01"
+      ]
+    },
+    {
+      "question_id": "5a7da0de5542990b8f5039d7",
+      "question": "Who was born earlier, Robert Mulligan or James Foley?",
+      "gold_answer": "Robert Patrick Mulligan",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a7da0de5542990b8f5039d7_e00",
+        "5a7da0de5542990b8f5039d7_e01"
+      ]
+    },
+    {
+      "question_id": "5a809b575542996402f6a59c",
+      "question": "What former nose tackle announced ESPN College Football Friday Primetime in 2017?",
+      "gold_answer": "Dusty Dvoracek",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a809b575542996402f6a59c_e00",
+        "5a809b575542996402f6a59c_e01"
+      ]
+    },
+    {
+      "question_id": "5a81018755429938b6142287",
+      "question": "Who is the fictional head of a British Secret Service division and for which a one-time missionary was the inspiration for?",
+      "gold_answer": "Q",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a81018755429938b6142287_e00",
+        "5a81018755429938b6142287_e01",
+        "5a81018755429938b6142287_e02"
+      ]
+    },
+    {
+      "question_id": "5a81e4e8554299676cceb140",
+      "question": "In which University is Richard Williams' former assistant a member of the Athletics Hall of Fame?",
+      "gold_answer": "Campbellsville University",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a81e4e8554299676cceb140_e00",
+        "5a81e4e8554299676cceb140_e01"
+      ]
+    },
+    {
+      "question_id": "5a8209845542990a1d231f1f",
+      "question": "The Peabody Hotel in Memphis (and a sister hotel in Orlando) are named after what residents of the hotel rooftop?",
+      "gold_answer": "Ducks",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a8209845542990a1d231f1f_e00",
+        "5a8209845542990a1d231f1f_e01"
+      ]
+    },
+    {
+      "question_id": "5a8220db5542995ce29dccc1",
+      "question": "Which was secretary to President Richard Nixon: Rose Mary Woods or H. R. Haldeman?",
+      "gold_answer": "Rose Mary Woods",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a8220db5542995ce29dccc1_e00",
+        "5a8220db5542995ce29dccc1_e01"
+      ]
+    },
+    {
+      "question_id": "5a826d2f5542995ce29dcd05",
+      "question": "What did the person in which the Toronto Pearson International Airport is named in honour of organize to win the Nobel Peace Prize?",
+      "gold_answer": "United Nations Emergency Force",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a826d2f5542995ce29dcd05_e00",
+        "5a826d2f5542995ce29dcd05_e01"
+      ]
+    },
+    {
+      "question_id": "5a8315c055429966c78a6b2d",
+      "question": "Which player played for Nova Southeastern Sharks, MIlwaukee Brewers and Houston Astros?",
+      "gold_answer": "Michael Bruce Fiers",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a8315c055429966c78a6b2d_e00",
+        "5a8315c055429966c78a6b2d_e01",
+        "5a8315c055429966c78a6b2d_e02"
+      ]
+    },
+    {
+      "question_id": "5a8359c7554299123d8c20fb",
+      "question": "In the summer of 1972, \"Metal Guru\" was the last UK number one for T. Rex and its lead singer. What was his name?",
+      "gold_answer": "Marc Bolan",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a8359c7554299123d8c20fb_e00",
+        "5a8359c7554299123d8c20fb_e01",
+        "5a8359c7554299123d8c20fb_e02"
+      ]
+    },
+    {
+      "question_id": "5a835b88554299123d8c2101",
+      "question": "Arnold Richards was the former chair of what organization that is a member of the Center for Jewish History?",
+      "gold_answer": "YIVO",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a835b88554299123d8c2101_e00",
+        "5a835b88554299123d8c2101_e01"
+      ]
+    },
+    {
+      "question_id": "5a84a97f5542992a431d1a87",
+      "question": "Which British engineering company is best known for its luxury motor cars in the era of British history that covers the brief reign of King Edward VII?",
+      "gold_answer": "D. Napier & Son",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a84a97f5542992a431d1a87_e00",
+        "5a84a97f5542992a431d1a87_e01"
+      ]
+    },
+    {
+      "question_id": "5a84f7255542991dd0999e33",
+      "question": "Which country borders the Central African Republic and is south of Libya and east of Niger?",
+      "gold_answer": "Republic of Chad",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5a84f7255542991dd0999e33_e00",
+        "5a84f7255542991dd0999e33_e01",
+        "5a84f7255542991dd0999e33_e02",
+        "5a84f7255542991dd0999e33_e03"
+      ]
+    },
+    {
+      "question_id": "5a85d4ad5542997175ce2050",
+      "question": "Jim Sharman and Ava DuVernay both share what title concerning their actions leading actors in film or stage?",
+      "gold_answer": "director",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a85d4ad5542997175ce2050_e00",
+        "5a85d4ad5542997175ce2050_e01"
+      ]
+    },
+    {
+      "question_id": "5a86294e5542994775f60715",
+      "question": "What group released a song called \"Stinkfist\" on September 17, 1996?",
+      "gold_answer": "Tool",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a86294e5542994775f60715_e00",
+        "5a86294e5542994775f60715_e01",
+        "5a86294e5542994775f60715_e02"
+      ]
+    },
+    {
+      "question_id": "5a866b5b554299211dda2b23",
+      "question": "Mick Chatterton's best season was in 1969 finishing 16th place for the year in the oldest established what?",
+      "gold_answer": "motorsport world championship",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5a866b5b554299211dda2b23_e00",
+        "5a866b5b554299211dda2b23_e01",
+        "5a866b5b554299211dda2b23_e02",
+        "5a866b5b554299211dda2b23_e03"
+      ]
+    },
+    {
+      "question_id": "5a875154554299211dda2be7",
+      "question": "Who founded the honky tonk that is at the center  of John Travolta's  third major acting role?",
+      "gold_answer": "Mickey Gilley",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a875154554299211dda2be7_e00",
+        "5a875154554299211dda2be7_e01",
+        "5a875154554299211dda2be7_e02"
+      ]
+    },
+    {
+      "question_id": "5a8769475542993e715abf2b",
+      "question": "The Old Ones are more powerful than which of the mightiest Gods?",
+      "gold_answer": "mightiest Gods in Palladium",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a8769475542993e715abf2b_e00",
+        "5a8769475542993e715abf2b_e01"
+      ]
+    },
+    {
+      "question_id": "5a87aa135542996e4f3088b8",
+      "question": "Jolyon James performed the role of Moonshadow in a musical by a composer of what nationality?",
+      "gold_answer": "British",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a87aa135542996e4f3088b8_e00",
+        "5a87aa135542996e4f3088b8_e01"
+      ]
+    },
+    {
+      "question_id": "5a87ab905542996e4f3088c1",
+      "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+      "gold_answer": "3,677 seated",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a87ab905542996e4f3088c1_e00",
+        "5a87ab905542996e4f3088c1_e01"
+      ]
+    },
+    {
+      "question_id": "5a886c0c55429938390d3f51",
+      "question": "Who owns the broadcasting platform where Games Done Quick is broadcast?",
+      "gold_answer": "Amazon.com",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a886c0c55429938390d3f51_e00",
+        "5a886c0c55429938390d3f51_e01",
+        "5a886c0c55429938390d3f51_e02"
+      ]
+    },
+    {
+      "question_id": "5a8bc29a5542995d1e6f1446",
+      "question": "when was Quiet in Heaven/Song of Liberty recorded?",
+      "gold_answer": "Before settling on their current name in 1982",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a8bc29a5542995d1e6f1446_e00",
+        "5a8bc29a5542995d1e6f1446_e01"
+      ]
+    },
+    {
+      "question_id": "5a8c616f5542995e66a475de",
+      "question": "Which road borders both Pacific Mall and Splendid China Mall ?",
+      "gold_answer": "Steeles Avenue",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5a8c616f5542995e66a475de_e00",
+        "5a8c616f5542995e66a475de_e01"
+      ]
+    },
+    {
+      "question_id": "5a8e276b5542995a26add468",
+      "question": "Which band formed first, Swervedriver or Incubus?",
+      "gold_answer": "Swervedriver",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5a8e276b5542995a26add468_e00",
+        "5a8e276b5542995a26add468_e01"
+      ]
+    },
+    {
+      "question_id": "5a8e7c095542990e94052b22",
+      "question": "When did the person for whom Tubman University was named serve as President of his country?",
+      "gold_answer": "1944 until his death in 1971",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5a8e7c095542990e94052b22_e00",
+        "5a8e7c095542990e94052b22_e01",
+        "5a8e7c095542990e94052b22_e02",
+        "5a8e7c095542990e94052b22_e03"
+      ]
+    },
+    {
+      "question_id": "5a8efb5a55429918e830d172",
+      "question": "What country is the member of Gujarat Legislative Assembly and parliament representing?",
+      "gold_answer": "Jamnagar",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a8efb5a55429918e830d172_e00",
+        "5a8efb5a55429918e830d172_e01",
+        "5a8efb5a55429918e830d172_e02"
+      ]
+    },
+    {
+      "question_id": "5a8fdd9c55429916514e73de",
+      "question": "In which year did this American rapper and actor, from Cleveland, Ohio, who guest-featured in the album \"Excuse My French\" first release a mixtape?",
+      "gold_answer": "2006",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a8fdd9c55429916514e73de_e00",
+        "5a8fdd9c55429916514e73de_e01",
+        "5a8fdd9c55429916514e73de_e02"
+      ]
+    },
+    {
+      "question_id": "5a90692f5542990a98493625",
+      "question": "In what 1997 American mystery crime film did Johnny Galecki start in?",
+      "gold_answer": "Suicide Kings",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5a90692f5542990a98493625_e00",
+        "5a90692f5542990a98493625_e01",
+        "5a90692f5542990a98493625_e02"
+      ]
+    },
+    {
+      "question_id": "5ab281ec554299449642c8d1",
+      "question": "Red Bend Catholic College contributes 800 students of the 7,560 population of what central west region of south Wales, Australia town?",
+      "gold_answer": "Forbes in the Central West region of New South Wales, Australia",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5ab281ec554299449642c8d1_e00",
+        "5ab281ec554299449642c8d1_e01",
+        "5ab281ec554299449642c8d1_e02",
+        "5ab281ec554299449642c8d1_e03"
+      ]
+    },
+    {
+      "question_id": "5ab28c73554299340b525512",
+      "question": "Britt Walford played with what musician who is best known for his guitar work in the band Maurice",
+      "gold_answer": "David Pajo",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ab28c73554299340b525512_e00",
+        "5ab28c73554299340b525512_e01",
+        "5ab28c73554299340b525512_e02"
+      ]
+    },
+    {
+      "question_id": "5ab2c6d955429916697740c3",
+      "question": "Are Maki Nomiya and Conrad Lant both considered musicians?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5ab2c6d955429916697740c3_e00",
+        "5ab2c6d955429916697740c3_e01"
+      ]
+    },
+    {
+      "question_id": "5ab3b2fb554299753aec59af",
+      "question": "When did the man for whom St Vincents Hall, Grantham was built found his eponymous company?",
+      "gold_answer": "1828",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ab3b2fb554299753aec59af_e00",
+        "5ab3b2fb554299753aec59af_e01"
+      ]
+    },
+    {
+      "question_id": "5ab3d2595542992ade7c6ebf",
+      "question": "Where is the university located in which the current editor-in-chief of Review of Policy Reseach is from?",
+      "gold_answer": "Toronto",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ab3d2595542992ade7c6ebf_e00",
+        "5ab3d2595542992ade7c6ebf_e01"
+      ]
+    },
+    {
+      "question_id": "5ab3e07e55429969a97a81e5",
+      "question": "In the 1962 German Grand Prix, a racer came second. What did this racer found?",
+      "gold_answer": "Surtees Racing Organisation team",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ab3e07e55429969a97a81e5_e00",
+        "5ab3e07e55429969a97a81e5_e01"
+      ]
+    },
+    {
+      "question_id": "5ab59ffe5542997d4ad1f193",
+      "question": "Wind was directed by which American actress born on March 26, 1960?",
+      "gold_answer": "Jennifer Grey",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ab59ffe5542997d4ad1f193_e00",
+        "5ab59ffe5542997d4ad1f193_e01"
+      ]
+    },
+    {
+      "question_id": "5ab91f98554299753720f70d",
+      "question": "What song by the American rapper Coolio is on his greatest hits album \"Fantiastic Voyage\" and samples from a Stevie Wonder song?",
+      "gold_answer": "Gangsta's Paradise",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ab91f98554299753720f70d_e00",
+        "5ab91f98554299753720f70d_e01",
+        "5ab91f98554299753720f70d_e02"
+      ]
+    },
+    {
+      "question_id": "5ab9405c554299743d22ea7c",
+      "question": "In what city did the 1959 William & Mary Indians football team lose against the #13 Naval Academy?",
+      "gold_answer": "Annapolis, Maryland",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ab9405c554299743d22ea7c_e00",
+        "5ab9405c554299743d22ea7c_e01"
+      ]
+    },
+    {
+      "question_id": "5ab981555542996be2020532",
+      "question": "Is Bob Hewitt a citizen of a different country than Ray Ruffels?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5ab981555542996be2020532_e00",
+        "5ab981555542996be2020532_e01"
+      ]
+    },
+    {
+      "question_id": "5ab985eb554299131ca42360",
+      "question": "Between Greyia and Calibanus, which genus contains more species?",
+      "gold_answer": "Greyia",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_comparison",
+      "evidence_ids": [
+        "5ab985eb554299131ca42360_e00",
+        "5ab985eb554299131ca42360_e01",
+        "5ab985eb554299131ca42360_e02"
+      ]
+    },
+    {
+      "question_id": "5abb61c0554299642a094a86",
+      "question": "Are both Trace Cyrus and Jizzy Pearl vocalists?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5abb61c0554299642a094a86_e00",
+        "5abb61c0554299642a094a86_e01"
+      ]
+    },
+    {
+      "question_id": "5abba3b1554299642a094aed",
+      "question": "Are both Volvic and Canfield's Diet Chocolate Fudge natural spring waters ?",
+      "gold_answer": "no",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5abba3b1554299642a094aed_e00",
+        "5abba3b1554299642a094aed_e01"
+      ]
+    },
+    {
+      "question_id": "5abbda84554299642a094b5b",
+      "question": "What is the ratio of flow velocity past a boundary to the local speed of sound for a Saab JAS 39 Gripen?",
+      "gold_answer": "2",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abbda84554299642a094b5b_e00",
+        "5abbda84554299642a094b5b_e01"
+      ]
+    },
+    {
+      "question_id": "5abbdb9a55429931dba145ad",
+      "question": "Alexander Borodin wrote what piece of music named after the Kiphchaks and Cumans?",
+      "gold_answer": "Polovtsian Dances",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abbdb9a55429931dba145ad_e00",
+        "5abbdb9a55429931dba145ad_e01"
+      ]
+    },
+    {
+      "question_id": "5abced075542993a06baf9ac",
+      "question": "What time did the show, in which Gordon Burns was the host, usually air on Monday?",
+      "gold_answer": "7pm",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abced075542993a06baf9ac_e00",
+        "5abced075542993a06baf9ac_e01"
+      ]
+    },
+    {
+      "question_id": "5abd68d655429933744ab7c0",
+      "question": "Were Dee Dee Ramone and Ben Weasel ever in the same band?",
+      "gold_answer": "no",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_comparison",
+      "evidence_ids": [
+        "5abd68d655429933744ab7c0_e00",
+        "5abd68d655429933744ab7c0_e01",
+        "5abd68d655429933744ab7c0_e02"
+      ]
+    },
+    {
+      "question_id": "5abd848455429924427fd03a",
+      "question": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5abd848455429924427fd03a_e00",
+        "5abd848455429924427fd03a_e01"
+      ]
+    },
+    {
+      "question_id": "5abdbabe5542993f32c2a028",
+      "question": "Are Affenpinscher and Villanuco de Las Encartaciones both breeds of dog?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5abdbabe5542993f32c2a028_e00",
+        "5abdbabe5542993f32c2a028_e01"
+      ]
+    },
+    {
+      "question_id": "5abe7e1d55429976d4830b36",
+      "question": "\"Clydebuilt\" is on the south bank of what river?",
+      "gold_answer": "the River Clyde",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abe7e1d55429976d4830b36_e00",
+        "5abe7e1d55429976d4830b36_e01"
+      ]
+    },
+    {
+      "question_id": "5abe832a55429965af743f29",
+      "question": "Two of the pharmacy schools are Midway College School of Pharmacy and which first for-profit college or university to receive the Southern Association of Colleges and Schools?",
+      "gold_answer": "Sullivan University College of Pharmacy",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abe832a55429965af743f29_e00",
+        "5abe832a55429965af743f29_e01"
+      ]
+    },
+    {
+      "question_id": "5abfce075542994516f454f7",
+      "question": "Inglis Barracks bombing was the first IRA attack in England since a bombing thats purpose was to kill what leader?",
+      "gold_answer": "Prime Minister Margaret Thatcher",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5abfce075542994516f454f7_e00",
+        "5abfce075542994516f454f7_e01"
+      ]
+    },
+    {
+      "question_id": "5ac2a23a55429967731025cc",
+      "question": "Which semi-retired professional wrestler appeared in \"Final Score?\"",
+      "gold_answer": "David Michael Bautista Jr.",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ac2a23a55429967731025cc_e00",
+        "5ac2a23a55429967731025cc_e01"
+      ]
+    },
+    {
+      "question_id": "5ac34ed0554299741d48a248",
+      "question": "which sultan of the Ottoman Empire was  Gevherhan Sultan her granddaughter",
+      "gold_answer": "Suleiman I",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ac34ed0554299741d48a248_e00",
+        "5ac34ed0554299741d48a248_e01"
+      ]
+    },
+    {
+      "question_id": "5ac3b8b8554299741d48a301",
+      "question": "Which Kevin Costner movie included an actor who also starred in \"Little Big League\"?",
+      "gold_answer": "\"Field of Dreams\"",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5ac3b8b8554299741d48a301_e00",
+        "5ac3b8b8554299741d48a301_e01",
+        "5ac3b8b8554299741d48a301_e02",
+        "5ac3b8b8554299741d48a301_e03"
+      ]
+    },
+    {
+      "question_id": "5ac531ea5542994611c8b419",
+      "question": "What team was formed in 1996 that starred players like Robert Parish?",
+      "gold_answer": "50 Greatest Players in National Basketball Association History",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ac531ea5542994611c8b419_e00",
+        "5ac531ea5542994611c8b419_e01"
+      ]
+    },
+    {
+      "question_id": "5adcc7395542990d50227d13",
+      "question": "Which amusement park at Coney Island, Brooklyn, New York City,  without being the grandest, was the island's longest lasting?",
+      "gold_answer": "Steeplechase Park",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adcc7395542990d50227d13_e00",
+        "5adcc7395542990d50227d13_e01"
+      ]
+    },
+    {
+      "question_id": "5adcf20f5542994ed6169c2c",
+      "question": "Who directed the Hindi remake of the Korean film that starred Uhm Jung-hwa, Kim Sang-kyung, and Song Young-Chang?",
+      "gold_answer": "Ribhu Dasgupta.",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adcf20f5542994ed6169c2c_e00",
+        "5adcf20f5542994ed6169c2c_e01"
+      ]
+    },
+    {
+      "question_id": "5add11935542994734353827",
+      "question": "Were the bands Skin Yard and Ostava from the U.S.?",
+      "gold_answer": "no",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5add11935542994734353827_e00",
+        "5add11935542994734353827_e01"
+      ]
+    },
+    {
+      "question_id": "5addc2b75542997dc7907017",
+      "question": "The Voyage is a wooden roller coaster located at a theme park divided into how many sections ?",
+      "gold_answer": "four sections",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5addc2b75542997dc7907017_e00",
+        "5addc2b75542997dc7907017_e01"
+      ]
+    },
+    {
+      "question_id": "5ade0cc85542990dbb2f7f37",
+      "question": "Is Ordos City more west than Yangzhong?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_comparison",
+      "evidence_ids": [
+        "5ade0cc85542990dbb2f7f37_e00",
+        "5ade0cc85542990dbb2f7f37_e01",
+        "5ade0cc85542990dbb2f7f37_e02",
+        "5ade0cc85542990dbb2f7f37_e03"
+      ]
+    },
+    {
+      "question_id": "5adea8cf55429939a52fe92d",
+      "question": "The musician who did \"Khalaara\" was born on what date?",
+      "gold_answer": "15 March 1983",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adea8cf55429939a52fe92d_e00",
+        "5adea8cf55429939a52fe92d_e01"
+      ]
+    },
+    {
+      "question_id": "5adefe645542992d7e9f926c",
+      "question": "Which tour did The Beatles release their album Dark Horse?",
+      "gold_answer": "American tour",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adefe645542992d7e9f926c_e00",
+        "5adefe645542992d7e9f926c_e01"
+      ]
+    },
+    {
+      "question_id": "5adf04c95542993a75d263d5",
+      "question": "which American soldier and serial killer was Death of a Soldier based on",
+      "gold_answer": "Edward Joseph Leonski",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adf04c95542993a75d263d5_e00",
+        "5adf04c95542993a75d263d5_e01"
+      ]
+    },
+    {
+      "question_id": "5adfa22655429942ec259ac4",
+      "question": "How many total staff (including part-time, flexible, and fixed contract staff) does the broadcaster, who released HyperNormalisation, employ?",
+      "gold_answer": "35,402",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adfa22655429942ec259ac4_e00",
+        "5adfa22655429942ec259ac4_e01"
+      ]
+    },
+    {
+      "question_id": "5adfc9a555429906c02daa42",
+      "question": "Who directed the 2017 horror-thriller film in which Barry Keoghan, Nicole Kidman, Colin Farrell, and Alicia Silverstone appeared?",
+      "gold_answer": "Yorgos Lanthimos",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5adfc9a555429906c02daa42_e00",
+        "5adfc9a555429906c02daa42_e01"
+      ]
+    },
+    {
+      "question_id": "5adff056554299603e4183cc",
+      "question": "What year did The Chronicle of Philanthropy's publishing overlap with Antic?",
+      "gold_answer": "1988",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_comparison",
+      "evidence_ids": [
+        "5adff056554299603e4183cc_e00",
+        "5adff056554299603e4183cc_e01",
+        "5adff056554299603e4183cc_e02",
+        "5adff056554299603e4183cc_e03"
+      ]
+    },
+    {
+      "question_id": "5ae0ead25542990adbacf6c8",
+      "question": "What is the name for plastic water-filled barriers that you might find along the MacArthur Road highway in Pennsylvania?",
+      "gold_answer": "Jersey barrier",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ae0ead25542990adbacf6c8_e00",
+        "5ae0ead25542990adbacf6c8_e01",
+        "5ae0ead25542990adbacf6c8_e02"
+      ]
+    },
+    {
+      "question_id": "5ae152a65542990adbacf74f",
+      "question": "When was the novel published  in 2010 which is part of the series of The Maze Runner?",
+      "gold_answer": "September 18, 2010",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 4,
+      "stratum": "4plus-hop_bridge",
+      "evidence_ids": [
+        "5ae152a65542990adbacf74f_e00",
+        "5ae152a65542990adbacf74f_e01",
+        "5ae152a65542990adbacf74f_e02",
+        "5ae152a65542990adbacf74f_e03"
+      ]
+    },
+    {
+      "question_id": "5ae1fbf05542997f29b3c1e7",
+      "question": "When was the American automobile club which has 2014 Trans-Am Series as the 46th running of the Sports formed?",
+      "gold_answer": "1944",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ae1fbf05542997f29b3c1e7_e00",
+        "5ae1fbf05542997f29b3c1e7_e01"
+      ]
+    },
+    {
+      "question_id": "5ae21937554299234fd043d3",
+      "question": "Who is descended from William, 4th Lord Livingston and was a statesman from New York City?",
+      "gold_answer": "Philip Livingston",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ae21937554299234fd043d3_e00",
+        "5ae21937554299234fd043d3_e01"
+      ]
+    },
+    {
+      "question_id": "5ae2661d554299495565da60",
+      "question": "Phil Ruffin, an American businessman born in 1935, owned a greyhound racing track called the Wichita Greyhound Park in which state?",
+      "gold_answer": "Kansas",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ae2661d554299495565da60_e00",
+        "5ae2661d554299495565da60_e01",
+        "5ae2661d554299495565da60_e02"
+      ]
+    },
+    {
+      "question_id": "5ae3263455429928c4239634",
+      "question": "On November 2, 2010, John Spratt lost to an AMerican politician who served in the South Carolina General Assembly from 2007 until when?",
+      "gold_answer": "2011",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ae3263455429928c4239634_e00",
+        "5ae3263455429928c4239634_e01",
+        "5ae3263455429928c4239634_e02"
+      ]
+    },
+    {
+      "question_id": "5ae383e15542992f92d822fb",
+      "question": "Which film is newer, The Apple Dumpling Gang or Heavyweights?",
+      "gold_answer": "Heavyweights",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5ae383e15542992f92d822fb_e00",
+        "5ae383e15542992f92d822fb_e01"
+      ]
+    },
+    {
+      "question_id": "5ae48a2b55429913cc204494",
+      "question": "Which singer is in the duo Sugarland, Jennifer Nettles or Roger Taylor?",
+      "gold_answer": "Jennifer Nettles",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_comparison",
+      "evidence_ids": [
+        "5ae48a2b55429913cc204494_e00",
+        "5ae48a2b55429913cc204494_e01",
+        "5ae48a2b55429913cc204494_e02"
+      ]
+    },
+    {
+      "question_id": "5ae4bb1255429913cc2044e7",
+      "question": "Does Linzhou, Henan have a larger population than Xingcheng?",
+      "gold_answer": "yes",
+      "question_type": "comparison",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_comparison",
+      "evidence_ids": [
+        "5ae4bb1255429913cc2044e7_e00",
+        "5ae4bb1255429913cc2044e7_e01"
+      ]
+    },
+    {
+      "question_id": "5ae52bc75542992663a4f12d",
+      "question": "Where was Nexon who was composed by Adam Gubman located at?",
+      "gold_answer": "South Korea",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ae52bc75542992663a4f12d_e00",
+        "5ae52bc75542992663a4f12d_e01"
+      ]
+    },
+    {
+      "question_id": "5ae5cf0b55429929b08079aa",
+      "question": "what caused the death of over 250 people in Accra, Ghana?",
+      "gold_answer": "an explosion and a fire occurred at a petrol station",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ae5cf0b55429929b08079aa_e00",
+        "5ae5cf0b55429929b08079aa_e01",
+        "5ae5cf0b55429929b08079aa_e02"
+      ]
+    },
+    {
+      "question_id": "5ae5ead6554299546bf82fd0",
+      "question": "Home was an animation film that included which Rihanna song that premiered on February 24, 2015?",
+      "gold_answer": "Towards the Sun",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 3,
+      "stratum": "3-hop_bridge",
+      "evidence_ids": [
+        "5ae5ead6554299546bf82fd0_e00",
+        "5ae5ead6554299546bf82fd0_e01",
+        "5ae5ead6554299546bf82fd0_e02"
+      ]
+    },
+    {
+      "question_id": "5ae616ce5542992663a4f259",
+      "question": "What are the names of the co-directors of the psychological horror film starring Emily Browning and Elizabeth Banks?",
+      "gold_answer": "Charles and Thomas Guard",
+      "question_type": "bridge",
+      "difficulty_level": "hard",
+      "evidence_count": 2,
+      "stratum": "2-hop_bridge",
+      "evidence_ids": [
+        "5ae616ce5542992663a4f259_e00",
+        "5ae616ce5542992663a4f259_e01"
+      ]
+    }
+  ]
+}

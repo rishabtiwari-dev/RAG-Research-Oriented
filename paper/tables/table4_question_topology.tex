@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Downstream Reranking Efficacy Stratified by Question Topology and Hop Count.} Paired performance across question types and evidence hop-count units ($N = 1{,}700$). Panel A partitions the benchmark by semantic topology ($1{,}358 + 342 = 1{,}700$). Panel B partitions by required evidence units ($1{,}145 + 408 + 147 = 1{,}700$). Panel C details the cross-classified interaction strata ($882 + 263 + 352 + 56 + 124 + 23 = 1{,}700$). $p_{\text{HB}}$ is evaluated within partition-aligned families ($m = 2$ for Panel A, $m = 3$ for Panel B, $m = 6$ for Panel C, per metric); W/L/T denotes CE wins / No-CE wins / ties.}
+\label{tab:question_topology}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r c c c r r r c c c r@{}}
+\toprule
+ & & \multicolumn{6}{c}{\textbf{Exact Match (EM, \%)}} & \multicolumn{6}{c}{\textbf{Token $F_1$ Score (\%)}} \\
+\cmidrule(lr){3-8} \cmidrule(lr){9-14}
+\textbf{Structural Stratum} & \textbf{$n$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} \\
+\midrule
+\multicolumn{14}{l}{\textit{\textbf{Panel A: Question Topology Partition}}} \\
+Bridge Questions & 1{,}358 & 30.78 & 36.30 & \twoline{+5.52}{[+3.83, +7.29]} & 120/45/1193 & \twoline{$4.57 \times 10^{-9}$}{($4.57 \times 10^{-9}$)} & +0.1604 & 40.26 & 48.27 & \twoline{+8.01}{[+6.27, +9.75]} & 200/69/1089 & \twoline{$3.85 \times 10^{-16}$}{($4.20 \times 10^{-16}$)} & +0.2372 \\
+Comparison Questions & 342 & 36.84 & 55.26 & \twoline{+18.42}{[+14.04, +22.81]} & 67/4/271 & \twoline{$8.74 \times 10^{-16}$}{($1.75 \times 10^{-15}$)} & +0.4414 & 43.64 & 64.13 & \twoline{+20.49}{[+16.02, +24.92]} & 83/6/253 & \twoline{$2.10 \times 10^{-16}$}{($4.20 \times 10^{-16}$)} & +0.4853 \\
+\midrule
+\multicolumn{14}{l}{\textit{\textbf{Panel B: Supporting Fact Hop-Count Partition}}} \\
+2-Hop Evidence Units & 1{,}145 & 29.78 & 38.78 & \twoline{+9.00}{[+6.81, +11.18]} & 138/35/972 & \twoline{$1.15 \times 10^{-15}$}{($3.45 \times 10^{-15}$)} & +0.2378 & 38.80 & 50.77 & \twoline{+11.97}{[+9.83, +14.06]} & 212/52/881 & \twoline{$7.27 \times 10^{-24}$}{($2.18 \times 10^{-23}$)} & +0.3261 \\
+3-Hop Evidence Units & 408 & 36.52 & 43.14 & \twoline{+6.62}{[+3.19, +10.05]} & 39/12/357 & \twoline{$1.98 \times 10^{-4}$}{($3.96 \times 10^{-4}$)} & +0.1903 & 45.43 & 53.42 & \twoline{+7.99}{[+4.57, +11.60]} & 54/18/336 & \twoline{$1.76 \times 10^{-5}$}{($3.53 \times 10^{-5}$)} & +0.2253 \\
+4+-Hop Evidence Units & 147 & 36.73 & 42.18 & \twoline{+5.44}{[+0.68, +10.20]} & 10/2/135 & \twoline{0.0386}{(0.0386)} & +0.1934 & 45.14 & 51.43 & \twoline{+6.29}{[+1.57, +10.99]} & 17/5/125 & \twoline{0.0100}{(0.0100)} & +0.2042 \\
+\midrule
+\multicolumn{14}{l}{\textit{\textbf{Panel C: Topology $\times$ Hop-Count Interaction Strata}}} \\
+2-Hop Bridge & 882 & 27.32 & 32.99 & \twoline{+5.67}{[+3.29, +8.05]} & 82/32/768 & \twoline{$3.14 \times 10^{-6}$}{($1.57 \times 10^{-5}$)} & +0.1596 & 36.90 & 45.73 & \twoline{+8.83}{[+6.66, +11.02]} & 142/47/693 & \twoline{$1.42 \times 10^{-12}$}{($7.10 \times 10^{-12}$)} & +0.2608 \\
+2-Hop Comparison & 263 & 38.02 & 58.17 & \twoline{+20.15}{[+15.20, +25.86]} & 56/3/204 & \twoline{$1.19 \times 10^{-13}$}{($7.14 \times 10^{-13}$)} & +0.4693 & 45.15 & 67.65 & \twoline{+22.50}{[+17.34, +28.01]} & 70/5/188 & \twoline{$3.50 \times 10^{-14}$}{($2.10 \times 10^{-13}$)} & +0.5180 \\
+3-Hop Bridge & 352 & 36.93 & 42.61 & \twoline{+5.68}{[+2.27, +9.38]} & 31/11/310 & \twoline{0.0029}{(0.0115)} & +0.1665 & 46.36 & 53.52 & \twoline{+7.16}{[+3.60, +10.74]} & 45/17/290 & \twoline{$3.13 \times 10^{-4}$}{(0.0013)} & +0.2050 \\
+3-Hop Comparison & 56 & 33.93 & 46.43 & \twoline{+12.50}{[+1.79, +23.21]} & 8/1/47 & \twoline{0.0391}{(0.1172)} & +0.3252 & 39.58 & 52.80 & \twoline{+13.21}{[+3.21, +23.21]} & 9/1/46 & \twoline{0.0116}{(0.0349)} & +0.3426 \\
+4+-Hop Bridge & 124 & 37.90 & 41.94 & \twoline{+4.03}{[$-$0.81, +8.87]} & 7/2/115 & \twoline{0.1797}{(0.3594)} & +0.1508 & 46.79 & 51.43 & \twoline{+4.64}{[$-$0.45, +9.85]} & 13/5/106 & \twoline{0.0582}{(0.0914)} & +0.1555 \\
+4+-Hop Comparison & 23 & 30.43 & 43.48 & \twoline{+13.04}{[+0.00, +26.09]} & 3/0/20 & \twoline{0.2500}{(0.3594)} & +0.3788 & 36.23 & 51.45 & \twoline{+15.22}{[+4.35, +30.43]} & 4/0/19 & \twoline{0.0457}{(0.0914)} & +0.4330 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} Comparison questions show a +18.42~pp EM gain versus +5.52~pp for Bridge questions. Within complete pools ($n = 833 + 278 = 1{,}111$), comparison queries ($n = 278$) have a 53.60\% promotion rate ($149 / 278$), 41.73\% already saturated ($116 / 278$), 4.68\% unrecovered ($13 / 278$), and 0.00\% ($0 / 278$) demotions, whereas bridge queries ($n = 833$) have a 27.73\% promotion rate ($231 / 833$), 54.02\% already saturated ($450 / 833$), 14.17\% unrecovered ($118 / 833$), and a 4.08\% demotion rate ($34 / 833$). Hop-count units denote the number of required gold supporting-fact units; every query requires exactly two gold documents. Panel C cells with small $n$ (notably the 4+-Hop and 3-Hop Comparison cells) have wide intervals; see $p_{\text{HB}}$ for which cells remain significant after correction.
+\end{minipage}
+\end{table*}

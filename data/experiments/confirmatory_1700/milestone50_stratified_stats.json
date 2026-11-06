@@ -1,0 +1,409 @@
+{
+  "metadata": {
+    "title": "Milestone 50 Stratified Statistics, Forensic Audit, and Confirmatory Power Verification",
+    "created_at": "2026-10-29T00:52:11.411817+00:00",
+    "run_id": "pilot_20k_5n_20261027_183528",
+    "configuration_fingerprint": "cdfed6b312bd09642ee825c95ffc0dc20f870f5cc34f779ffdc28b42cb914680",
+    "sample_size": 50
+  },
+  "forensic_negative_deltas": [
+    {
+      "query_id": "5a732aa055429901807daf9f",
+      "question": "What year did the largest convention center in the U.S. state of Georgia open?",
+      "question_type": "bridge",
+      "hop_count": 2,
+      "coverage_stratum": "2/2",
+      "transition_category": "ALREADY_SATURATED",
+      "context_change_category": "DIFFERENT_TOP_N_SET",
+      "gold_answers": [
+        "1976"
+      ],
+      "no_ce_answer": "1976",
+      "ce_answer": "1",
+      "no_ce_em": 1.0,
+      "ce_em": 0.0,
+      "delta_em": -1.0,
+      "no_ce_f1": 1.0,
+      "ce_f1": 0.0,
+      "delta_f1": -1.0,
+      "no_ce_gold_ranks": {
+        "5a732aa055429901807daf9f_e00": [
+          1
+        ],
+        "5a732aa055429901807daf9f_e01": [
+          2
+        ]
+      },
+      "ce_gold_ranks": {
+        "5a732aa055429901807daf9f_e00": [
+          1
+        ],
+        "5a732aa055429901807daf9f_e01": [
+          2
+        ]
+      },
+      "classification": "OUTPUT_TRUNCATION",
+      "classification_notes": "Premature generation truncation by provider (e.g., '1' for '1976', 'Mickey Gil' for 'Mickey Gilley', '200' for '2006')."
+    },
+    {
+      "query_id": "5a875154554299211dda2be7",
+      "question": "Who founded the honky tonk that is at the center  of John Travolta's  third major acting role?",
+      "question_type": "bridge",
+      "hop_count": 3,
+      "coverage_stratum": "3/3",
+      "transition_category": "ALREADY_SATURATED",
+      "context_change_category": "DIFFERENT_TOP_N_SET",
+      "gold_answers": [
+        "Mickey Gilley"
+      ],
+      "no_ce_answer": "Mickey Gilley",
+      "ce_answer": "Mickey Gil",
+      "no_ce_em": 1.0,
+      "ce_em": 0.0,
+      "delta_em": -1.0,
+      "no_ce_f1": 1.0,
+      "ce_f1": 0.5,
+      "delta_f1": -0.5,
+      "no_ce_gold_ranks": {
+        "5a875154554299211dda2be7_e00": [
+          1
+        ],
+        "5a875154554299211dda2be7_e01": [
+          1
+        ],
+        "5a875154554299211dda2be7_e02": [
+          5
+        ]
+      },
+      "ce_gold_ranks": {
+        "5a875154554299211dda2be7_e00": [
+          1
+        ],
+        "5a875154554299211dda2be7_e01": [
+          1
+        ],
+        "5a875154554299211dda2be7_e02": [
+          3
+        ]
+      },
+      "classification": "OUTPUT_TRUNCATION",
+      "classification_notes": "Premature generation truncation by provider (e.g., '1' for '1976', 'Mickey Gil' for 'Mickey Gilley', '200' for '2006')."
+    },
+    {
+      "query_id": "5a8769475542993e715abf2b",
+      "question": "The Old Ones are more powerful than which of the mightiest Gods?",
+      "question_type": "bridge",
+      "hop_count": 2,
+      "coverage_stratum": "2/2",
+      "transition_category": "ALREADY_SATURATED",
+      "context_change_category": "DIFFERENT_TOP_N_SET",
+      "gold_answers": [
+        "mightiest Gods in Palladium"
+      ],
+      "no_ce_answer": "the mightiest",
+      "ce_answer": "The might",
+      "no_ce_em": 0.0,
+      "ce_em": 0.0,
+      "delta_em": 0.0,
+      "no_ce_f1": 0.4,
+      "ce_f1": 0.0,
+      "delta_f1": -0.4,
+      "no_ce_gold_ranks": {
+        "5a8769475542993e715abf2b_e00": [
+          1
+        ],
+        "5a8769475542993e715abf2b_e01": [
+          2
+        ]
+      },
+      "ce_gold_ranks": {
+        "5a8769475542993e715abf2b_e00": [
+          1
+        ],
+        "5a8769475542993e715abf2b_e01": [
+          2
+        ]
+      },
+      "classification": "OUTPUT_TRUNCATION_AND_PHRASING",
+      "classification_notes": "Truncated generation prefix ('The might' vs No-CE 'the mightiest') on gold 'mightiest Gods in Palladium'."
+    },
+    {
+      "query_id": "5a8fdd9c55429916514e73de",
+      "question": "In which year did this American rapper and actor, from Cleveland, Ohio, who guest-featured in the album \"Excuse My French\" first release a mixtape?",
+      "question_type": "bridge",
+      "hop_count": 3,
+      "coverage_stratum": "3/3",
+      "transition_category": "ALREADY_SATURATED",
+      "context_change_category": "DIFFERENT_TOP_N_SET",
+      "gold_answers": [
+        "2006"
+      ],
+      "no_ce_answer": "2006",
+      "ce_answer": "200",
+      "no_ce_em": 1.0,
+      "ce_em": 0.0,
+      "delta_em": -1.0,
+      "no_ce_f1": 1.0,
+      "ce_f1": 0.0,
+      "delta_f1": -1.0,
+      "no_ce_gold_ranks": {
+        "5a8fdd9c55429916514e73de_e00": [
+          2
+        ],
+        "5a8fdd9c55429916514e73de_e01": [
+          1
+        ],
+        "5a8fdd9c55429916514e73de_e02": [
+          1
+        ]
+      },
+      "ce_gold_ranks": {
+        "5a8fdd9c55429916514e73de_e00": [
+          1
+        ],
+        "5a8fdd9c55429916514e73de_e01": [
+          2
+        ],
+        "5a8fdd9c55429916514e73de_e02": [
+          2
+        ]
+      },
+      "classification": "OUTPUT_TRUNCATION",
+      "classification_notes": "Premature generation truncation by provider (e.g., '1' for '1976', 'Mickey Gil' for 'Mickey Gilley', '200' for '2006')."
+    }
+  ],
+  "stratified_statistics": {
+    "overall_pilot": {
+      "label": "Overall Pilot (N=50)",
+      "sample_size": 50,
+      "exact_match": {
+        "mean_no_ce": 0.32,
+        "mean_ce": 0.36,
+        "mean_delta": 0.04,
+        "std_delta": 0.402,
+        "wins": 5,
+        "losses": 3,
+        "ties": 42,
+        "mcnemar_exact_p": 0.726562,
+        "bootstrap_ci_95": [
+          -0.08,
+          0.16
+        ]
+      },
+      "token_f1": {
+        "mean_no_ce": 0.3951,
+        "mean_ce": 0.502,
+        "mean_delta": 0.1068,
+        "std_delta": 0.4325,
+        "wins": 10,
+        "losses": 4,
+        "ties": 36,
+        "wilcoxon_statistic": 171.0,
+        "wilcoxon_pratt_p": 0.102195,
+        "bootstrap_ci_95": [
+          -0.0173,
+          0.233
+        ]
+      }
+    },
+    "promoted_stratum": {
+      "label": "PROMOTED Stratum (n=14)",
+      "sample_size": 14,
+      "exact_match": {
+        "mean_no_ce": 0.2143,
+        "mean_ce": 0.5714,
+        "mean_delta": 0.3571,
+        "std_delta": 0.4972,
+        "wins": 5,
+        "losses": 0,
+        "ties": 9,
+        "mcnemar_exact_p": 0.0625,
+        "bootstrap_ci_95": [
+          0.1429,
+          0.6429
+        ]
+      },
+      "token_f1": {
+        "mean_no_ce": 0.3071,
+        "mean_ce": 0.7595,
+        "mean_delta": 0.4524,
+        "std_delta": 0.4823,
+        "wins": 7,
+        "losses": 0,
+        "ties": 7,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_pratt_p": 0.008823,
+        "bootstrap_ci_95": [
+          0.2143,
+          0.7143
+        ]
+      }
+    },
+    "already_saturated_stratum": {
+      "label": "ALREADY_SATURATED Stratum (n=18)",
+      "sample_size": 18,
+      "exact_match": {
+        "mean_no_ce": 0.6111,
+        "mean_ce": 0.4444,
+        "mean_delta": -0.1667,
+        "std_delta": 0.3835,
+        "wins": 0,
+        "losses": 3,
+        "ties": 15,
+        "mcnemar_exact_p": 0.25,
+        "bootstrap_ci_95": [
+          -0.3333,
+          0.0
+        ]
+      },
+      "token_f1": {
+        "mean_no_ce": 0.7032,
+        "mean_ce": 0.648,
+        "mean_delta": -0.0552,
+        "std_delta": 0.4723,
+        "wins": 3,
+        "losses": 4,
+        "ties": 11,
+        "wilcoxon_statistic": 43.0,
+        "wilcoxon_pratt_p": 0.635051,
+        "bootstrap_ci_95": [
+          -0.2667,
+          0.1619
+        ]
+      }
+    },
+    "complete_pool_stratum": {
+      "label": "Complete Pool (n=35)",
+      "sample_size": 35,
+      "exact_match": {
+        "mean_no_ce": 0.4286,
+        "mean_ce": 0.4857,
+        "mean_delta": 0.0571,
+        "std_delta": 0.4816,
+        "wins": 5,
+        "losses": 3,
+        "ties": 27,
+        "mcnemar_exact_p": 0.726562,
+        "bootstrap_ci_95": [
+          -0.0857,
+          0.2286
+        ]
+      },
+      "token_f1": {
+        "mean_no_ce": 0.5131,
+        "mean_ce": 0.6656,
+        "mean_delta": 0.1526,
+        "std_delta": 0.5122,
+        "wins": 10,
+        "losses": 4,
+        "ties": 21,
+        "wilcoxon_statistic": 111.0,
+        "wilcoxon_pratt_p": 0.099867,
+        "bootstrap_ci_95": [
+          -0.0067,
+          0.3249
+        ]
+      }
+    },
+    "incomplete_pool_stratum": {
+      "label": "Incomplete Pool (n=15)",
+      "sample_size": 15,
+      "exact_match": {
+        "mean_no_ce": 0.0667,
+        "mean_ce": 0.0667,
+        "mean_delta": 0.0,
+        "std_delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 15,
+        "mcnemar_exact_p": 1.0,
+        "bootstrap_ci_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "token_f1": {
+        "mean_no_ce": 0.12,
+        "mean_ce": 0.12,
+        "mean_delta": 0.0,
+        "std_delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 15,
+        "wilcoxon_statistic": 0.0,
+        "wilcoxon_pratt_p": 1.0,
+        "bootstrap_ci_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "power_and_sample_size": {
+    "overall_f1": {
+      "mean_delta": 0.1068,
+      "std_delta": 0.4325,
+      "effect_size_dz": 0.2469,
+      "n_required_80_power": 129,
+      "n_required_90_power": 173,
+      "achieved_power_at_target_n": 1.0,
+      "target_n": 1700
+    },
+    "overall_em": {
+      "mean_delta": 0.04,
+      "std_delta": 0.402,
+      "effect_size_dz": 0.0995,
+      "n_required_80_power": 793,
+      "n_required_90_power": 1062,
+      "achieved_power_at_target_n": 0.983929,
+      "target_n": 1700
+    },
+    "promoted_f1": {
+      "mean_delta": 0.4524,
+      "std_delta": 0.4823,
+      "effect_size_dz": 0.938,
+      "n_required_80_power": 9,
+      "n_required_90_power": 12,
+      "achieved_power_at_target_n": 1.0,
+      "target_n": 380
+    },
+    "promoted_em": {
+      "mean_delta": 0.3571,
+      "std_delta": 0.4972,
+      "effect_size_dz": 0.7182,
+      "n_required_80_power": 16,
+      "n_required_90_power": 21,
+      "achieved_power_at_target_n": 1.0,
+      "target_n": 380
+    }
+  },
+  "confirmatory_projections": {
+    "observed_rates_per_query": {
+      "generation_calls_per_query": 2,
+      "mean_prompt_tokens": 1449.44,
+      "mean_completion_tokens": 5.48,
+      "mean_cost_usd": 0.00011,
+      "mean_runtime_seconds": 11.66
+    },
+    "pilot_completion_q51_to_q100": {
+      "queries": 50,
+      "generation_calls": 100,
+      "projected_prompt_tokens": 72472,
+      "projected_completion_tokens": 274,
+      "projected_cost_usd": 0.0055,
+      "projected_cost_inr": 0.46,
+      "projected_runtime_seconds": 582.8,
+      "projected_runtime_hours": 0.16
+    },
+    "confirmatory_experiment_1700": {
+      "queries": 1700,
+      "generation_calls": 3400,
+      "projected_prompt_tokens": 2464048,
+      "projected_completion_tokens": 9316,
+      "projected_cost_usd": 0.1876,
+      "projected_cost_inr": 15.76,
+      "projected_runtime_seconds": 19813.8,
+      "projected_runtime_hours": 5.5
+    }
+  }
+}

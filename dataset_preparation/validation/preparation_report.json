@@ -1,0 +1,146 @@
+{
+  "validation_suite": "S2.13 V1-V18 Substrate Validation",
+  "verdict": "PASS WITH WARNINGS",
+  "total_checks": 18,
+  "passed_checks": 18,
+  "failed_checks": 0,
+  "warnings_count": 2,
+  "failures": [],
+  "warnings": [
+    "V2 Evidence integrity: 13 mismatch(es) detected in raw benchmark dataset (appropriately isolated).",
+    "V3 Evidence completeness: 1 evidence unit(s) unmapped due to source dataset index corruption."
+  ],
+  "checks": {
+    "V1_question_integrity": {
+      "status": "PASS",
+      "total_questions": 7405,
+      "unique_ids": 7405,
+      "invalid_questions": 0,
+      "missing_answers": 0,
+      "zero_evidence_questions": 0
+    },
+    "V2_evidence_integrity": {
+      "status": "PASS_WITH_WARNING",
+      "total_evidence_units": 18005,
+      "valid_evidence_units": 17992,
+      "mismatches": 13
+    },
+    "V3_evidence_completeness": {
+      "status": "PASS_WITH_WARNING",
+      "total_evidence": 18005,
+      "mapped_evidence": 18004,
+      "unmapped_evidence": 1
+    },
+    "V4_deterministic_mapping": {
+      "status": "PASS",
+      "positive_containment": true,
+      "negative_containment": true,
+      "partial_containment_rejected": true
+    },
+    "V5_exact_coverage_calculation": {
+      "status": "PASS",
+      "tested_cases": 11,
+      "no_forced_percentage_rounding": true
+    },
+    "V6_evidence_presence_vector": {
+      "status": "PASS",
+      "vector": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "reconstructed_coverage": 0.5,
+      "expected_coverage": 0.5
+    },
+    "V7_many_to_one_mapping": {
+      "status": "PASS",
+      "evidence_units_present": 2,
+      "coverage": 0.6667,
+      "correctly_counts_evidence_not_candidates": true
+    },
+    "V8_one_to_many_mapping": {
+      "status": "PASS",
+      "presence_value": 1,
+      "binary_presence_preserved": true
+    },
+    "V9_rank_reconstruction": {
+      "status": "PASS",
+      "reconstructed_rank_vector": [
+        2,
+        4
+      ],
+      "expected_rank_vector": [
+        2,
+        4
+      ]
+    },
+    "V10_normalized_evidence_positions": {
+      "status": "PASS",
+      "K": 10,
+      "raw_ranks": [
+        1,
+        5,
+        10
+      ],
+      "normalized_ranks": [
+        0.0,
+        0.4444,
+        1.0
+      ],
+      "bounded_in_0_1": true
+    },
+    "V11_coverage_distribution_separation": {
+      "status": "PASS",
+      "coverage_a": 1.0,
+      "coverage_b": 1.0,
+      "ranks_a": [
+        1,
+        2
+      ],
+      "ranks_b": [
+        8,
+        10
+      ],
+      "orthogonal_constructs_verified": true
+    },
+    "V12_k_separation": {
+      "status": "PASS",
+      "coverage_k10": 1.0,
+      "coverage_k20": 1.0,
+      "coverage_independent_of_k": true
+    },
+    "V13_gold_blind_model_input": {
+      "status": "PASS",
+      "forbidden_keys_absent": true
+    },
+    "V14_identifier_safety": {
+      "status": "PASS",
+      "samples_audited": 504,
+      "bad_semantic_identifiers": 0,
+      "opaque_identifier_rule_verified": true
+    },
+    "V15_no_ce_ce_pool_identity": {
+      "status": "PASS",
+      "identical_candidate_pool_invariant_enforced": true
+    },
+    "V16_no_outcome_contamination": {
+      "status": "PASS",
+      "no_backward_feedback_detected": true
+    },
+    "V17_reproducibility": {
+      "status": "PASS",
+      "deterministic_reproducibility_verified": true
+    },
+    "V18_failure_classification": {
+      "status": "PASS",
+      "failure_classes_defined": [
+        "DATA_FAILURE",
+        "MAPPING_FAILURE",
+        "IMPLEMENTATION_FAILURE",
+        "PROTOCOL_FAILURE",
+        "SCIENTIFIC_LIMITATION"
+      ]
+    }
+  }
+}

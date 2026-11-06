@@ -1,0 +1,42 @@
+{
+  "run_id": "pilot_20k_5n_20261027_183528",
+  "batch_number": 16,
+  "batch_size": 5,
+  "model": "gemini-3.8-flash",
+  "configuration_fingerprint": "cdfed6b312bd09642ee825c95ffc0dc20f870f5cc34f779ffdc28b42cb914680",
+  "project_profile": {
+    "profile_name": "free_tier",
+    "api_key_env_var": "GEMINI_API_KEY_FREE",
+    "project_id": "free-tier-project",
+    "model_name": "gemini-3.8-flash",
+    "description": "Free-tier restricted project profile without prepayment billing.",
+    "masked_key": "[KEY:sha256:2c21964a]",
+    "has_credential": true
+  },
+  "timestamps": {
+    "started_at": "2026-10-29T00:32:59.418821+00:00",
+    "completed_at": "2026-10-29T00:33:59.041546+00:00",
+    "duration_seconds": 59.6
+  },
+  "batch_metrics": {
+    "queries_attempted": 5,
+    "successful_pairs": 5,
+    "incomplete_pairs": 0,
+    "failed_pairs": 0,
+    "generation_calls_dispatched": 10,
+    "http_attempts": 10,
+    "max_http_attempts": 12,
+    "retries": 0,
+    "prompt_tokens": 7780,
+    "completion_tokens": 22,
+    "total_tokens": 8944,
+    "estimated_cost_usd": 0.00059,
+    "stop_reason": "BATCH_COMPLETED"
+  },
+  "workload_breakdown": {
+    "total_manifest_queries": 100,
+    "cumulative_valid_pairs": 40,
+    "cumulative_failed_or_incomplete": 0,
+    "unattempted_queries_remaining": 60
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "manifest_info": {
+    "path": "data\\pilot\\pilot_manifest.json",
+    "fingerprint": "086f5ce4d99ef7fd153625c7b5435b8be9c2543a4a0d8944404b25640e26aae6",
+    "seed": 42
+  },
+  "config": {
+    "k": 20,
+    "n": 5,
+    "retriever": "BM25Retriever",
+    "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "generation_model": "gemini-2.5-flash",
+    "gen_config_fingerprint": "a8024317b2fca072769d1cd258f718bfc6ea2adb731403e1ae0d94543c946af3"
+  },
+  "operational_metrics": {
+    "run_id": "pilot_20k_5n_20261013_230419",
+    "total_queries": 1,
+    "valid_pairs": 0,
+    "failed_pairs": 1,
+    "bm25_build_seconds": 4.94,
+    "ce_load_seconds": 12.11,
+    "total_run_duration_seconds": 10.87,
+    "mean_retrieval_seconds": 0.588,
+    "mean_rerank_seconds": 0.422,
+    "mean_no_ce_gen_seconds": 9.431,
+    "mean_ce_gen_seconds": 0.408,
+    "mean_query_total_seconds": 10.869
+  },
+  "research_summary": {
+    "total_records": 1,
+    "valid_pairs": 0,
+    "failed_pairs": 1,
+    "mean_no_ce_em": null,
+    "mean_no_ce_f1": null,
+    "mean_ce_em": null,
+    "mean_ce_f1": null,
+    "mean_delta_em": null,
+    "mean_delta_f1": null,
+    "median_delta_f1": null,
+    "mcnemar_em": null,
+    "wilcoxon_f1": null,
+    "bootstrap_ci_delta_em": null,
+    "bootstrap_ci_delta_f1": null,
+    "exclusion_reasons": {
+      "QUOTA_EXHAUSTED": 1
+    },
+    "stratified_by_coverage": {},
+    "is_synthetic": false,
+    "metadata": {}
+  },
+  "distribution_audit": {
+    "total_queries": 1,
+    "valid_pairs": 0,
+    "starved_pools": 0,
+    "starvation_rate": 0.0,
+    "pre_reranking_coverage_counts": {
+      "1/2": 1
+    },
+    "track_a_placement": {
+      "head_total": 1,
+      "mid_total": 0,
+      "tail_total": 0,
+      "total_matched_units": 1
+    },
+    "track_b_spacing": {
+      "defined_count": 0,
+      "defined_rate": 0.0,
+      "undefined_counts_by_reason": {
+        "SINGLE_EVIDENCE_UNIT": 1
+      },
+      "mean_span": null,
+      "min_span": null,
+      "max_span": null
+    }
+  }
+}

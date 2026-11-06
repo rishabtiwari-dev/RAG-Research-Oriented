@@ -1,0 +1,44 @@
+[
+  {
+    "question": "What is Rishab Tiwari's educational background?",
+    "ground_truth": "Rishab Tiwari is a Computer Science student focused on AI.",
+    "reference_context": [
+      "Computer Science student focused on AI"
+    ]
+  },
+  {
+    "question": "What programming languages does Rishab know?",
+    "ground_truth": "Rishab knows Python and uses it for AI and backend development.",
+    "reference_context": [
+      "Python",
+      "FastAPI",
+      "REST APIs"
+    ]
+  },
+  {
+    "question": "What generative AI tools has Rishab worked with?",
+    "ground_truth": "Rishab has worked with OpenAI APIs, Gemini, Claude, and Hugging Face.",
+    "reference_context": [
+      "OpenAI APIs",
+      "Gemini",
+      "Claude",
+      "Hugging Face"
+    ]
+  },
+  {
+    "question": "What is Rishab's contact information?",
+    "ground_truth": "Rishab's email is rishi250111256@gmail.com and his phone is 7820905076.",
+    "reference_context": [
+      "rishi250111256@gmail.com",
+      "7820905076"
+    ]
+  },
+  {
+    "question": "Has Rishab contributed to open source projects?",
+    "ground_truth": "Yes, Rishab has contributed to AI agents repositories using GitHub workflows.",
+    "reference_context": [
+      "Contributed to AI agents repository",
+      "GitHub workflows"
+    ]
+  }
+]

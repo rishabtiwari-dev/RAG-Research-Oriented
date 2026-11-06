@@ -1,0 +1,25 @@
+{
+  "total_queries": 50,
+  "valid_pairs": 50,
+  "starved_pools": 0,
+  "starvation_rate": 0.0,
+  "pre_reranking_coverage_counts": {
+    "2/2": 1,
+    "3/3": 3,
+    "4/4": 1
+  },
+  "track_a_placement": {
+    "head_total": 9,
+    "mid_total": 1,
+    "tail_total": 0,
+    "total_matched_units": 10
+  },
+  "track_b_spacing": {
+    "defined_count": 5,
+    "defined_rate": 0.1,
+    "undefined_counts_by_reason": {},
+    "mean_span": 3.0,
+    "min_span": 1,
+    "max_span": 9
+  }
+}

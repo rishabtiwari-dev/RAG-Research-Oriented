@@ -1,0 +1,23 @@
+{
+  "dataset_name": "HotpotQA",
+  "dataset_version": "v1.0",
+  "source_split": "dev_distractor",
+  "preparation_version": "s2.12-v1",
+  "evidence_unit": "document_sentence",
+  "coverage_definition": "required_evidence_present / total_required_evidence",
+  "mapping_method": "deterministic_containment",
+  "primary_ground_truth": "dataset_supporting_facts",
+  "chunking_status": "deferred_to_experimental_pipeline",
+  "leakage_policy_version": "s2.11-v1",
+  "eligibility_policy_version": "s2.10-v1",
+  "random_seed": 42,
+  "statistics": {
+    "num_questions_total": 7405,
+    "num_questions_eligible": 7404,
+    "num_questions_ineligible": 1,
+    "num_corpus_documents": 66576,
+    "num_evidence_units": 18005,
+    "num_evidence_mappings": 18005,
+    "eligibility_rate": 0.9999
+  }
+}

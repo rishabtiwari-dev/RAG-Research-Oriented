@@ -1,0 +1,6 @@
+row_index,question,ground_truth,generated_answer,model,latency_s,retrieval_time_s,generation_time_s,num_sources,top_source_score
+0,What is Rishab Tiwari's educational background?,Rishab Tiwari is a Computer Science student focused on AI.,[offline mode — generation skipped],offline,0.0,0.0,0.0,1,0.5420815348625183
+1,What programming languages does Rishab know?,Rishab knows Python and uses it for AI and backend development.,[offline mode — generation skipped],offline,0.0,0.0,0.0,2,0.5415996313095093
+2,What generative AI tools has Rishab worked with?,"Rishab has worked with OpenAI APIs, Gemini, Claude, and Hugging Face.",[offline mode — generation skipped],offline,0.0,0.0,0.0,2,0.5783445239067078
+3,What is Rishab's contact information?,Rishab's email is rishi250111256@gmail.com and his phone is 7820905076.,[offline mode — generation skipped],offline,0.0,0.0,0.0,1,0.46699512004852295
+4,Has Rishab contributed to open source projects?,"Yes, Rishab has contributed to AI agents repositories using GitHub workflows.",[offline mode — generation skipped],offline,0.0,0.0,0.0,2,0.43210387229919434

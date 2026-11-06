@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Downstream Treatment Effects Across Post-Reranking Evidence Transition Categories.} Observational decomposition of downstream paired performance conditional on observed gold-document movement across the top-5 context boundary. Transition categories form an exhaustive partition of the $N = 1{,}700$ confirmatory benchmark ($380 + 566 + 131 + 34 + 589 = 1{,}700$). $p_{\text{HB}}$ is computed within the 5-category single-metric transition family ($m = 5$ per metric); W/L/T denotes CE wins / No-CE wins / ties.}
+\label{tab:transition_categories}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r c c c r r r c c c r@{}}
+\toprule
+ & & \multicolumn{6}{c}{\textbf{Exact Match (EM, \%)}} & \multicolumn{6}{c}{\textbf{Token $F_1$ Score (\%)}} \\
+\cmidrule(lr){3-8} \cmidrule(lr){9-14}
+\textbf{Transition Category} & \textbf{$n$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} \\
+\midrule
+\textsc{Promoted} & 380 & 20.00 & 61.58 & \twoline{+41.58}{[+36.32, +46.58]} & 161/3/216 & \twoline{$6.29 \times 10^{-44}$}{($3.14 \times 10^{-43}$)} & +0.8164 & 26.83 & 76.97 & \twoline{+50.14}{[+45.08, +54.76]} & 223/4/153 & \twoline{$7.97 \times 10^{-47}$}{($3.99 \times 10^{-46}$)} & +1.0614 \\
+\textsc{Already\_Saturated} & 566 & 64.49 & 61.84 & \twoline{$-$2.65}{[$-$4.77, $-$0.53]} & 10/25/531 & \twoline{0.0167}{(0.0500)} & $-$0.1071 & 80.32 & 78.70 & \twoline{$-$1.62}{[$-$2.97, $-$0.22]} & 23/35/508 & \twoline{0.1013}{(0.1013)} & $-$0.0959 \\
+\textsc{Unrecovered} & 131 & 18.32 & 22.14 & \twoline{+3.82}{[$-$0.76, +8.40]} & 7/2/122 & \twoline{0.1797}{(0.3594)} & +0.1466 & 23.70 & 30.60 & \twoline{+6.89}{[+2.34, +11.63]} & 15/4/112 & \twoline{0.0103}{(0.0308)} & +0.2499 \\
+\textsc{Demoted} & 34 & 64.71 & 23.53 & \twoline{$-$41.18}{[$-$58.82, $-$26.47]} & 0/14/20 & \twoline{$1.22 \times 10^{-4}$}{($4.88 \times 10^{-4}$)} & $-$0.8243 & 86.07 & 30.94 & \twoline{$-$55.13}{[$-$70.22, $-$40.74]} & 0/22/12 & \twoline{$5.10 \times 10^{-6}$}{($2.04 \times 10^{-5}$)} & $-$1.2308 \\
+\textsc{Incomplete\_Pool} & 589 & 9.68 & 10.36 & \twoline{+0.68}{[$-$0.51, +1.87]} & 9/5/575 & \twoline{0.4240}{(0.4240)} & +0.0441 & 13.43 & 14.66 & \twoline{+1.23}{[$-$0.07, +2.52]} & 22/10/557 & \twoline{0.0340}{(0.0680)} & +0.0776 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Methodological Note:} Transition categories are post-reranking observational decompositions conditional on observed document movement across the top-5 boundary, not independently randomized experimental arms. They describe where downstream accuracy changes occurred rather than pre-treatment causal mechanisms. In \textsc{Promoted} ($n = 380$), reranking moved missing gold documents into the top-5 context: +41.58~pp EM ($161$ CE wins vs. $3$ losses, paired $d_z$ = +0.8164). In \textsc{Already\_Saturated} ($n = 566$), all gold evidence was already in the BM25 top-5 context and reranking changed: $-$2.65~pp EM ($10$ CE wins vs. $25$ losses, paired $d_z$ = $-$0.1071). In \textsc{Demoted} ($n = 34$), reranking displaced gold evidence out of the top-5 context, changing: $-$41.18~pp EM ($0$ CE wins vs. $14$ losses, paired $d_z$ = $-$0.8243). For \textsc{Unrecovered} ($n = 131$), EM is non-significant (+3.82~pp, $p_{\text{HB}} = 0.3594$), whereas token $F_1$ (+6.89~pp, $p_{\text{raw}} = 0.0103$) yields single-metric $p_{\text{HB}} = 0.0308$ ($m = 5$) but joint EM+$F_1$ $p_{\text{HB,Jt}} = 0.0617$ ($2m = 10$). Similarly, \textsc{Incomplete\_Pool} ($n = 589$) is identical to Incomplete Evidence Pool in Table~\ref{tab:evidence_coverage} Panel~A: its $F_1$ $p_{\text{raw}} = 0.0340$ yields single-metric $p_{\text{HB}} = 0.0680$ here ($m = 5$) versus $p_{\text{HB}} = 0.0340$ in Table~\ref{tab:evidence_coverage} Panel~A ($m = 2$, joint $p_{\text{HB,Jt}} = 0.0680$). Both token $F_1$ results are therefore interpreted as borderline / family-dependent while EM is null.
+\end{minipage}
+\end{table*}

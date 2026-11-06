@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Downstream Generation Accuracy Gated by Pre-Reranking Candidate Pool Evidence Coverage.} Paired treatment effects stratified by initial BM25 candidate pool ($K = 20$) coverage. Panel A partitions the confirmatory benchmark into mutually exclusive and exhaustive subsets by binary evidence completeness ($1{,}111 + 589 = 1{,}700$). Panel B reports five granular sentence-level supporting-fact coverage strata ($733 + 401 + 271 + 80 + 88 = 1{,}573$), which cover 1{,}573 of the 1{,}700 queries; the remaining 127 queries fall in other coverage fractions that are not reported here. $p_{\text{HB}}$ is controlled via Holm-Bonferroni step-down within the partition-aligned single-metric families ($m = 2$ for Panel A, $m = 5$ for Panel B, per metric); W/L/T denotes CE wins / No-CE wins / ties.}
+\label{tab:evidence_coverage}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r c c c r r r c c c r@{}}
+\toprule
+ & & \multicolumn{6}{c}{\textbf{Exact Match (EM, \%)}} & \multicolumn{6}{c}{\textbf{Token $F_1$ Score (\%)}} \\
+\cmidrule(lr){3-8} \cmidrule(lr){9-14}
+\textbf{Coverage Stratum} & \textbf{$n$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} & \textbf{No-CE} & \textbf{CE} & \twoline{\textbf{$\Delta$ (pp)}}{\textbf{[95\% CI]}} & \textbf{W/L/T} & \twoline{\textbf{$p_{\text{raw}}$}}{\textbf{($p_{\text{HB}}$)}} & \textbf{$d_z$} \\
+\midrule
+\multicolumn{14}{l}{\textit{\textbf{Panel A: Binary Pre-Reranking Candidate Pool Completeness Partition}}} \\
+Complete Evidence Pool & 1{,}111 & 43.83 & 55.90 & \twoline{+12.06}{[+9.45, +14.58]} & 178/44/889 & \twoline{$2.65 \times 10^{-20}$}{($5.30 \times 10^{-20}$)} & +0.2801 & 55.52 & 70.97 & \twoline{+15.45}{[+12.99, +17.87]} & 261/65/785 & \twoline{$7.86 \times 10^{-29}$}{($1.57 \times 10^{-28}$)} & +0.3664 \\
+Incomplete Evidence Pool & 589 & 9.68 & 10.36 & \twoline{+0.68}{[$-$0.51, +1.87]} & 9/5/575 & \twoline{0.4240}{(0.4240)} & +0.0441 & 13.43 & 14.66 & \twoline{+1.23}{[$-$0.07, +2.52]} & 22/10/557 & \twoline{0.0340}{(0.0340)} & +0.0776 \\
+\midrule
+\multicolumn{14}{l}{\textit{\textbf{Panel B: Granular Evidence-Unit Supporting Fact Coverage Strata}}} \\
+Coverage 2/2 (Complete) & 733 & 42.02 & 55.66 & \twoline{+13.64}{[+10.37, +16.92]} & 131/31/571 & \twoline{$7.86 \times 10^{-16}$}{($3.93 \times 10^{-15}$)} & +0.3030 & 53.78 & 71.87 & \twoline{+18.09}{[+15.06, +21.29]} & 196/43/494 & \twoline{$1.92 \times 10^{-24}$}{($9.58 \times 10^{-24}$)} & +0.4204 \\
+Coverage 1/2 (Partial) & 401 & 7.73 & 8.73 & \twoline{+1.00}{[$-$0.50, +2.49]} & 7/3/391 & \twoline{0.3438}{(0.8672)} & +0.0632 & 11.97 & 13.33 & \twoline{+1.36}{[$-$0.11, +2.95]} & 16/8/377 & \twoline{0.1006}{(0.2011)} & +0.0860 \\
+Coverage 3/3 (Complete) & 271 & 47.97 & 57.93 & \twoline{+9.96}{[+4.80, +15.13]} & 38/11/222 & \twoline{$1.42 \times 10^{-4}$}{($5.68 \times 10^{-4}$)} & +0.2406 & 59.51 & 70.87 & \twoline{+11.36}{[+6.55, +16.69]} & 49/17/205 & \twoline{$5.39 \times 10^{-5}$}{($2.16 \times 10^{-4}$)} & +0.2711 \\
+Coverage 2/3 (Partial) & 80 & 20.00 & 20.00 & \twoline{+0.00}{[$-$3.75, +3.75]} & 1/1/78 & \twoline{1.0000}{(1.0000)} & 0.0000 & 25.29 & 26.42 & \twoline{+1.12}{[$-$2.62, +4.88]} & 3/1/76 & \twoline{0.3236}{(0.3236)} & +0.0645 \\
+Coverage 4/4 (Complete) & 88 & 44.32 & 48.86 & \twoline{+4.55}{[$-$1.14, +11.36]} & 6/2/80 & \twoline{0.2891}{(0.8672)} & +0.1516 & 56.46 & 62.54 & \twoline{+6.08}{[$-$0.58, +12.96]} & 12/4/72 & \twoline{0.0458}{(0.1374)} & +0.1819 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} In complete pools ($n = 1{,}111$) the cross-encoder improves EM by +12.06~pp and $F_1$ by +15.45~pp; in incomplete pools ($n = 589$) the EM change is +0.68~pp [$-$0.51, +1.87] ($p_{\text{raw}} = 0.4240$, $p_{\text{HB}} = 0.4240$, null). For Incomplete Evidence Pool token $F_1$ (+1.23~pp, [$-$0.07, +2.52], $p_{\text{raw}} = 0.0340$), rejecting Complete Evidence Pool at step 1 in Panel A (Family 2a, $m = 2$) leaves step-down multiplier $1$, yielding single-metric $p_{\text{HB}} = 0.0340$ and joint EM+$F_1$ $p_{\text{HB,Jt}} = 0.0680$ ($2m = 4$); when the identical $n = 589$ stratum is evaluated inside the five-category transition family of Table~\ref{tab:transition_categories} (Family 3, $m = 5$), its single-metric adjusted value is $p_{\text{HB}} = 0.0680$. We therefore treat incomplete-pool token $F_1$ as borderline / family-dependent and EM as null. Pool-completeness and coverage strata are defined before reranking and constitute pre-treatment conditioning strata.
+\end{minipage}
+\end{table*}

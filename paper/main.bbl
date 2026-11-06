@@ -1,0 +1,93 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cuconasu et~al.(2024)Cuconasu, Trappolini, Siciliano, Filice, Campagnano, Maarek, Tonellotto, and Silvestri]{cuconasu2024power}
+Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano, Yoelle Maarek, Nicola Tonellotto, and Fabrizio Silvestri.
+\newblock The Power of Noise: Redefining Retrieval for {RAG} Systems.
+\newblock In \emph{Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)}, pages 719--729, 2024. ACM.
+
+\bibitem[Edwards(1948)]{edwards1948note}
+Allen L. Edwards.
+\newblock Note on the ``Correction for Continuity'' in Testing the Significance of the Difference Between Correlated Proportions.
+\newblock \emph{Psychometrika}, 13\penalty0 (3):\penalty0 185--187, 1948.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993introduction}
+Bradley Efron and Robert J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall/CRC, New York, 1993.
+
+\bibitem[Glass et~al.(2022)Glass, Rossiello, Chowdhury, Naik, Cai, and Gliozzo]{glass2022re2g}
+Michael Glass, Gaetano Rossiello, Md Faisal Mahbub Chowdhury, Ankita Naik, Pengshan Cai, and Alfio Gliozzo.
+\newblock {Re2G}: Retrieve, Rerank, Generate.
+\newblock In \emph{Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, pages 2701--2715, 2022. Association for Computational Linguistics.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A Simple Sequentially Rejective Multiple Test Procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
+
+\bibitem[Karpukhin et~al.(2020)Karpukhin, Oguz, Min, Lewis, Wu, Edunov, Chen, and Yih]{karpukhin2020dense}
+Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih.
+\newblock Dense Passage Retrieval for Open-Domain Question Answering.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 6769--6781, 2020. Association for Computational Linguistics.
+
+\bibitem[Levy et~al.(2026)Levy, Shlomov, and Choshen]{levy2026lasagna}
+Ido Levy, Segev Shlomov, and Leshem Choshen.
+\newblock Retrieval Augmented Generation Compositionality.
+\newblock \emph{arXiv preprint arXiv:2610.29722}, 2026.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and Kiela]{lewis2020retrieval}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~33, pages 9459--9474, 2020.
+
+\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and Liang]{liu2024lost}
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang.
+\newblock Lost in the Middle: How Language Models Use Long Contexts.
+\newblock \emph{Transactions of the Association for Computational Linguistics (TACL)}, 12:\penalty0 157--173, 2024.
+
+\bibitem[McNemar(1947)]{mcnemar1947note}
+Quinn McNemar.
+\newblock Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Nogueira and Cho(2019)]{nogueira2019passage}
+Rodrigo Nogueira and Kyunghyun Cho.
+\newblock Passage Re-ranking with {BERT}.
+\newblock \emph{arXiv preprint arXiv:1901.04085}, 2019.
+
+\bibitem[Pratt(1959)]{pratt1959remarks}
+John W. Pratt.
+\newblock Remarks on Zeros and Ties in the {Wilcoxon} Signed Rank Procedures.
+\newblock \emph{Journal of the American Statistical Association (JASA)}, 54\penalty0 (287):\penalty0 655--667, 1959.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009probabilistic}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The Probabilistic Relevance Framework: {BM25} and Beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 3\penalty0 (4):\penalty0 333--389, 2009.
+
+\bibitem[Seetharaman et~al.(2026)Seetharaman, Bansal, Zamani, and Dhol{\'e}]{seetharaman2026scaling}
+Rahul Seetharaman, Aman Bansal, Hamed Zamani, and Kaustubh D. Dhol{\'e}.
+\newblock Scaling Laws for Cross-Encoder Reranking.
+\newblock \emph{arXiv preprint arXiv:2603.04816}, 2026.
+
+\bibitem[Thakur et~al.(2021)Thakur, Reimers, R{\"u}ckl{\'e}, Srivastava, and Gurevych]{thakur2021beir}
+Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and Iryna Gurevych.
+\newblock {BEIR}: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.
+\newblock In \emph{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS)}, volume~1, 2021.
+
+\bibitem[Xiong et~al.(2021)Xiong, Li, Iyer, Du, Lewis, Wang, Mehdad, Yih, Riedel, Kiela, and Oguz]{xiong2021answering}
+Wenhan Xiong, Xiang Lorraine Li, Srini Iyer, Jingfei Du, Patrick Lewis, William Yang Wang, Yashar Mehdad, Wen-tau Yih, Sebastian Riedel, Douwe Kiela, and Barlas Oguz.
+\newblock Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2021.
+
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and Manning]{yang2018hotpotqa}
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov, and Christopher D. Manning.
+\newblock {HotpotQA}: A Dataset for Diverse, Explainable Multi-Hop Question Answering.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 2369--2380, 2018. Association for Computational Linguistics.
+
+\end{thebibliography}

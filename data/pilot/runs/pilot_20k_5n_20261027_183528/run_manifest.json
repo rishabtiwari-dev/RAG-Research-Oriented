@@ -1,0 +1,23 @@
+{
+  "run_id": "pilot_20k_5n_20261027_183528",
+  "created_at": "2026-10-29T00:36:08.570999+00:00",
+  "last_updated_at": "2026-10-29T00:37:18.922009+00:00",
+  "model": "gemini-3.8-flash",
+  "configuration_fingerprint": "cdfed6b312bd09642ee825c95ffc0dc20f870f5cc34f779ffdc28b42cb914680",
+  "project_profile": {
+    "profile_name": "free_tier",
+    "api_key_env_var": "GEMINI_API_KEY_FREE",
+    "project_id": "free-tier-project",
+    "model_name": "gemini-3.8-flash",
+    "description": "Free-tier restricted project profile without prepayment billing.",
+    "masked_key": "[KEY:sha256:2c21964a]",
+    "has_credential": true
+  },
+  "latest_batch_number": 18,
+  "cumulative_metrics": {
+    "total_manifest_queries": 100,
+    "valid_pairs": 50,
+    "failed_pairs": 0,
+    "unattempted_queries_remaining": 50
+  }
+}

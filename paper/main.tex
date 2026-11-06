@@ -1,0 +1,77 @@
+% paper/main.tex
+% Master LaTeX Manuscript
+% Preprint — Copyright (c) 2026 Rishab Nitin Tiwari. All Rights Reserved.
+
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.75in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newcommand{\rupee}{Rs.\ }
+\newcommand{\twoline}[2]{\begin{tabular}[c]{@{}c@{}}#1\\ {\scriptsize #2}\end{tabular}}
+\newcommand{\twolinel}[2]{\begin{tabular}[c]{@{}l@{}}#1\\ {\scriptsize #2}\end{tabular}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdfauthor={Rishab Nitin Tiwari},
+    pdftitle={Controlled Pre-Reranking Evidence Coverage and the Downstream Value of Cross-Encoder Reranking in Multi-Hop RAG}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Controlled Pre-Reranking Evidence Coverage in Multi-Hop RAG}
+\fancyhead[R]{\footnotesize Rishab Nitin Tiwari (2026)}
+\fancyfoot[L]{\footnotesize Preprint --- Copyright \copyright\ 2026 Rishab Nitin Tiwari. All Rights Reserved.}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[L]{\footnotesize Preprint --- Copyright \copyright\ 2026 Rishab Nitin Tiwari. All Rights Reserved.}
+    \fancyfoot[R]{\footnotesize\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\title{\textbf{Controlled Pre-Reranking Evidence Coverage and the Downstream Value of Cross-Encoder Reranking in Multi-Hop RAG}}
+\author{
+  \textbf{Rishab Nitin Tiwari} \\
+  Independent Researcher \\
+  Pune, Maharashtra, India \\
+  \texttt{rishi250111256@gmail.com}
+}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Standard Retrieval-Augmented Generation (RAG) evaluations conflate upstream candidate starvation, boundary displacement, and generation failures. We isolate when and why cross-encoder reranking improves multi-hop QA in a paired study of $N = 1{,}700$ HotpotQA (\texttt{dev\_distractor}) queries ($3{,}400$ generations) over $|\mathcal{D}| = 66{,}576$ articles. Fixing the BM25 pool ($K = 20$), prompt, and generator (Google Gemini 2.5 Flash thinking model, logged under harness identifier \texttt{gemini-3.8-flash}; $T = 0.0$, $\text{max\_tokens} = 1{,}024$), we compare BM25 top-$5$ (No-CE) against \texttt{cross-encoder/ms-marco-MiniLM-L-6-v2} (CE; $K = 20 \to N = 5$). Reranking improves Exact Match by $\Delta\text{EM} = +8.12\text{ pp}$ ($p_{\text{HB}} = 3.52 \times 10^{-20}$) and token $F_1$ by $\Delta F_1 = +10.52\text{ pp}$ ($p_{\text{HB}} = 8.53 \times 10^{-29}$), with $86.1\%$ concordant EM ties. Pre-reranking completeness gates efficacy: Complete Pools ($n = 1{,}111$) drive $97.1\%$ of net EM wins ($+12.06\text{ pp}$, $p_{\text{HB}} = 5.30 \times 10^{-20}$), whereas Incomplete Pools ($n = 589$) yield $+0.68\text{ pp}$ EM ($p_{\text{HB}} = 0.4240$) and a borderline, family-dependent $+1.23\text{ pp}$ $F_1$ ($p_{\text{raw}} = 0.0340$, $p_{\text{HB}} = 0.0340$ at $m = 2$, $p_{\text{HB,Jt}} = 0.0680$). Observational transitions show symmetric payoffs for \textsc{Promoted} ($n = 380$, $+41.58\text{ pp}$ EM) vs.\ Bridge \textsc{Demoted} ($n = 34$, $-41.18\text{ pp}$), while \textsc{Reordered\_Only} ($n = 93$) yields $0.00\text{ pp}$. Finally, telemetry reveals a $63:1$ thinking-to-visible token ratio ($782{,}227$ vs.\ $12{,}411$), requiring ample output budget to prevent silent truncation.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem_formulation}
+\input{sections/04_experimental_setup}
+\input{sections/05_empirical_results}
+\input{sections/06_mechanistic_and_truncation_analysis}
+\input{sections/07_limitations_and_validity}
+\input{sections/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

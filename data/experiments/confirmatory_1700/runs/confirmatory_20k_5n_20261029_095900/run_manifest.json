@@ -1,0 +1,28 @@
+{
+  "run_id": "confirmatory_20k_5n_20261029_095900",
+  "created_at": "2026-10-29T14:21:16.194105+00:00",
+  "completed_at": "2026-10-29T17:42:25.868290+00:00",
+  "model": "gemini-3.8-flash",
+  "configuration_fingerprint": "184e9d8dd2db2dafd08994cd0f4e8b56bbf94b12d5c939b508009bd58508dd1f",
+  "manifest_path": "data\\experiments\\confirmatory_1700\\manifest_1700.json",
+  "manifest_fingerprint": "3ca604fb85a444bd83eaa7173a3124986cf6bfed9c7b11129e08a7c1f31b3ca2",
+  "total_manifest_queries": 1700,
+  "total_valid_pairs": 1700,
+  "total_dispatched_calls": 3409,
+  "total_retries": 6,
+  "total_errors": 0,
+  "tokens": {
+    "prompt_tokens": 2455785,
+    "completion_tokens": 12411,
+    "thinking_tokens": 782227,
+    "total_tokens": 3250423
+  },
+  "estimated_cost_usd": 0.422575,
+  "estimated_cost_inr": 35.4963,
+  "finish_reasons": {
+    "STOP": 3398,
+    "MAX_TOKENS": 2,
+    "UNKNOWN": 9
+  },
+  "elapsed_seconds": 12059.07
+}

@@ -1,0 +1,105 @@
+{
+  "metadata": {
+    "description": "Empirical dataset statistics computed directly from raw benchmark files",
+    "computation_timestamp": "2026-09-14T05:30:25.550100",
+    "hotpotqa_source": "data\\raw\\benchmarks\\hotpotqa\\hotpot_dev_distractor_v1.parquet",
+    "2wiki_source": "data\\raw\\benchmarks\\2wikimultihopqa\\2wiki_dev_v1.parquet"
+  },
+  "hotpotqa": {
+    "dataset_name": "HotpotQA",
+    "split": "dev_distractor",
+    "num_questions": 7405,
+    "yes_no_answers_pct": 6.19,
+    "context_paragraphs": {
+      "mean": 9.953,
+      "min": 2,
+      "max": 10
+    },
+    "context_sentences": {
+      "mean": 41.389,
+      "min": 2,
+      "max": 147
+    },
+    "evidence_counts": {
+      "mean": 2.431,
+      "median": 2.0,
+      "std": 0.711,
+      "min": 2,
+      "max": 8,
+      "histogram": {
+        "count_2": 4990,
+        "count_3": 1774,
+        "count_4": 537,
+        "count_5": 80,
+        "count_6": 14,
+        "count_7": 9,
+        "count_8": 1
+      },
+      "proportions": {
+        "2_facts_pct": 67.39,
+        "3_facts_pct": 23.96,
+        "4_facts_pct": 7.25,
+        "5plus_facts_pct": 1.4
+      }
+    },
+    "evidence_documents_per_question": {
+      "mean": 2.0,
+      "fraction_single_document": 0.0,
+      "fraction_multi_document": 1.0
+    },
+    "evidence_density": {
+      "mean": 0.0637,
+      "median": 0.0571
+    },
+    "sentence_length_words": {
+      "evidence_sentence_mean": 23.69,
+      "context_sentence_mean": 21.67
+    },
+    "coverage_feasibility_strata": {
+      "supports_0_50_100 (m=2)": 4990,
+      "supports_0_33_67_100 (m=3)": 1774,
+      "supports_0_25_50_75_100 (m=4)": 537,
+      "other_strata": 104
+    }
+  },
+  "twowiki_multihopqa": {
+    "dataset_name": "2WikiMultiHopQA",
+    "split": "dev",
+    "num_questions": 12576,
+    "yes_no_answers_pct": 10.3,
+    "context_paragraphs": {
+      "mean": 10.0
+    },
+    "context_sentences": {
+      "mean": 31.878
+    },
+    "evidence_counts": {
+      "mean": 2.44,
+      "median": 2.0,
+      "std": 0.83,
+      "min": 2,
+      "max": 6,
+      "histogram": {
+        "count_2": 9805,
+        "count_3": 20,
+        "count_4": 2739,
+        "count_5": 11,
+        "count_6": 1
+      },
+      "proportions": {
+        "2_facts_pct": 77.97,
+        "3_facts_pct": 0.16,
+        "4_facts_pct": 21.78,
+        "5plus_facts_pct": 0.1
+      }
+    },
+    "evidence_documents_per_question": {
+      "mean": 2.438,
+      "fraction_single_document": 0.0,
+      "fraction_multi_document": 1.0
+    },
+    "structured_evidence_triples": {
+      "mean": 2.475
+    }
+  }
+}

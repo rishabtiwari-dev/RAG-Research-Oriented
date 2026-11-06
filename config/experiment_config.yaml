@@ -1,0 +1,13 @@
+# Sprint 3 — Experimental Controller Research Configuration
+# Independent from baseline application config/config.yaml
+
+dataset_version: "HotpotQA_dev_distractor_s2.12"
+retriever_type: "dense"         # Options: dense, bm25, hybrid
+k: 20                           # Pre-reranking candidate pool depth (provisional research default)
+n: 5                            # Selected context budget (provisional research default)
+seed: 42                        # Centralized random seed
+pool_origin: "observational"    # Options: observational, interventional
+distractor_universe: "intra_example" # Options: intra_example, global_corpus
+output_dir: "data/pools"
+allow_starvation: true          # Log starvation without crashing
+overwrite: false                # Refuse to overwrite existing runs

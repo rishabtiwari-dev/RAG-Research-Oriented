@@ -1,0 +1,157 @@
+{
+  "metrics": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "token_overlap_f1": 0.0,
+    "context_precision": 1.0,
+    "context_recall": 1.0,
+    "avg_retrieval_time_s": 0.0,
+    "avg_generation_time_s": 0.0,
+    "avg_similarity_score": 0.5122,
+    "pipeline_throughput_qps": 0.0,
+    "num_questions": 5,
+    "retrieval_k": 3,
+    "total_benchmark_time_s": 0.067
+  },
+  "pipeline": {
+    "Embedding model": "all-MiniLM-L6-v2",
+    "Chunking strategy": "RecursiveChunker",
+    "Chunk size": 500,
+    "Chunk overlap": 50,
+    "Vector store": "chroma",
+    "Retrieval strategy": "dense",
+    "Score threshold": 0.3,
+    "LLM model": "gemini-2.5-flash",
+    "Offline mode": true
+  },
+  "predictions": [
+    {
+      "row_index": 0,
+      "question": "What is Rishab Tiwari's educational background?",
+      "ground_truth": "Rishab Tiwari is a Computer Science student focused on AI.",
+      "generated_answer": "[offline mode — generation skipped]",
+      "model": "offline",
+      "latency_s": 0.0,
+      "retrieval_time_s": 0.0,
+      "generation_time_s": 0.0,
+      "num_sources": 1,
+      "top_source_score": 0.5420815348625183,
+      "sources": [
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "bbf61436-5ec9-4323-ba21-dc5b5a799566",
+          "score": 0.5420815348625183,
+          "snippet": "Rishab Tiwari | AI Engineer\nEmail: rishi250111256@gmail.com | Phone: 7820905076\nLinkedIn: linkedin.com/in/rishab-nitin-tiwari\nSKILLS\nPython, FastAPI, REST APIs, OpenAI APIs, Gemini, Claude, Hugging Fa"
+        }
+      ]
+    },
+    {
+      "row_index": 1,
+      "question": "What programming languages does Rishab know?",
+      "ground_truth": "Rishab knows Python and uses it for AI and backend development.",
+      "generated_answer": "[offline mode — generation skipped]",
+      "model": "offline",
+      "latency_s": 0.0,
+      "retrieval_time_s": 0.0,
+      "generation_time_s": 0.0,
+      "num_sources": 2,
+      "top_source_score": 0.5415996313095093,
+      "sources": [
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "bbf61436-5ec9-4323-ba21-dc5b5a799566",
+          "score": 0.5415996313095093,
+          "snippet": "Rishab Tiwari | AI Engineer\nEmail: rishi250111256@gmail.com | Phone: 7820905076\nLinkedIn: linkedin.com/in/rishab-nitin-tiwari\nSKILLS\nPython, FastAPI, REST APIs, OpenAI APIs, Gemini, Claude, Hugging Fa"
+        },
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "0f8a8851-388c-433a-827e-3d0494e32bba",
+          "score": 0.2866649627685547,
+          "snippet": "Built ingestion, chunking, embedding, retrieval, and generation modules\nImplemented ChromaDB vector store with semantic search\nOPEN SOURCE\nContributed to AI agents repository using GitHub workflows (P"
+        }
+      ]
+    },
+    {
+      "row_index": 2,
+      "question": "What generative AI tools has Rishab worked with?",
+      "ground_truth": "Rishab has worked with OpenAI APIs, Gemini, Claude, and Hugging Face.",
+      "generated_answer": "[offline mode — generation skipped]",
+      "model": "offline",
+      "latency_s": 0.0,
+      "retrieval_time_s": 0.0,
+      "generation_time_s": 0.0,
+      "num_sources": 2,
+      "top_source_score": 0.5783445239067078,
+      "sources": [
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "bbf61436-5ec9-4323-ba21-dc5b5a799566",
+          "score": 0.5783445239067078,
+          "snippet": "Rishab Tiwari | AI Engineer\nEmail: rishi250111256@gmail.com | Phone: 7820905076\nLinkedIn: linkedin.com/in/rishab-nitin-tiwari\nSKILLS\nPython, FastAPI, REST APIs, OpenAI APIs, Gemini, Claude, Hugging Fa"
+        },
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "0f8a8851-388c-433a-827e-3d0494e32bba",
+          "score": 0.4510742425918579,
+          "snippet": "Built ingestion, chunking, embedding, retrieval, and generation modules\nImplemented ChromaDB vector store with semantic search\nOPEN SOURCE\nContributed to AI agents repository using GitHub workflows (P"
+        }
+      ]
+    },
+    {
+      "row_index": 3,
+      "question": "What is Rishab's contact information?",
+      "ground_truth": "Rishab's email is rishi250111256@gmail.com and his phone is 7820905076.",
+      "generated_answer": "[offline mode — generation skipped]",
+      "model": "offline",
+      "latency_s": 0.0,
+      "retrieval_time_s": 0.0,
+      "generation_time_s": 0.0,
+      "num_sources": 1,
+      "top_source_score": 0.46699512004852295,
+      "sources": [
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "bbf61436-5ec9-4323-ba21-dc5b5a799566",
+          "score": 0.46699512004852295,
+          "snippet": "Rishab Tiwari | AI Engineer\nEmail: rishi250111256@gmail.com | Phone: 7820905076\nLinkedIn: linkedin.com/in/rishab-nitin-tiwari\nSKILLS\nPython, FastAPI, REST APIs, OpenAI APIs, Gemini, Claude, Hugging Fa"
+        }
+      ]
+    },
+    {
+      "row_index": 4,
+      "question": "Has Rishab contributed to open source projects?",
+      "ground_truth": "Yes, Rishab has contributed to AI agents repositories using GitHub workflows.",
+      "generated_answer": "[offline mode — generation skipped]",
+      "model": "offline",
+      "latency_s": 0.0,
+      "retrieval_time_s": 0.0,
+      "generation_time_s": 0.0,
+      "num_sources": 2,
+      "top_source_score": 0.43210387229919434,
+      "sources": [
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "bbf61436-5ec9-4323-ba21-dc5b5a799566",
+          "score": 0.43210387229919434,
+          "snippet": "Rishab Tiwari | AI Engineer\nEmail: rishi250111256@gmail.com | Phone: 7820905076\nLinkedIn: linkedin.com/in/rishab-nitin-tiwari\nSKILLS\nPython, FastAPI, REST APIs, OpenAI APIs, Gemini, Claude, Hugging Fa"
+        },
+        {
+          "filename": "sample.pdf",
+          "page_number": 1,
+          "chunk_id": "0f8a8851-388c-433a-827e-3d0494e32bba",
+          "score": 0.3100382089614868,
+          "snippet": "Built ingestion, chunking, embedding, retrieval, and generation modules\nImplemented ChromaDB vector store with semantic search\nOPEN SOURCE\nContributed to AI agents repository using GitHub workflows (P"
+        }
+      ]
+    }
+  ]
+}

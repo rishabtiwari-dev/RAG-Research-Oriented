@@ -1,0 +1,43 @@
+# Global Configuration for Domain-Specific RAG Framework
+
+ingestion:
+  supported_formats: 
+    - ".pdf"
+    - ".txt"
+    - ".md"
+
+chunking:
+  strategy: "RecursiveChunker"
+  chunk_size: 500
+  chunk_overlap: 50
+
+embeddings:
+  provider: "sentence-transformers"
+  model_name: "all-MiniLM-L6-v2"
+  batch_size: 32
+  normalize_embeddings: true
+  device: "cpu"
+
+vector_store:
+  provider: "chroma"
+  collection_name: "research_collection"
+  persist_directory: "data/vector_db"
+  batch_size: 100
+
+retrieval:
+  strategy: "dense"  # Options: dense, bm25, hybrid
+  top_k: 3
+  score_threshold: 0.3
+  return_scores: true
+  normalize_query: true
+  rrf_k: 60
+  bm25_k1: 1.5
+  bm25_b: 0.75
+
+
+generation:
+  provider: "gemini"
+  model_name: "gemini-3.8-flash"
+  temperature: 0.3
+  max_tokens: 1024
+  system_prompt: "You are a professional research assistant. Answer the user question based on the provided retrieved context. Cite the sources when making statements."

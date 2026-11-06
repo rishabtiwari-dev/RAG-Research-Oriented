@@ -1,0 +1,14 @@
+{
+  "run_id": "pilot_20k_5n_20261013_230419",
+  "manifest_path": "data\\pilot\\pilot_manifest.json",
+  "manifest_fingerprint": "086f5ce4d99ef7fd153625c7b5435b8be9c2543a4a0d8944404b25640e26aae6",
+  "seed": 42,
+  "k": 20,
+  "n": 5,
+  "retriever_name": "BM25Retriever",
+  "cross_encoder_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "generation_provider": "gemini",
+  "generation_model": "gemini-2.5-flash",
+  "generation_config_fingerprint": "a8024317b2fca072769d1cd258f718bfc6ea2adb731403e1ae0d94543c946af3",
+  "created_at": "2026-10-13T23:04:19.915832+00:00"
+}

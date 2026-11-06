@@ -1,0 +1,30 @@
+{
+  "total_queries": 100,
+  "valid_pairs": 100,
+  "starved_pools": 0,
+  "starvation_rate": 0.0,
+  "pre_reranking_coverage_counts": {
+    "1/2": 22,
+    "2/2": 45,
+    "2/3": 2,
+    "2/4": 3,
+    "3/3": 22,
+    "4/4": 6
+  },
+  "track_a_placement": {
+    "head_total": 144,
+    "mid_total": 26,
+    "tail_total": 5,
+    "total_matched_units": 175
+  },
+  "track_b_spacing": {
+    "defined_count": 73,
+    "defined_rate": 0.73,
+    "undefined_counts_by_reason": {
+      "SINGLE_EVIDENCE_UNIT": 27
+    },
+    "mean_span": 4.93,
+    "min_span": 1,
+    "max_span": 17
+  }
+}

@@ -1,0 +1,13 @@
+stratum,total_queries,exact_order_tie,reordered_only,different_top_n_set,different_set_pct
+OVERALL,1700,4,93,1603,94.29
+hop_2-hop,1145,2,62,1081,94.41
+hop_3-hop,408,1,23,384,94.12
+hop_4plus-hop,147,1,8,138,93.88
+type_bridge,1358,4,79,1275,93.89
+type_comparison,342,0,14,328,95.91
+2-hop_bridge,882,2,53,827,93.76
+2-hop_comparison,263,0,9,254,96.58
+3-hop_bridge,352,1,19,332,94.32
+3-hop_comparison,56,0,4,52,92.86
+4plus-hop_bridge,124,1,7,116,93.55
+4plus-hop_comparison,23,0,1,22,95.65

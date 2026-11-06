@@ -1,0 +1,22 @@
+{
+  "hotpotqa": {
+    "name": "HotpotQA",
+    "split": "dev_distractor",
+    "version": "v1.0",
+    "official_source": "hotpotqa/hotpot_qa (Hugging Face Datasets / Yang et al. EMNLP 2018)",
+    "source_url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/distractor/validation-00000-of-00001.parquet",
+    "local_file": "data/raw/benchmarks/hotpotqa/hotpot_dev_distractor_v1.parquet",
+    "size_bytes": 27452575,
+    "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+  },
+  "2wikimultihopqa": {
+    "name": "2WikiMultiHopQA",
+    "split": "dev",
+    "version": "v1.0",
+    "official_source": "xanhho/2WikiMultihopQA (Official Author Release / Ho et al. COLING 2020)",
+    "source_url": "https://huggingface.co/datasets/xanhho/2WikiMultihopQA/resolve/main/dev.parquet",
+    "local_file": "data/raw/benchmarks/2wikimultihopqa/2wiki_dev_v1.parquet",
+    "size_bytes": 30056098,
+    "sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d"
+  }
+}
