@@ -3,7 +3,7 @@
 **Manuscript Title:** *Controlled Pre-Reranking Evidence Coverage and the Downstream Value of Cross-Encoder Reranking in Multi-Hop RAG*  
 **Author:** Rishab Nitin Tiwari (Independent Researcher, Pune, Maharashtra, India — `rishi250111256@gmail.com`)  
 **Audit Date:** 2026-11-06  
-**Submission Archive:** [`paper/arxiv_submission_package.zip`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/arxiv_submission_package.zip) (`23` files, `727,952` bytes, SHA-256: `fdd6baf57988661647040a840367875d5ba9d24b09707a23d2bce07868b44740`)
+**Submission Archive:** [`paper/arxiv_submission_package.zip`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/arxiv_submission_package.zip) (`23` files, `728,002` bytes, SHA-256: `c02c503a801099682eb892d397c5478572a4487219613b149c28a41fa5d7769e`)
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## 2. Self-Contained Submission Archive Inventory (`paper/arxiv_submission_package.zip`)
 
-Built deterministically by [`scripts/build_submission_package.py`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/scripts/build_submission_package.py) with LF line endings and normalized archive timestamps (`23` files, `727,952` bytes, SHA-256 `fdd6baf57988661647040a840367875d5ba9d24b09707a23d2bce07868b44740`):
+Built deterministically by [`scripts/build_submission_package.py`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/scripts/build_submission_package.py) with LF line endings and normalized archive timestamps (`23` files, `728,002` bytes, SHA-256 `c02c503a801099682eb892d397c5478572a4487219613b149c28a41fa5d7769e`):
 
 | # | Relative Path in Archive | Role / Description | Status |
 | :-: | :--- | :--- | :-: |

@@ -4,8 +4,8 @@
 **Author:** Rishab Nitin Tiwari (Independent Researcher, Pune, Maharashtra, India — `rishi250111256@gmail.com`)  
 **Audit Date:** 2026-11-06  
 **Submission Archive:** [`paper/arxiv_submission_package.zip`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/arxiv_submission_package.zip)  
-- **Authoritative Byte Size:** `727,952` bytes (`23` packaged files including `main.bbl`, LF-normalized `.tex`/`.bib`/`.bbl` sources)  
-- **Authoritative SHA-256 Digest:** `fdd6baf57988661647040a840367875d5ba9d24b09707a23d2bce07868b44740`
+- **Authoritative Byte Size:** `728,002` bytes (`23` packaged files including `main.bbl`, LF-normalized `.tex`/`.bib`/`.bbl` sources)  
+- **Authoritative SHA-256 Digest:** `c02c503a801099682eb892d397c5478572a4487219613b149c28a41fa5d7769e`
 
 ---
 
@@ -56,5 +56,5 @@ Updated and verified in:
 | Complete Evidence Pool ($n = 1{,}111$) EM $p$-values | `final_manuscript_stats_v1.json`, `table2_evidence_coverage.tex`, `main.tex`, `01`, `05`, `08` | $p_{\text{raw}} = 2.65 \times 10^{-20}$ (`2.652143808538178e-20`) and Family 2a ($m = 2$) $p_{\text{HB}} = 5.30 \times 10^{-20}$ (`5.304287617076356e-20`) match across JSON, Table 2 Panel A, Abstract, Section 01, Section 05, and Section 08 | **PASS** |
 | Single Unified `tabular` per `table*` Float & Compact `\twoline` Cells | [`paper/tables/table1–table6.tex`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/tables) | All 6 tables use `\begin{table*}[t]`, `\resizebox{\textwidth}{!}{% ... }`, and exactly `1` `\begin{tabular}` per float; Tables 2–5 use compact 14-column `\twoline` layout | **PASS** |
 | Frozen Research Artifacts Immutability | `frozen_artifact_inventory.json` & `final_manuscript_stats_v1.json` | All 11 frozen artifacts + `final_manuscript_stats_v1.json` (`1a6187ae70a6a330c0eaa5286210032a4c8e99fdf25bb6b46e289d64b4e43e68`) bit-identical on disk | **PASS** |
-| Rebuilt Submission Package | [`paper/arxiv_submission_package.zip`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/arxiv_submission_package.zip) | `23` files, `727,952` bytes, SHA-256 `fdd6baf57988661647040a840367875d5ba9d24b09707a23d2bce07868b44740` | **PASS** |
+| Rebuilt Submission Package | [`paper/arxiv_submission_package.zip`](file:///c:/Users/Rishab%20Tiwari/Desktop/rag-research/paper/arxiv_submission_package.zip) | `23` files, `728,002` bytes, SHA-256 `c02c503a801099682eb892d397c5478572a4487219613b149c28a41fa5d7769e` | **PASS** |
 | Full Offline Test Suite | `pytest -v` (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`) | `348` collected, `347` passed, `1` skipped, `0` failed | **PASS** |

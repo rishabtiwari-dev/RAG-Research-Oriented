@@ -644,3 +644,52 @@ def test_sprint13_3_final_6_point_punch_list():
         fig_txt = doc[0].get_text().replace("\xa0", " ").replace("\xad", "-")
         doc.close()
         assert "gemini-2.5-flash" in fig_txt, f"Missing gemini-2.5-flash in {fig_name}"
+
+
+# ============================================================================
+# SPRINT 13.4: Visual PDF Typesetting Overflows Caught in Overleaf Compilation
+# ============================================================================
+def test_sprint13_4_overleaf_pdf_typesetting_overflow_fixes():
+    # (a) \usepackage{seqsplit} is in paper/main.tex
+    main_txt = _strip_comments(MAIN_TEX.read_text(encoding="utf-8"))
+    assert "\\usepackage{seqsplit}" in main_txt
+
+    # (b) All 64-char hex strings in 04_experimental_setup.tex and 08_conclusion.tex use \seqsplit
+    s4 = _strip_comments((SECTIONS_DIR / "04_experimental_setup.tex").read_text(encoding="utf-8"))
+    s8 = _strip_comments((SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8"))
+    s4_hex = re.findall(r"[0-9a-f]{64}", s4)
+    s8_hex = re.findall(r"[0-9a-f]{64}", s8)
+    assert len(s4_hex) == 4
+    assert len(s8_hex) == 6
+    for h in s4_hex:
+        assert f"\\texttt{{\\seqsplit{{{h}}}}}" in s4, f"Unwrapped 64-char hex {h} in 04_experimental_setup.tex"
+    for h in s8_hex:
+        assert f"\\texttt{{\\seqsplit{{{h}}}}}" in s8, f"Unwrapped 64-char hex {h} in 08_conclusion.tex"
+
+    # (c) Equation (7) in 03_problem_formulation.tex uses \begin{aligned} across 3 compact lines
+    s3 = _strip_comments((SECTIONS_DIR / "03_problem_formulation.tex").read_text(encoding="utf-8"))
+    eq7_match = re.search(
+        r"\\begin\{equation\}\s*\\begin\{aligned\}(.*?)\\end\{aligned\}\s*\\end\{equation\}",
+        s3,
+        re.DOTALL,
+    )
+    assert eq7_match is not None, "Equation (7) in 03_problem_formulation.tex must use \\begin{equation}\\begin{aligned}"
+    eq7_body = eq7_match.group(1).strip()
+    assert "\\textsc{Promoted}" in eq7_body and "380 + 566 + 131 + 34 + 589 = 1{,}700." in eq7_body
+    eq7_lines = [ln.strip() for ln in eq7_body.splitlines() if ln.strip()]
+    assert len(eq7_lines) == 3, f"Equation (7) aligned block should have 3 compact lines, got {len(eq7_lines)}"
+
+    # (d) All 6 figures (fig1-fig6) use \begin{figure*}[t] and \end{figure*}
+    all_sec_txt = "\n".join(_strip_comments((SECTIONS_DIR / s).read_text(encoding="utf-8")) for s in ALL_SECTIONS)
+    assert len(re.findall(r"\\begin\{figure\*\}\[t\]", all_sec_txt)) == 6
+    assert len(re.findall(r"\\end\{figure\*\}", all_sec_txt)) == 6
+    assert "\\begin{figure}" not in all_sec_txt and "\\end{figure}" not in all_sec_txt
+    s6 = _strip_comments((SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8"))
+    assert "\\includegraphics[width=0.9\\textwidth]{figures/fig6_thinking_token_starvation_distribution.pdf}" in s6
+
+    # (e) Zero \citealp calls remain in paper/sections/*.tex (and main.tex)
+    for sec in ALL_SECTIONS:
+        sec_txt = _strip_comments((SECTIONS_DIR / sec).read_text(encoding="utf-8"))
+        assert "\\citealp" not in sec_txt, f"Forbidden \\citealp remaining in {sec}"
+    assert "\\citealp" not in main_txt
+

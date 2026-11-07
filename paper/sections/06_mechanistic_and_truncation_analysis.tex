@@ -37,12 +37,12 @@ Table~\ref{tab:telemetry_and_truncation} and Figure~\ref{fig:thinking_tokens} su
 
 \input{tables/table6_telemetry_and_truncation}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig6_thinking_token_starvation_distribution.pdf}
+\includegraphics[width=0.9\textwidth]{figures/fig6_thinking_token_starvation_distribution.pdf}
 \caption{Distribution of reasoning-token usage relative to the configured output ceiling in the Exploratory Pilot and the Confirmatory Evaluation.}
 \label{fig:thinking_tokens}
-\end{figure}
+\end{figure*}
 
 The Exploratory Pilot ($N = 50$, $100$ branches) used \texttt{max\_output\_tokens} $= 128$, and its legacy response schema did not separately report finish reasons or thinking-token counts. Algebraic subtraction ($\text{total} - \text{prompt} - \text{visible}$ completion) yields $11{,}545$ thinking tokens (mean $115.45$), which are \emph{inferred}, not measured. Under this inferred thinking-token accounting at the observed $124$-token ceiling, $36/100$ branches ($36.0\%$) collided with the output limit as internal reasoning exhausted the shared token budget prior to visible answer emission. Among \textsc{Already\_Saturated} queries ($n = 18$ in the pilot), this ceiling collision coincided with a $-16.67$~pp EM difference, which we report strictly as an exploratory diagnostic observation rather than a confirmatory result; the drop disappeared in the Confirmatory Evaluation once \texttt{max\_output\_tokens} was raised to $1{,}024$. Even at $1{,}024$ tokens (over six times the median reasoning length of $162.0$), the heavy right tail of multi-hop reasoning (reaching $984$ tokens) still produced two ceiling collisions ($0.06\%$), illustrating why reasoning-model evaluations must provision wide output margins.
 
