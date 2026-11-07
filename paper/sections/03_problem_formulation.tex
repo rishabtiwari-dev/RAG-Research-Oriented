@@ -47,7 +47,7 @@ A candidate pool $\mathcal{C}_K(q)$ is defined as \textit{complete} if and only 
 \begin{equation}
     \text{PoolComplete}(q) = \mathbb{I}\big(\mathcal{G}_{\text{doc}}(q) \subseteq \mathcal{C}_K(q)\big).
 \end{equation}
-Queries with $\text{PoolComplete}(q) = 1$ constitute the \textit{Complete Evidence Pool} ($n = 1{,}111$, $65.35\%$), whereas queries with $\text{PoolComplete}(q) = 0$ constitute the \textit{Incomplete Evidence Pool} ($n = 589$, $34.65\%$). These two sets form a mutually exclusive and exhaustive partition of the entire benchmark population ($1{,}111 + 589 = 1{,}700$).
+Queries with $\text{PoolComplete}(q) = 1$ constitute the \textit{Complete Evidence Pool} ($n = 1{,}111$, $65.35\%$), whereas those with $\text{PoolComplete}(q) = 0$ constitute the \textit{Incomplete Evidence Pool} ($n = 589$, $34.65\%$). These two sets form a mutually exclusive and exhaustive partition of the entire benchmark population ($1{,}111 + 589 = 1{,}700$).
 
 \paragraph{Granular Evidence-Unit Coverage.}
 At the sentence level, the granular candidate-pool coverage fraction measures the proportion of required supporting sentence units captured within $\mathcal{C}_K(q)$:
@@ -79,7 +79,8 @@ The sum of these five strata accounts for every query in the benchmark:
 \begin{equation}
 \begin{aligned}
     &|\textsc{Promoted}| + |\textsc{Already\_Saturated}| \\
-    &\quad + |\textsc{Unrecovered}| + |\textsc{Demoted}| + |\textsc{Incomplete\_Pool}| \\
+    &\quad + |\textsc{Unrecovered}| + |\textsc{Demoted}| \\
+    &\quad + |\textsc{Incomplete\_Pool}| \\
     &= 380 + 566 + 131 + 34 + 589 = 1{,}700.
 \end{aligned}
 \end{equation}
