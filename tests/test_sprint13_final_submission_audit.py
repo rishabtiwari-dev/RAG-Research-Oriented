@@ -454,16 +454,17 @@ def test_task5_6_tables_digests_submission_archive_and_audit_reports():
 
     for doc in (s1, s4, s5, s7, s8, t6):
         assert "gemini-2.5-flash" in doc
-    for doc in (s4, t6):
-        assert "gemini-3.8-flash" in doc
+    assert "gemini-3.8-flash" in s4
+    assert "gemini-3.8-flash" not in t6
 
     for doc in (s3, s4):
         assert "66{,}576" in doc and "18{,}005" in doc and "7{,}405" in doc and "dev\\_fullwiki" in doc
 
-    for doc in (s5, s7, s8, t2, t3):
+    for doc in (s5, s7, t2, t3):
         assert "0.0340" in doc and "0.0680" in doc
-    for doc in (s5, s7, s8, t3):
+    for doc in (s5, s7, t3):
         assert "0.0308" in doc and "0.0617" in doc
+    assert "0.0340" not in s8 and "0.0308" not in s8
 
     assert "cross-document attention" in s6 and "cross-document attention" in s7
     assert "selective reranking" in s6
@@ -585,8 +586,8 @@ def test_sprint13_2_tie_decomposition_wording_and_independent_audit():
     assert "2.65 \\times 10^{-20}" in t2 and "5.30 \\times 10^{-20}" in t2
     s5 = (SECTIONS_DIR / "05_empirical_results.tex").read_text(encoding="utf-8")
     s8 = (SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8")
-    for doc in (s5, s8):
-        assert "5.30 \\times 10^{-20}" in doc
+    assert "5.30 \\times 10^{-20}" in s5
+    assert "5.30 \\times 10^{-20}" not in s8
 
     # Verify ZIP byte size and SHA-256 in audit reports
     zip_bytes = ARCHIVE_ZIP.read_bytes()

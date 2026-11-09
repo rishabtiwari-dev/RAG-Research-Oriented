@@ -250,8 +250,10 @@ def test_sections_01_02_08_core_requirements():
         assert key in s2, f"Missing citation {key!r} in 02_related_work.tex"
 
     s8 = (SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8")
-    for token in ["+8.12", "+10.52", "+12.06", "97.1\\%", "63:1", "numpy.random.default\\_rng(42)", "B = 2{,}000"]:
+    for token in ["+8.12", "86.1\\%", "+12.06", "97.1\\%", "+0.68", "+41.58", "-41.18", "0.00", "63:1"]:
         assert token in s8, f"Missing {token!r} in 08_conclusion.tex"
+    for clutter in ("p_{\\text{HB}}", "p_{\\text{raw}}", "m = 2", "m = 5", "SHA-256"):
+        assert clutter not in s8, f"Forbidden clutter {clutter!r} found in 08_conclusion.tex"
     assert not re.findall(r"[0-9a-f]{64}", s8), "Section 08 should not contain raw 64-char SHA-256 hex dumps"
 
     # Editorial polish verification

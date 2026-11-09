@@ -363,4 +363,4 @@ def test_fig1_and_fig2_model_labels():
     text2 = doc2[0].get_text().replace("\xa0", " ").replace("\xad", "-")
     doc2.close()
     assert "gemini-2.5-flash" in text2
-    assert "gemini-3.8-flash" in text2
+    assert "gemini-3.8-flash" not in text2

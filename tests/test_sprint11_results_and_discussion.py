@@ -239,9 +239,9 @@ def test_key_claims_in_text():
     for token in [
         "+8.12", "+10.52", "+12.06", "+15.45", "+0.68", "+1.23", "+41.58", "-41.18", "-55.13",
         "-2.65", "-4.30", "+4.30", "-0.0301", "162.2", "3.11", "204.86",
-        "5a7736bc554299373536021b", "5a84b2995542994c784dda11",
     ]:
         assert token in combined, token
+    assert "5a7736bc554299373536021b" not in combined and "5a84b2995542994c784dda11" not in combined
 
 
 def test_numbers_match_stats_json(stats):

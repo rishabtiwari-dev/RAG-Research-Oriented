@@ -354,7 +354,7 @@ def generate_figure_1(data: Dict[str, Any]) -> Tuple[Path, Path]:
     cv.draw_arrow((150, 130), (166, 130), color=C_SLATE, width=1.5)
 
     # Box 2: Candidate Pool
-    cv.draw_card(pymupdf.Rect(166, 90, 306, 170), title="First-Stage Retrieval", subtitle="BM25 over Wikipedia\nFixed Candidate Pool K = 20\nSHA-256 Pool Fingerprint")
+    cv.draw_card(pymupdf.Rect(166, 90, 306, 170), title="First-Stage Retrieval", subtitle="BM25 over Wikipedia\nFixed Candidate Pool K = 20\nIdentical 20 passages per query")
 
     # Fork Arrows 2 -> 3 (Upper: No-CE, Lower: CE)
     cv.draw_arrow((306, 115), (334, 110), color=C_SLATE, width=1.4)
@@ -460,7 +460,7 @@ def generate_figure_1(data: Dict[str, Any]) -> Tuple[Path, Path]:
     cv.draw_arrow((595, 350), (595, 362), color=C_SLATE, width=1.2)
     cv.draw_card(
         pymupdf.Rect(440, 362, 750, 435),
-        title="INCOMPLETE_POOL Transition Stratum",
+        title="INCOMPLETE POOL Transition Stratum",
         subtitle="n = 589 (34.65% of benchmark)\nFirst-stage retrieval starvation ceiling:\nDownstream reranking cannot synthesize missing facts",
         fill=(0.95, 0.95, 0.95),
         border=C_SLATE,
@@ -468,7 +468,7 @@ def generate_figure_1(data: Dict[str, Any]) -> Tuple[Path, Path]:
 
     # Verification Arithmetic Strip & Note
     cv.draw_rect(pymupdf.Rect(30, 450, 766, 485), fill=(0.97, 0.98, 0.99), stroke=C_BORDER, radius=3.0)
-    cv.draw_text(40, 465, "Partition Arithmetic: 380 (PROMOTED) + 566 (ALREADY_SATURATED) + 131 (UNRECOVERED) + 34 (DEMOTED) = 1,111 (Complete Pool); 1,111 + 589 = 1,700 Total", fontsize=8.5, bold=True, color=C_DARK)
+    cv.draw_text(40, 465, "Partition Arithmetic: 380 (PROMOTED) + 566 (ALREADY SATURATED) + 131 (UNRECOVERED) + 34 (DEMOTED) = 1,111 (Complete Pool); 1,111 + 589 = 1,700 Total", fontsize=8.5, bold=True, color=C_DARK)
     cv.draw_text(40, 477, "Methodological Note: Post-reranking transition categories are observational decompositions conditional on document movement, not independently randomized arms.", fontsize=8.0, italic=True, color=C_SLATE)
 
     cv.save(pdf_path, png_path)
@@ -488,7 +488,7 @@ def generate_figure_2(data: Dict[str, Any]) -> Tuple[Path, Path]:
 
     # Title
     cv.draw_text(30, 32, "Figure 2: Overall Paired Generation Performance (N = 1,700 Multi-Hop Queries)", fontsize=13, bold=True, color=C_DARK)
-    cv.draw_text(30, 48, "Greedy decoding (temperature 0.0, 1024-token budget) using gemini-2.5-flash (harness ID: gemini-3.8-flash); within-query paired comparisons", fontsize=9, italic=True, color=C_SLATE)
+    cv.draw_text(30, 48, "Greedy decoding (temperature 0.0, 1024-token budget) using gemini-2.5-flash; within-query paired comparisons", fontsize=9, italic=True, color=C_SLATE)
 
     # Panel A: Absolute Benchmark Accuracy
     cv.draw_text(30, 75, "A", fontsize=12, bold=True, color=C_DARK)
@@ -853,8 +853,8 @@ def generate_figure_4(data: Dict[str, Any]) -> Tuple[Path, Path]:
     t3_order = [
         ("PROMOTED", "PROMOTED (n = 380, 22.4%)", C_GREEN),
         ("UNRECOVERED", "UNRECOVERED (n = 131, 7.7%)", C_AMBER),
-        ("INCOMPLETE_POOL", "INCOMPLETE_POOL (n = 589, 34.6%)", C_SLATE),
-        ("ALREADY_SATURATED", "ALREADY_SATURATED (n = 566, 33.3%)", C_NAVY),
+        ("INCOMPLETE_POOL", "INCOMPLETE POOL (n = 589, 34.6%)", C_SLATE),
+        ("ALREADY_SATURATED", "ALREADY SATURATED (n = 566, 33.3%)", C_NAVY),
         ("DEMOTED", "DEMOTED (n = 34, 2.0%)", C_RED),
     ]
 
@@ -905,9 +905,9 @@ def generate_figure_4(data: Dict[str, Any]) -> Tuple[Path, Path]:
     cv.draw_line((scale_b(0), box_b.y0 + 15), (scale_b(0), box_b.y1 - 25), color=C_SLATE, width=1.2, dashes="[2 2] 0")
 
     cc_order = [
-        ("DIFFERENT_TOP_N_SET", "DIFFERENT_TOP_N_SET (n = 1,603, 94.3%)", C_NAVY),
-        ("REORDERED_ONLY", "REORDERED_ONLY (n = 93, 5.5%)", C_AMBER),
-        ("EXACT_ORDER_TIE", "EXACT_ORDER_TIE (n = 4, 0.2%)", C_SLATE),
+        ("DIFFERENT_TOP_N_SET", "DIFFERENT TOP-N SET (n = 1,603, 94.3%)", C_NAVY),
+        ("REORDERED_ONLY", "REORDERED ONLY (n = 93, 5.5%)", C_AMBER),
+        ("EXACT_ORDER_TIE", "EXACT ORDER TIE (n = 4, 0.2%)", C_SLATE),
     ]
 
     for idx, (cc_key, cc_label, cc_color) in enumerate(cc_order):
@@ -937,7 +937,7 @@ def generate_figure_4(data: Dict[str, Any]) -> Tuple[Path, Path]:
         cv.draw_text(box_b.x1 - 10, y_f1 + 3, f"F1: {row['delta_f1_pp']:+.2f} pp [{row['ci_delta_f1_95_pp'][0]:+.1f}, {row['ci_delta_f1_95_pp'][1]:+.1f}]", fontsize=7.5, color=C_GREEN, align="right")
 
     # Bottom notes
-    cv.draw_text(30, 498, "Safeguards: Transition categories are observational post-treatment strata, not randomized arms. REORDERED_ONLY delta EM is exactly 0.00 pp", fontsize=7.5, italic=True, color=C_SLATE)
+    cv.draw_text(30, 498, "Safeguards: Transition categories are observational post-treatment strata, not randomized arms. REORDERED ONLY delta EM is exactly 0.00 pp", fontsize=7.5, italic=True, color=C_SLATE)
     cv.draw_text(30, 508, "(2 wins, 2 losses, 89 ties); within-window position invariance applies strictly to this 5-document budget and greedy generator configuration.", fontsize=7.5, italic=True, color=C_SLATE)
 
     cv.save(pdf_path, png_path)
@@ -1115,8 +1115,7 @@ def generate_figure_5(data: Dict[str, Any]) -> Tuple[Path, Path]:
         cv.draw_text(box_b.x1 - 8, y_f1 + 3, f"F1: +{row['delta_f1_pp']:.2f} pp", fontsize=7.5, color=C_GREEN, align="right")
 
     # Bottom notes
-    cv.draw_text(30, 448, "Note: Evidence units represent required gold supporting facts (all 1,700 queries have exactly 2 gold documents).", fontsize=8.0, italic=True, color=C_SLATE)
-    cv.draw_text(30, 460, "Discrepancy Resolution: Complete pool sub-totals are exactly Bridge n = 833 and Comparison n = 278 (sum = 1,111).", fontsize=8.0, italic=True, color=C_DARK)
+    cv.draw_text(30, 452, "Note: Evidence units represent required gold supporting facts (all 1,700 queries require 2 gold documents; Complete Pool comprises 833 Bridge and 278 Comparison queries).", fontsize=8.0, italic=True, color=C_SLATE)
 
     cv.save(pdf_path, png_path)
     return pdf_path, png_path
@@ -1281,11 +1280,11 @@ def generate_figure_6(data: Dict[str, Any]) -> Tuple[Path, Path]:
         ("- Thinking tokens and finish_reason were directly recorded from API usage metadata", C_SLATE, False),
     ])
 
-    cv.draw_wrapped(col3_x, y_title, "Billing & Cost Efficiency Finding", col3_w, fontsize=9.0, bold=True, color=C_NAVY, line_height=11, indent=0)
+    cv.draw_wrapped(col3_x, y_title, "Evaluation Design Implication", col3_w, fontsize=9.0, bold=True, color=C_NAVY, line_height=11, indent=0)
     bullets(col3_x, col3_w, [
-        ("- Pay-per-token pricing bills only generated tokens", C_DARK, False),
-        ("- Expanding max_tokens headroom added no base cost", C_NAVY, True),
-        ("- Total tokens: 3,250,423 ($0.4226 USD / Rs. 35.50 INR formula)", C_SLATE, False),
+        ("- Log finish_reason and thoughts_token_count directly", C_DARK, False),
+        ("- Provision output budgets well above the 99th percentile of thinking length", C_NAVY, True),
+        ("- Avoids misattributing budget starvation to retrieval errors", C_SLATE, False),
     ])
 
     # Bottom notes

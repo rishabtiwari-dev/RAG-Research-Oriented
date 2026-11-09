@@ -308,12 +308,12 @@ def test_table6_telemetry_consistency(stats_data):
         assert e_int(tt[key]) in t, key
     fr = stats_data["telemetry_and_accounting"]["finish_reasons"]
     assert e_int(fr["STOP"]) in t and str(fr["MAX_TOKENS"]) in t
-    for q in stats_data["telemetry_and_accounting"]["verified_max_tokens_queries"]:
-        assert q["query_id"] in t
     for tok in ("72{,}729", "294", "11{,}545", "84{,}568", "36"):
         assert tok in t
-    assert "(i) Local Script Estimate" in t and "(ii) Spending-Cap Observation" in t and "(iii) Provider-Billed Cost" in t
-    assert "3{,}409" in t
+    for q in stats_data["telemetry_and_accounting"]["verified_max_tokens_queries"]:
+        assert q["query_id"] not in t
+    assert "(i) Local Script Estimate" not in t and "Spending-Cap" not in t and "Provider-Billed" not in t
+    assert "3{,}409" not in t and "gemini-3.8-flash" not in t and "cdfed6b3" not in t
     assert "Estimated $64.0" not in t and "Free-tier development quota" not in t
 
 
@@ -330,10 +330,10 @@ def test_section04_setup_rigor(stats_data):
     s = _read(SECTIONS_DIR / "04_experimental_setup.tex")
     for needle in ("7{,}405", "7{,}404", "5ae61bfd5542992663a4f261",
                    "gemini-2.5-flash", "gemini-3.8-flash", "cross-encoder/ms-marco-MiniLM-L-6-v2", "BM25",
-                   "5a7736bc554299373536021b", "5a84b2995542994c784dda11",
                    "Exploratory Pilot", "Confirmatory Evaluation"):
         assert needle in s, needle
     assert not re.findall(r"[0-9a-f]{64}", s), "Section 04 should not contain raw 64-char SHA-256 hex dumps"
+    assert "5a7736bc554299373536021b" not in s and "5a84b2995542994c784dda11" not in s
 
 
 def test_section04_complete_statistical_protocol():

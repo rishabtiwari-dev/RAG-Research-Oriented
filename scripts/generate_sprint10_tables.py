@@ -278,7 +278,7 @@ def generate_table1(data: Dict[str, Any]) -> str:
         f"\\textbf{{Overall Benchmark Paired Generation Performance ($N = {fmt_int(n)}$).}} Primary confirmatory comparison between "
         f"un-reranked first-stage BM25 selection (No-CE) and cross-encoder reranking (CE) across ${fmt_int(n)}$ multi-hop queries "
         f"(${fmt_int(2 * n)}$ paired branch generations). Both branches use the identical prompt template and greedy generator "
-        "(Google Gemini Flash thinking model, \\texttt{gemini-2.5-flash} API tier recorded under harness configuration identifier \\texttt{gemini-3.8-flash}, $T = 0.0$, budget $= 1{,}024$ tokens). Differences ($\\Delta$) represent paired treatment effects "
+        "(\\texttt{gemini-2.5-flash}, $T = 0.0$, budget $1{,}024$ tokens). Differences ($\\Delta$) represent paired treatment effects "
         "(CE $-$ No-CE) in percentage points. Intervals are 95\\% paired percentile bootstrap confidence intervals ($B = 2{,}000$ resamples, "
         "seed $= 42$). Significance is evaluated using two-sided exact McNemar tests for Exact Match and two-sided Pratt-Wilcoxon "
         "signed-rank tests for Token $F_1$, with the familywise error rate controlled at $\\alpha_{\\text{FWER}} = 0.05$ across the two "
@@ -590,7 +590,7 @@ def generate_table6(data: Dict[str, Any]) -> str:
     caption = (
         "\\textbf{Generation Telemetry, Reasoning Overhead, and Truncation Forensics.} Comparison between the Exploratory Pilot "
         f"($N = {n_pairs_p}$ pairs, ${len(pb)}$ branches) and the Confirmatory Evaluation ($N = {fmt_int(n_pairs_c)}$ pairs, ${fmt_int(n_branches)}$ branches). "
-        "Both protocols use the Google Gemini Flash thinking model (\\texttt{gemini-2.5-flash} API tier at \\$0.075 input and \\$0.30 output-plus-thinking per $1\\text{M}$ tokens, recorded under the harness configuration identifier \\texttt{gemini-3.8-flash} in \\texttt{run\\_config.json}, \\texttt{evaluation\\_records.jsonl}, and the frozen SHA-256 configuration fingerprints) under greedy decoding ($T = 0.0$, top\\_p $= 1.0$) with identical prompt construction. "
+        "Both protocols use \\texttt{gemini-2.5-flash} under greedy decoding ($T = 0.0$, top\\_p $= 1.0$) with identical prompt construction. "
         "In the Exploratory Pilot, internal reasoning tokens are inferred to have competed with visible answer generation under a shared "
         f"$128$-token ceiling; ${len(p_ceiling)}$ of ${len(pb)}$ branches (${pilot_ceiling_pct:.1f}\\%$) ended at the observed $124$-token output limit. "
         "Raising the output budget to $1{,}024$ tokens in the Confirmatory Evaluation reduced ceiling terminations to "
@@ -608,10 +608,9 @@ def generate_table6(data: Dict[str, Any]) -> str:
 \textbf{{Protocol Parameter / Telemetry Metric}} & \textbf{{Exploratory Pilot ($N = {n_pairs_p}$)}} & \textbf{{Confirmatory Evaluation ($N = {fmt_int(n_pairs_c)}$)}} \\
 \midrule
 \multicolumn{{3}}{{l}}{{\textit{{\textbf{{Panel A: Generation Configuration \& Operational Parameters}}}}}} \\
-Generator Model Identifier (Harness / API Tier) & \texttt{{gemini-3.8-flash}} (\texttt{{gemini-2.5-flash}} tier) & \texttt{{{prov['generation_model']}}} (\texttt{{gemini-2.5-flash}} tier) \\
+Generator Model Identifier & \texttt{{gemini-2.5-flash}} & \texttt{{gemini-2.5-flash}} \\
 Decoding Strategy & Greedy ($T = 0.0$, top\_p $= 1.0$) & Greedy ($T = {prov['decoding_parameters']['temperature']}$, top\_p $= {prov['decoding_parameters']['top_p']}$) \\
 Configured Output Token Ceiling (\texttt{{max\_tokens}}) & $128$ tokens & ${fmt_int(prov['decoding_parameters']['max_output_tokens'])}$ tokens \\
-Configuration Fingerprint & \texttt{{{prov['pilot_configuration_fingerprint'][:32]}...}} & \texttt{{{prov['configuration_fingerprint'][:32]}...}} \\
 Total Evaluated Branch Generations & ${len(pb)}$ branches (${n_pairs_p}$ valid pairs) & ${fmt_int(n_branches)}$ branches (${fmt_int(n_pairs_c)}$ valid pairs) \\
 \midrule
 \multicolumn{{3}}{{l}}{{\textit{{\textbf{{Panel B: Token Accounting (Measured vs. Inferred Distributions)}}}}}} \\
@@ -624,19 +623,13 @@ Total Tokens: Total (Exact Sum Identity) & ${fmt_int(p_tt)}$ (${fmt_int(p_pt)} +
 \multicolumn{{3}}{{l}}{{\textit{{\textbf{{Panel C: Termination Status \& Truncation Forensics}}}}}} \\
 Clean Termination (\textsc{{Stop}}) Count (\%) & Not recorded by the legacy API schema & ${fmt_int(c_stop)}$ / ${fmt_int(n_branches)}$ (${100 * c_stop / n_branches:.2f}\%$) \\
 Output Ceiling Collisions & ${len(p_ceiling)}$ / ${len(pb)}$ branches (${pilot_ceiling_pct:.1f}\%$, at $124$ tokens; {p_ceiling_no} No-CE, {p_ceiling_ce} CE) & ${c_max}$ / ${fmt_int(n_branches)}$ branches (\textsc{{Max\_Tokens}}, ${100 * c_max / n_branches:.2f}\%$, ${max_think_str}$ thinking tokens) \\
-Verified Truncated Queries & Identified by token ceiling only (no finish reason) & {ids} \\
-\midrule
-\multicolumn{{3}}{{l}}{{\textit{{\textbf{{Panel D: Cost Accounting \& Financial Transparency (three-way disclosure)}}}}}} \\
-(i) Local Script Estimate (USD / INR) & \${p_usd:.4f} USD / \rupee{p_inr:.2f} INR & \${c_usd:.4f} USD / \rupee{c_inr:.2f} INR \\
-(ii) Spending-Cap Observation & Not recorded & Monthly cap \rupee{cap_obs['initial_configured_project_spend_cap_inr']:.0f} reached after ${cap_obs['checkpoint_completed_valid_pairs']}$ pairs (HTTP 429); cap raised to \rupee{cap_obs['post_checkpoint_updated_spend_cap_inr']:.0f} \\
-(iii) Provider-Billed Cost & Unverified locally & Unverified locally (no billing export stored) \\
 \bottomrule
 \end{{tabular}}%
 }}
 \vspace{{1ex}}
 \begin{{minipage}}{{\textwidth}}
 \footnotesize
-\textit{{Notes:}} In Panel A, generation uses the Google Gemini Flash thinking model (\texttt{{gemini-2.5-flash}} API tier), recorded under the harness configuration identifier \texttt{{{prov['generation_model']}}} in \texttt{{run\_config.json}}, \texttt{{evaluation\_records.jsonl}}, and the frozen configuration fingerprints (\texttt{{{prov['pilot_configuration_fingerprint'][:8]}...}} and \texttt{{{prov['configuration_fingerprint'][:8]}...}}). In Panel B, pilot thinking tokens were not stored by the legacy API response schema and are inferred as $\text{{total\_tokens}} - (\text{{prompt\_tokens}} + \text{{completion\_tokens}})$, whereas confirmatory thinking tokens and finish reasons were recorded directly from API usage metadata. Standard deviations are sample standard deviations. In Panel C, the pilot ceiling of $124$ tokens is the maximum total output observed under $\text{{max\_tokens}} = 128$. In the Confirmatory Evaluation, {c_max} branches terminated with \textsc{{Max\_Tokens}} after internal reasoning of ${max_think_str}$ thinking tokens, while ${fmt_int(c_stop)}$ branches terminated cleanly. The run counter logged ${fmt_int(recon['resumption_baseline_total_counted_by_runner'])} + {recon['resumed_q381_ce_only_replacement_calls']} + {fmt_int(recon['resumed_q382_q1700_paired_calls'])} = {fmt_int(recon['run_manifest_dispatched_calls'])}$ dispatched calls against ${fmt_int(n_branches)}$ reconciled branches; the difference of ${fmt_int(recon['run_manifest_dispatched_calls'] - n_branches)}$ consists of superseded failed or skipped branch records from the interrupted checkpoint, which are excluded from all analyses. In Panel D, (i) applies the published rates \${USD_PER_M_PROMPT} / 1M prompt tokens and \${USD_PER_M_OUTPUT:.2f} / 1M output (completion $+$ thinking) tokens at \rupee{INR_PER_USD:.2f} INR/USD to locally recorded token counts; (ii) is a historical run observation; (iii) cannot be verified because no provider invoice is stored in the repository, although total spend remained below the authorized \rupee{cap_obs['post_checkpoint_updated_spend_cap_inr']:.0f} cap.
+\textit{{Notes:}} In Panel A, generation uses \texttt{{gemini-2.5-flash}} under greedy decoding ($T = 0.0$, $\text{{top\_p}} = 1.0$) with identical prompt templates across both branches. In Panel B, pilot thinking tokens were not stored by the legacy API response schema and are inferred as $\text{{total\_tokens}} - (\text{{prompt\_tokens}} + \text{{completion\_tokens}})$, whereas confirmatory thinking tokens and finish reasons were recorded directly from API usage metadata. Standard deviations are sample standard deviations. In Panel C, the pilot ceiling of $124$ tokens is the maximum total output observed under $\text{{max\_tokens}} = 128$. In the Confirmatory Evaluation, only ${c_max}$ branches (${100 * c_max / n_branches:.2f}\%$) terminated with \textsc{{Max\_Tokens}} after internal reasoning of ${max_think_str}$ thinking tokens, while ${fmt_int(c_stop)}$ branches (${100 * c_stop / n_branches:.2f}\%$) terminated cleanly with a stop reason.
 \end{{minipage}}
 \end{{table*}}
 """
