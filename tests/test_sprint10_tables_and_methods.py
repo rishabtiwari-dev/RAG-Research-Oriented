@@ -86,8 +86,20 @@ def e_dz(v, status):
     return e_signed(v, 4)
 
 
+CLEAN_NAMES = {
+    "PROMOTED": "Promoted",
+    "ALREADY_SATURATED": "Already Saturated",
+    "UNRECOVERED": "Unrecovered",
+    "DEMOTED": "Demoted",
+    "INCOMPLETE_POOL": "Incomplete Pool",
+    "DIFFERENT_TOP_N_SET": "Different Top-N Set",
+    "REORDERED_ONLY": "Reordered Only",
+    "EXACT_ORDER_TIE": "Exact Order Tie",
+}
+
+
 def e_name(name):
-    return "\\textsc{" + "\\_".join(w.capitalize() for w in name.split("_")) + "}"
+    return f"\\textsc{{{CLEAN_NAMES[name]}}}"
 
 
 # ---------------------------------------------------------------------------
@@ -316,21 +328,19 @@ def test_section03_formulation_rigor():
 
 def test_section04_setup_rigor(stats_data):
     s = _read(SECTIONS_DIR / "04_experimental_setup.tex")
-    prov = stats_data["experiment_provenance"]
-    for needle in ("7{,}405", "7{,}404", "5ae61bfd5542992663a4f261", prov["manifest_fingerprint"],
-                   prov["configuration_fingerprint"], prov["pilot_configuration_fingerprint"],
-                   "gemini-3.8-flash", "cross-encoder/ms-marco-MiniLM-L-6-v2", "BM25",
+    for needle in ("7{,}405", "7{,}404", "5ae61bfd5542992663a4f261",
+                   "gemini-2.5-flash", "gemini-3.8-flash", "cross-encoder/ms-marco-MiniLM-L-6-v2", "BM25",
                    "5a7736bc554299373536021b", "5a84b2995542994c784dda11",
                    "Exploratory Pilot", "Confirmatory Evaluation"):
         assert needle in s, needle
+    assert not re.findall(r"[0-9a-f]{64}", s), "Section 04 should not contain raw 64-char SHA-256 hex dumps"
 
 
 def test_section04_complete_statistical_protocol():
     s = _read(SECTIONS_DIR / "04_experimental_setup.tex")
-    for needle in ("McNemar", "Pratt", "PCG64", "B = 2{,}000", "0.05$ percentage points", "d_z", "Holm",
-                   "3{,}409", "3{,}400", "770 + 1 + 2{,}638 = 3{,}409",
-                   "thoughts\\_token\\_count", "finish\\_reason", "\\text{total\\_tokens} - (\\text{prompt\\_tokens}",
-                   "(i) \\textit{Local script estimate", "(ii) \\textit{Spending-cap observation", "(iii) \\textit{Provider-billed amount"):
+    for needle in ("McNemar", "Edwards", "Pratt", "PCG64", "B = 2{,}000", "0.05$ percentage points", "d_z", "Holm",
+                   "3{,}400", "2{,}455{,}785", "12{,}411", "782{,}227", "3{,}250{,}423",
+                   "\\text{total\\_tokens} - (\\text{prompt\\_tokens}"):
         assert needle in s, needle
 
 

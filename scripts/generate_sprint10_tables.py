@@ -95,9 +95,22 @@ def fmt_dz(val: Optional[float], status: Optional[str] = None) -> str:
     return fmt_signed(val, 4)
 
 
+CLEAN_CATEGORY_LABELS: Dict[str, str] = {
+    "PROMOTED": "Promoted",
+    "ALREADY_SATURATED": "Already Saturated",
+    "UNRECOVERED": "Unrecovered",
+    "DEMOTED": "Demoted",
+    "INCOMPLETE_POOL": "Incomplete Pool",
+    "DIFFERENT_TOP_N_SET": "Different Top-N Set",
+    "REORDERED_ONLY": "Reordered Only",
+    "EXACT_ORDER_TIE": "Exact Order Tie",
+}
+
+
 def textsc(name: str) -> str:
-    """Canonical category name -> small-caps LaTeX (e.g. DIFFERENT_TOP_N_SET -> Different\\_Top\\_N\\_Set)."""
-    return "\\textsc{" + "\\_".join(w.capitalize() for w in name.split("_")) + "}"
+    """Canonical category name -> clean small-caps LaTeX without underscores (e.g. DIFFERENT_TOP_N_SET -> \\textsc{Different Top-N Set})."""
+    clean = CLEAN_CATEGORY_LABELS.get(name, " ".join(w.capitalize() for w in name.split("_")))
+    return f"\\textsc{{{clean}}}"
 
 
 def sum_expr(ns: List[int]) -> str:

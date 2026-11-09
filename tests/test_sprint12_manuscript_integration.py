@@ -48,6 +48,19 @@ REQUIRED_BIB_KEYS = {
     "pratt1959remarks",
     "holm1979simple",
     "efron1993introduction",
+    "khattab2020colbert",
+    "nogueira2020document",
+    "sun2023chatgpt",
+    "trivedi2023interleaving",
+    "press2023measuring",
+    "jiang2023active",
+    "asai2024selfrag",
+    "yan2024corrective",
+    "yoran2024making",
+    "shi2023large",
+    "izacard2021leveraging",
+    "guu2020retrieval",
+    "wei2022chain",
 }
 
 FORBIDDEN_TERMS = [
@@ -205,45 +218,43 @@ def test_main_tex_metadata_and_abstract_completeness():
     assert "\\bibliographystyle{plainnat}" in main_text
     assert "\\bibliography{references}" in main_text
 
-    # Verify abstract contains core empirical numbers
+    # Verify abstract is crisp, human-first, and free of p-value/hash/underscore clutter
     abstract_match = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_text, re.DOTALL)
     assert abstract_match, "Missing abstract environment"
-    abstract = abstract_match.group(1)
+    abstract = abstract_match.group(1).strip()
     for token in [
-        "1{,}700",
-        "+8.12",
-        "3.52 \\times 10^{-20}",
-        "+10.52",
-        "8.53 \\times 10^{-29}",
-        "+12.06",
-        "+0.68",
-        "+41.58",
-        "-41.18",
-        "0.00",
+        "1,700 HotpotQA queries",
+        "+8.1 percentage points",
+        "86\\% of queries end in ties",
+        "97\\% of net gains",
         "63:1",
     ]:
         assert token in abstract, f"Missing {token!r} in abstract"
+    for clutter in ("p_{\\text{HB}}", "\\times 10", "\\mathcal{D}", "\\Delta", "\\_", "gemini-3.8-flash"):
+        assert clutter not in abstract, f"Forbidden clutter {clutter!r} found in abstract"
 
 
 def test_sections_01_02_08_core_requirements():
     s1 = (SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8")
-    for token in ["+8.12", "+10.52", "+12.06", "97.1\\%", "+0.68", "0.4240", "+41.58", "-41.18", "0.00", "63:1"]:
+    assert "\\includegraphics[width=0.95\\textwidth]{figures/fig1_experimental_pipeline_and_taxonomy.pdf}" in s1
+    for token in ["+8.1", "86.1\\%", "97.1\\%", "95.5\\%", "63:1"]:
         assert token in s1, f"Missing {token!r} in 01_introduction.tex"
+    for clutter in ("p_{\\text{HB}}", "1{,}228 + 236 = 1{,}464", "gemini-3.8-flash"):
+        assert clutter not in s1, f"Forbidden clutter {clutter!r} found in 01_introduction.tex"
+    assert len(re.findall(r"\\begin\{(itemize|enumerate)\}", s1)) == 1
+    assert len(re.findall(r"\\item\b", s1)) == 3
 
     s2 = (SECTIONS_DIR / "02_related_work.tex").read_text(encoding="utf-8")
+    assert len(REQUIRED_BIB_KEYS) == 30
     for key in REQUIRED_BIB_KEYS:
         assert key in s2, f"Missing citation {key!r} in 02_related_work.tex"
 
     s8 = (SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8")
-    for digest in [
-        "3ca604fb85a444bd83eaa7173a3124986cf6bfed9c7b11129e08a7c1f31b3ca2",
-        "184e9d8dd2db2dafd08994cd0f4e8b56bbf94b12d5c939b508009bd58508dd1f",
-        "2793decfcbc6be1a0a703b9db7c8f13268f7a973a5574088fbc6ee99d22c276b",
-        "23ce3edd0fea27eac96ffe98d92b2dda4b581f1560810b43edf0b746b0e832d5",
-    ]:
-        assert digest in s8, f"Missing provenance digest {digest} in 08_conclusion.tex"
+    for token in ["+8.12", "+10.52", "+12.06", "97.1\\%", "63:1", "numpy.random.default\\_rng(42)", "B = 2{,}000"]:
+        assert token in s8, f"Missing {token!r} in 08_conclusion.tex"
+    assert not re.findall(r"[0-9a-f]{64}", s8), "Section 08 should not contain raw 64-char SHA-256 hex dumps"
 
-    # Step 0 editorial polish verification
+    # Editorial polish verification
     s4 = (SECTIONS_DIR / "04_experimental_setup.tex").read_text(encoding="utf-8")
     s6 = (SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8")
     assert "(mean $722.29 \\pm 162.22$)" in s4

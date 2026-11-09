@@ -4,60 +4,37 @@
 \section{Problem Formulation and Transition Taxonomy}
 \label{sec:problem_formulation}
 
-\subsection{Formal Retrieval and Context Selection Setup}
+\subsection{Retrieval and Context Selection Setup}
 \label{subsec:formal_setup}
 
-Let $\mathcal{D} = \{d_1, d_2, \dots, d_{|\mathcal{D}|}\}$ denote a static retrieval corpus comprising $|\mathcal{D}| = 66{,}576$ unique Wikipedia articles constructed from the HotpotQA \texttt{dev\_distractor} split. Rather than scoring only the $10$ per-query candidate paragraphs ($2$ gold supporting paragraphs plus $8$ distractors) provided in standard closed-context \texttt{dev\_distractor} evaluation, or indexing the $5.2\text{M}$-article \texttt{dev\_fullwiki} dump, our dataset preparation pipeline pooled and deduplicated by title all gold and distractor Wikipedia paragraphs across all $7{,}405$ \texttt{dev\_distractor} instances into a unified open-retrieval corpus $\mathcal{D}$ of $|\mathcal{D}| = 66{,}576$ unique Wikipedia articles (spanning $18{,}005$ sentence-level supporting evidence units across the eligible benchmark). A multi-hop question-answering query is represented by $q \in \mathcal{Q}$. Associated with each query $q$ is a ground-truth evidence set $\mathcal{G}(q)$, which consists of:
-\begin{enumerate}
-    \item A set of required gold supporting documents $\mathcal{G}_{\text{doc}}(q) \subset \mathcal{D}$. In our benchmark, all evaluated queries require joint evidence from exactly two distinct documents ($|\mathcal{G}_{\text{doc}}(q)| = 2$).
-    \item A set of sentence-level supporting fact units $\mathcal{G}_{\text{sent}}(q)$, where each fact is a sentence tuple $(d, s)$ specifying the $s$-th sentence within document $d \in \mathcal{G}_{\text{doc}}(q)$. The number of required supporting sentence units satisfies $|\mathcal{G}_{\text{sent}}(q)| \ge 2$, with a mean of $2.43$ facts per query.
-\end{enumerate}
+Let $\mathcal{D} = \{d_1, d_2, \dots, d_{|\mathcal{D}|}\}$ denote a static retrieval corpus of $|\mathcal{D}| = 66{,}576$ unique Wikipedia articles constructed from the HotpotQA \texttt{dev\_distractor} split \citep{yang2018hotpotqa}. Rather than scoring only the 10 closed-context paragraphs provided per query or indexing the 5.2M-article \texttt{dev\_fullwiki} dump, we pool and deduplicate by title all gold and distractor paragraphs across all $7{,}405$ \texttt{dev\_distractor} instances into a unified open-retrieval corpus spanning $18{,}005$ sentence-level supporting facts. Each multi-hop query $q \in \mathcal{Q}$ is paired with a ground-truth evidence set $\mathcal{G}(q)$ along two granularities: a document-level set $\mathcal{G}_{\text{doc}}(q) \subset \mathcal{D}$ of exactly two required supporting articles ($|\mathcal{G}_{\text{doc}}(q)| = 2$), and a sentence-level set $\mathcal{G}_{\text{sent}}(q)$ of tuples $(d, s)$ identifying required supporting sentences within $d \in \mathcal{G}_{\text{doc}}(q)$ ($|\mathcal{G}_{\text{sent}}(q)| \ge 2$, mean $2.43$ sentences per query).
 
-Given a query $q$, a first-stage lexical retriever $\mathcal{R}_{\text{BM25}}$ scores all documents in $\mathcal{D}$ and retrieves an ordered candidate pool of depth $K = 20$:
+Given a query $q$, a first-stage lexical retriever $\mathcal{R}_{\text{BM25}}$ scores all documents in $\mathcal{D}$ and returns an ordered candidate pool of depth $K = 20$:
 \begin{equation}
     \mathcal{C}_K(q) = \big(c_1, c_2, \dots, c_K\big) \subset \mathcal{D}, \quad K = 20.
 \end{equation}
-In standard un-reranked retrieval-augmented generation (the \textit{No-CE baseline branch}), the top $N = 5$ documents according to first-stage lexical score are provided directly to the generation model:
+In the un-reranked baseline branch (No-CE), the top $N = 5$ documents by BM25 score are passed directly to the generator:
 \begin{equation}
     \mathcal{S}_{\text{No-CE}}(q) = \{c_1, c_2, \dots, c_N\} \subset \mathcal{C}_K(q), \quad N = 5.
 \end{equation}
-
-In the cross-encoder reranking condition (the \textit{CE branch}), a deep cross-encoder $\mathcal{M}_{\text{CE}}$ jointly encodes the concatenation of the query $q$ and each candidate document $c \in \mathcal{C}_K(q)$ through all cross-attention layers, producing an unnormalized relevance score $s_{\text{CE}}(q, c) \in \mathbb{R}$. The candidate pool $\mathcal{C}_K(q)$ is permuted by descending cross-encoder score to yield an ordered list $(r_1, r_2, \dots, r_K)$, and the top $N = 5$ reranked documents form the reranked context:
+In the cross-encoder branch (CE), a neural reranker $\mathcal{M}_{\text{CE}}$ scores each candidate $c \in \mathcal{C}_K(q)$ jointly with $q$ to produce relevance scores $s_{\text{CE}}(q, c) \in \mathbb{R}$. Sorting $\mathcal{C}_K(q)$ by descending score yields $(r_1, r_2, \dots, r_K)$, from which the top $N = 5$ documents form the reranked context:
 \begin{equation}
     \mathcal{S}_{\text{CE}}(q) = \{r_1, r_2, \dots, r_N\} \subset \mathcal{C}_K(q), \quad N = 5.
 \end{equation}
-Crucially, both branches draw context from the \textit{identical} initial retrieval candidate pool $\mathcal{C}_K(q)$, isolating the cross-encoder's ranking function as the single source of experimental variation.
-
-Both context sets $\mathcal{S}_{\text{No-CE}}(q)$ and $\mathcal{S}_{\text{CE}}(q)$ are formatted using an identical prompt template and passed to an identical frozen generator $\mathcal{G}_{\text{LLM}}$ under deterministic greedy decoding ($T = 0.0$, budget $= 1{,}024$ tokens), yielding paired generated answers $a_{\text{No-CE}}(q)$ and $a_{\text{CE}}(q)$ (Figure~\ref{fig:pipeline}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig1_experimental_pipeline_and_taxonomy.pdf}
-\caption{Controlled paired evaluation architecture and post-reranking evidence transition taxonomy ($K = 20$ candidate pool, $N = 5$ final context window, $N_{\text{queries}} = 1{,}700$; generator \texttt{gemini-2.5-flash}, logged under harness identifier \texttt{gemini-3.8-flash}).}
-\label{fig:pipeline}
-\end{figure*}
+Both branches draw from the identical candidate pool $\mathcal{C}_{20}(q)$, pass their five selected passages through the same prompt template, and decode answers $a_{\text{No-CE}}(q)$ and $a_{\text{CE}}(q)$ using the same frozen generator under greedy decoding ($T = 0.0$, budget $= 1{,}024$ tokens; Figure~\ref{fig:pipeline}).
 
 \subsection{Candidate Pool Coverage and Context Coverage}
 \label{subsec:coverage_definitions}
 
-The primary objective of this investigation is to evaluate whether cross-encoder reranking provides downstream value when necessary multi-hop evidence is present within the initial pool $\mathcal{C}_K(q)$ but excluded from the initial context $\mathcal{S}_{\text{No-CE}}(q)$. We formalize this through two coverage dimensions:
-
-\paragraph{Document-Level Binary Pool Completeness.}
-A candidate pool $\mathcal{C}_K(q)$ is defined as \textit{complete} if and only if all required gold supporting documents are contained within the initial $K = 20$ retrieval pool:
+To test whether reranking helps only when required evidence is already present in the candidate pool, we track coverage at both the candidate-pool and context-window levels. A candidate pool $\mathcal{C}_K(q)$ is \textit{complete} if and only if both required supporting documents appear in the top-$20$ BM25 pool:
 \begin{equation}
     \text{PoolComplete}(q) = \mathbb{I}\big(\mathcal{G}_{\text{doc}}(q) \subseteq \mathcal{C}_K(q)\big).
 \end{equation}
-Queries with $\text{PoolComplete}(q) = 1$ constitute the \textit{Complete Evidence Pool} ($n = 1{,}111$, $65.35\%$), whereas those with $\text{PoolComplete}(q) = 0$ constitute the \textit{Incomplete Evidence Pool} ($n = 589$, $34.65\%$). These two sets form a mutually exclusive and exhaustive partition of the entire benchmark population ($1{,}111 + 589 = 1{,}700$).
-
-\paragraph{Granular Evidence-Unit Coverage.}
-At the sentence level, the granular candidate-pool coverage fraction measures the proportion of required supporting sentence units captured within $\mathcal{C}_K(q)$:
+Queries with $\text{PoolComplete}(q) = 1$ form the \textit{Complete Evidence Pool} ($n = 1{,}111$, $65.35\%$), and those with $\text{PoolComplete}(q) = 0$ form the \textit{Incomplete Evidence Pool} ($n = 589$, $34.65\%$), partitioning all $1{,}700$ queries. At the sentence level, the granular pool-coverage fraction measures the share of supporting sentences captured within $\mathcal{C}_K(q)$:
 \begin{equation}
-    \text{Cov}_{\text{sent}}(q) = \frac{|\mathcal{G}_{\text{sent}}(q) \cap \mathcal{C}_K(q)|}{|\mathcal{G}_{\text{sent}}(q)|} \in [0.0, 1.0].
+    \text{Cov}_{\text{sent}}(q) = \frac{|\mathcal{G}_{\text{sent}}(q) \cap \mathcal{C}_K(q)|}{|\mathcal{G}_{\text{sent}}(q)|} \in [0.0, 1.0],
 \end{equation}
-This induces granular coverage strata such as $2/2$ ($n = 733$), $1/2$ ($n = 401$), $3/3$ ($n = 271$), $2/3$ ($n = 80$), and $4/4$ ($n = 88$).
-
-\paragraph{Final Context Coverage.}
-For each experimental branch $B \in \{\text{No-CE}, \text{CE}\}$, the document coverage captured within the final top-$N$ context window $\mathcal{S}_B(q)$ is defined as:
+which defines the major coverage strata $2/2$ ($n = 733$), $1/2$ ($n = 401$), $3/3$ ($n = 271$), $2/3$ ($n = 80$), and $4/4$ ($n = 88$). Within each branch $B \in \{\text{No-CE}, \text{CE}\}$, the document coverage delivered inside the final top-$N$ context window $\mathcal{S}_B(q)$ is:
 \begin{equation}
     \text{Cov}_{\text{ctx}, B}(q) = \frac{|\mathcal{G}_{\text{doc}}(q) \cap \mathcal{S}_B(q)|}{|\mathcal{G}_{\text{doc}}(q)|} \in \left\{0.0, \frac{1}{2}, 1.0\right\}.
 \end{equation}
@@ -65,22 +42,21 @@ For each experimental branch $B \in \{\text{No-CE}, \text{CE}\}$, the document c
 \subsection{Evidence Transition Taxonomy}
 \label{subsec:transition_taxonomy}
 
-By comparing the gold document coverage in the un-reranked context $\mathcal{S}_{\text{No-CE}}(q)$ against the cross-encoder context $\mathcal{S}_{\text{CE}}(q)$, we define five mutually exclusive and exhaustive evidence transition categories that partition $\mathcal{Q}$:
-
+Comparing context coverage before and after reranking partitions $\mathcal{Q}$ into five mutually exclusive and exhaustive transition categories:
 \begin{enumerate}
-    \item \textbf{\textsc{Promoted}} ($n = 380$, $22.35\%$): The candidate pool is complete ($\mathcal{G}_{\text{doc}}(q) \subseteq \mathcal{C}_K(q)$), the initial BM25 context lacked complete evidence ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) < 1.0$), and the cross-encoder successfully promoted the missing gold document(s) from candidate ranks $6$--$20$ into the final top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) = 1.0$).
-    \item \textbf{\textsc{Already\_Saturated}} ($n = 566$, $33.29\%$): The candidate pool is complete, all gold evidence was already present in the initial BM25 top-$5$ context ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) = 1.0$), and the cross-encoder retained complete coverage in its top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) = 1.0$).
-    \item \textbf{\textsc{Unrecovered}} ($n = 131$, $7.71\%$): The candidate pool is complete, the initial BM25 context lacked complete evidence ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) < 1.0$), and the cross-encoder failed to promote all missing gold documents into the top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) < 1.0$).
-    \item \textbf{\textsc{Demoted}} ($n = 34$, $2.00\%$): The candidate pool is complete, the initial BM25 context contained complete evidence ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) = 1.0$), but the cross-encoder displaced one or more gold documents out of the top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) < 1.0$).
-    \item \textbf{\textsc{Incomplete\_Pool}} ($n = 589$, $34.65\%$): The initial BM25 candidate pool did not contain all required gold documents ($\mathcal{G}_{\text{doc}}(q) \not\subseteq \mathcal{C}_K(q)$). Because the cross-encoder only permutes documents within $\mathcal{C}_K(q)$, it is mathematically impossible for the reranker to achieve complete context coverage.
+    \item \textbf{\textsc{Promoted}} ($n = 380$, $22.35\%$): The candidate pool is complete ($\mathcal{G}_{\text{doc}}(q) \subseteq \mathcal{C}_K(q)$), the initial BM25 top-$5$ context lacked at least one gold document ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) < 1.0$), and the cross-encoder promoted the missing gold document from ranks $6$--$20$ into the top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) = 1.0$).
+    \item \textbf{\textsc{Already Saturated}} ($n = 566$, $33.29\%$): The candidate pool is complete, both gold documents were already in the BM25 top-$5$ context ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) = 1.0$), and the cross-encoder retained both in its top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) = 1.0$).
+    \item \textbf{\textsc{Unrecovered}} ($n = 131$, $7.71\%$): The candidate pool is complete, the BM25 top-$5$ context was incomplete ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) < 1.0$), and the cross-encoder failed to bring all missing gold documents into the top-$5$ context ($\text{Cov}_{\text{ctx}, \text{CE}}(q) < 1.0$).
+    \item \textbf{\textsc{Demoted}} ($n = 34$, $2.00\%$): The candidate pool is complete and the BM25 top-$5$ context held both gold documents ($\text{Cov}_{\text{ctx}, \text{No-CE}}(q) = 1.0$), but the cross-encoder pushed at least one gold document out of the top-$5$ window ($\text{Cov}_{\text{ctx}, \text{CE}}(q) < 1.0$).
+    \item \textbf{\textsc{Incomplete Pool}} ($n = 589$, $34.65\%$): At least one required gold document is absent from $\mathcal{C}_K(q)$ ($\mathcal{G}_{\text{doc}}(q) \not\subseteq \mathcal{C}_K(q)$), making complete context coverage impossible under any permutation of $\mathcal{C}_K(q)$.
 \end{enumerate}
 
-The sum of these five strata accounts for every query in the benchmark:
+These five categories account for all evaluated queries:
 \begin{equation}
 \begin{aligned}
-    &|\textsc{Promoted}| + |\textsc{Already\_Saturated}| \\
+    &|\textsc{Promoted}| + |\textsc{Already Saturated}| \\
     &\quad + |\textsc{Unrecovered}| + |\textsc{Demoted}| \\
-    &\quad + |\textsc{Incomplete\_Pool}| \\
+    &\quad + |\textsc{Incomplete Pool}| \\
     &= 380 + 566 + 131 + 34 + 589 = 1{,}700.
 \end{aligned}
 \end{equation}
@@ -88,25 +64,9 @@ The sum of these five strata accounts for every query in the benchmark:
 \subsection{Context-Change Dynamics}
 \label{subsec:context_change}
 
-Orthogonal to evidence recovery, we classify how the cross-encoder alters the set and sequence of documents provided to the generator. We define three mutually exclusive and exhaustive context-change categories:
+Orthogonal to gold-evidence recovery, we track how reranking modifies the five-passage context itself across three mutually exclusive categories ($1{,}603 + 93 + 4 = 1{,}700$). In set-changing contexts (\textsc{Different Top-N Set}, $n = 1{,}603$, $94.29\%$), the cross-encoder substitutes at least one passage relative to the BM25 top-$5$ set ($\mathcal{S}_{\text{CE}}(q) \neq \mathcal{S}_{\text{No-CE}}(q)$). In reordered-only contexts (\textsc{Reordered Only}, $n = 93$, $5.47\%$), the cross-encoder selects the exact same five documents as BM25 ($\mathcal{S}_{\text{CE}}(q) = \mathcal{S}_{\text{No-CE}}(q)$ as sets) but permutes their order. In exact-order ties (\textsc{Exact Order Tie}, $n = 4$, $0.24\%$), both document membership and ordering are identical across branches.
 
-\begin{enumerate}
-    \item \textbf{\textsc{Different\_Top\_N\_Set}} ($n = 1{,}603$, $94.29\%$): The cross-encoder selected at least one document not present in the un-reranked BM25 top-$5$ context ($\mathcal{S}_{\text{CE}}(q) \neq \mathcal{S}_{\text{No-CE}}(q)$ as sets).
-    \item \textbf{\textsc{Reordered\_Only}} ($n = 93$, $5.47\%$): The set of documents selected by the cross-encoder is identical to the BM25 top-$5$ context ($\mathcal{S}_{\text{CE}}(q) = \mathcal{S}_{\text{No-CE}}(q)$ as sets), but the document ordering differs.
-    \item \textbf{\textsc{Exact\_Order\_Tie}} ($n = 4$, $0.24\%$): The top-$5$ documents selected by the cross-encoder match the BM25 top-$5$ context in both document membership and exact ordering.
-\end{enumerate}
-Together, these categories partition the benchmark: $1{,}603 + 93 + 4 = 1{,}700$.
-
-\subsection{Methodological Tier Architecture and Causal Scope}
+\subsection{Pre-Reranking Conditioning vs.\ Post-Reranking Decomposition}
 \label{subsec:methodological_tiers}
 
-To ensure rigorous causal interpretation, we distinguish four tiers of analytical conditioning:
-
-\paragraph{Tier 1: Controlled Paired Intervention.}
-The primary confirmatory comparison evaluates the effect of substituting $\mathcal{S}_{\text{No-CE}}(q)$ with $\mathcal{S}_{\text{CE}}(q)$ across the full benchmark ($N = 1{,}700$). Because queries, candidate pools, generator architecture, prompts, and decoding parameters are held strictly invariant, differences in generation accuracy reflect the true causal effect of the reranking intervention under this experimental protocol.
-
-\paragraph{Tiers 2 and 3: Pre-Reranking Conditioning Strata.}
-Tiers 2 and 3 stratify the benchmark by pre-reranking baseline attributes: candidate pool completeness $\text{PoolComplete}(q)$ (Tier 2), question topology (Bridge vs. Comparison), and hop count (Tier 3). Because these variables are fixed prior to reranker execution, they represent valid pre-treatment conditioning covariates that define operational sub-populations.
-
-\paragraph{Tier 4: Post-Reranking Observational Decompositions.}
-In contrast, the transition categories (Tier 4) and context-change categories depend directly upon the post-reranking outcome $\mathcal{S}_{\text{CE}}(q)$. They are observational decompositions conditional on observed document movements across the context boundary, not randomized treatment arms. Consequently, transition categories explain \textit{where} and \textit{why} accuracy changes manifested—isolating the asymmetric payoffs of promotion versus demotion—but must not be interpreted as pre-treatment causal effect modifiers.
+To keep causal claims distinct from post-hoc descriptions, we organize our analyses into four conditioning tiers. Tier 1 tests the overall paired intervention across all $N = 1{,}700$ queries, where holding candidate pools, prompts, and decoding fixed isolates the causal effect of cross-encoder selection. Tiers 2 and 3 condition on pre-treatment covariates fixed before reranking: candidate-pool completeness $\text{PoolComplete}(q)$ (Tier 2), question topology (Bridge vs.\ Comparison), and supporting-fact hop count (Tier 3). Because these attributes do not depend on cross-encoder scores, within-stratum paired differences estimate valid subgroup treatment effects. In contrast, Tier 4 groups queries by post-reranking outcomes—the five transition categories and three context-change categories—which depend on $\mathcal{S}_{\text{CE}}(q)$. These post-reranking strata are observational decompositions that show where gains and losses occur across the top-$5$ boundary, not pre-treatment causal modifiers.

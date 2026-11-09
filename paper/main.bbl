@@ -1,9 +1,14 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Asai et~al.(2024)Asai, Wu, Wang, Sil, and Hajishirzi]{asai2024selfrag}
+Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi.
+\newblock {Self-RAG}: Learning to Retrieve, Generate, and Critique through Self-Reflection.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
 
 \bibitem[Cuconasu et~al.(2024)Cuconasu, Trappolini, Siciliano, Filice, Campagnano, Maarek, Tonellotto, and Silvestri]{cuconasu2024power}
 Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare Campagnano, Yoelle Maarek, Nicola Tonellotto, and Fabrizio Silvestri.
@@ -25,15 +30,35 @@ Michael Glass, Gaetano Rossiello, Md Faisal Mahbub Chowdhury, Ankita Naik, Pengs
 \newblock {Re2G}: Retrieve, Rerank, Generate.
 \newblock In \emph{Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)}, pages 2701--2715, 2022. Association for Computational Linguistics.
 
+\bibitem[Guu et~al.(2020)Guu, Lee, Tung, Pasupat, and Chang]{guu2020retrieval}
+Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, and Ming-Wei Chang.
+\newblock {REALM}: Retrieval-Augmented Language Model Pre-Training.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning (ICML)}, volume~119, pages 3929--3938, 2020. PMLR.
+
 \bibitem[Holm(1979)]{holm1979simple}
 Sture Holm.
 \newblock A Simple Sequentially Rejective Multiple Test Procedure.
 \newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
 
+\bibitem[Izacard and Grave(2021)]{izacard2021leveraging}
+Gautier Izacard and Edouard Grave.
+\newblock Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering.
+\newblock In \emph{Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics (EACL)}, pages 874--880, 2021. Association for Computational Linguistics.
+
+\bibitem[Jiang et~al.(2023)Jiang, Xu, Gao, Sun, Liu, Dwivedi-Yu, Yang, Callan, and Neubig]{jiang2023active}
+Zhengbao Jiang, Frank F. Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, and Graham Neubig.
+\newblock Active Retrieval Augmented Generation.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 7969--7992, 2023. Association for Computational Linguistics.
+
 \bibitem[Karpukhin et~al.(2020)Karpukhin, Oguz, Min, Lewis, Wu, Edunov, Chen, and Yih]{karpukhin2020dense}
 Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih.
 \newblock Dense Passage Retrieval for Open-Domain Question Answering.
 \newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 6769--6781, 2020. Association for Computational Linguistics.
+
+\bibitem[Khattab and Zaharia(2020)]{khattab2020colbert}
+Omar Khattab and Matei Zaharia.
+\newblock {ColBERT}: Efficient and Effective Passage Search via Contextualized Late Interaction over {BERT}.
+\newblock In \emph{Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)}, pages 39--48, 2020. ACM.
 
 \bibitem[Levy et~al.(2026)Levy, Shlomov, and Choshen]{levy2026lasagna}
 Ido Levy, Segev Shlomov, and Leshem Choshen.
@@ -60,10 +85,20 @@ Rodrigo Nogueira and Kyunghyun Cho.
 \newblock Passage Re-ranking with {BERT}.
 \newblock \emph{arXiv preprint arXiv:1901.04085}, 2019.
 
+\bibitem[Nogueira et~al.(2020)Nogueira, Jiang, Pradeep, and Lin]{nogueira2020document}
+Rodrigo Nogueira, Zhiying Jiang, Ronak Pradeep, and Jimmy Lin.
+\newblock Document Ranking with a Pretrained Sequence-to-Sequence Model.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2020}, pages 708--718, 2020. Association for Computational Linguistics.
+
 \bibitem[Pratt(1959)]{pratt1959remarks}
 John W. Pratt.
 \newblock Remarks on Zeros and Ties in the {Wilcoxon} Signed Rank Procedures.
 \newblock \emph{Journal of the American Statistical Association (JASA)}, 54\penalty0 (287):\penalty0 655--667, 1959.
+
+\bibitem[Press et~al.(2023)Press, Zhang, Min, Schmidt, Smith, and Lewis]{press2023measuring}
+Ofir Press, Muru Zhang, Sewon Min, Ludwig Schmidt, Noah A. Smith, and Mike Lewis.
+\newblock Measuring and Narrowing the Compositionality Gap in Language Models.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2023}, pages 5687--5711, 2023. Association for Computational Linguistics.
 
 \bibitem[Robertson and Zaragoza(2009)]{robertson2009probabilistic}
 Stephen Robertson and Hugo Zaragoza.
@@ -75,19 +110,49 @@ Rahul Seetharaman, Aman Bansal, Hamed Zamani, and Kaustubh D. Dhol{\'e}.
 \newblock Scaling Laws for Cross-Encoder Reranking.
 \newblock \emph{arXiv preprint arXiv:2603.04816}, 2026.
 
+\bibitem[Shi et~al.(2023)Shi, Chen, Misra, Scales, Dohan, Chi, Sch{\"a}rli, and Zhou]{shi2023large}
+Freda Shi, Xinyun Chen, Kanishka Misra, Nathan Scales, David Dohan, Ed H. Chi, Nathanael Sch{\"a}rli, and Denny Zhou.
+\newblock Large Language Models Can Be Easily Distracted by Irrelevant Context.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine Learning (ICML)}, volume~202, pages 31210--31227, 2023. PMLR.
+
+\bibitem[Sun et~al.(2023)Sun, Yan, Ma, Wang, Ren, Chen, Yin, and Ren]{sun2023chatgpt}
+Weiwei Sun, Lingyong Yan, Xinyu Ma, Shuaiqiang Wang, Pengjie Ren, Zhumin Chen, Dawei Yin, and Zhaochun Ren.
+\newblock Is {ChatGPT} Good at Search? Investigating Large Language Models as Re-Ranking Agents.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 14918--14937, 2023. Association for Computational Linguistics.
+
 \bibitem[Thakur et~al.(2021)Thakur, Reimers, R{\"u}ckl{\'e}, Srivastava, and Gurevych]{thakur2021beir}
 Nandan Thakur, Nils Reimers, Andreas R{\"u}ckl{\'e}, Abhishek Srivastava, and Iryna Gurevych.
 \newblock {BEIR}: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.
 \newblock In \emph{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS)}, volume~1, 2021.
+
+\bibitem[Trivedi et~al.(2023)Trivedi, Balasubramanian, Khot, and Sabharwal]{trivedi2023interleaving}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)}, pages 10014--10037, 2023. Association for Computational Linguistics.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le, and Zhou]{wei2022chain}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc V. Le, and Denny Zhou.
+\newblock Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~35, pages 24824--24837, 2022.
 
 \bibitem[Xiong et~al.(2021)Xiong, Li, Iyer, Du, Lewis, Wang, Mehdad, Yih, Riedel, Kiela, and Oguz]{xiong2021answering}
 Wenhan Xiong, Xiang Lorraine Li, Srini Iyer, Jingfei Du, Patrick Lewis, William Yang Wang, Yashar Mehdad, Wen-tau Yih, Sebastian Riedel, Douwe Kiela, and Barlas Oguz.
 \newblock Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval.
 \newblock In \emph{International Conference on Learning Representations (ICLR)}, 2021.
 
+\bibitem[Yan et~al.(2024)Yan, Gu, Zhu, and Ling]{yan2024corrective}
+Shi-Qi Yan, Jia-Chen Gu, Yun Zhu, and Zhen-Hua Ling.
+\newblock Corrective Retrieval Augmented Generation.
+\newblock \emph{arXiv preprint arXiv:2401.15884}, 2024.
+
 \bibitem[Yang et~al.(2018)Yang, Qi, Zhang, Bengio, Cohen, Salakhutdinov, and Manning]{yang2018hotpotqa}
 Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov, and Christopher D. Manning.
 \newblock {HotpotQA}: A Dataset for Diverse, Explainable Multi-Hop Question Answering.
 \newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 2369--2380, 2018. Association for Computational Linguistics.
+
+\bibitem[Yoran et~al.(2024)Yoran, Wolfson, Ram, and Berant]{yoran2024making}
+Ori Yoran, Tomer Wolfson, Ori Ram, and Jonathan Berant.
+\newblock Making Retrieval-Augmented Language Models Robust to Irrelevant Context.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
 
 \end{thebibliography}

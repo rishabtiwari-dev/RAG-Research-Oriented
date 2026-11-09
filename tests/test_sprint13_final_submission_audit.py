@@ -84,20 +84,42 @@ def _strip_comments(text: str) -> str:
 # TASK 1: Exhaustive Duplicate-Passage & Editorial Audit
 # ============================================================================
 def test_task1_zero_duplicate_passages_and_editorial_polish():
+    s1 = (SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8")
+    assert "\\includegraphics[width=0.95\\textwidth]{figures/fig1_experimental_pipeline_and_taxonomy.pdf}" in s1
+
     s3 = (SECTIONS_DIR / "03_problem_formulation.tex").read_text(encoding="utf-8")
-    assert s3.count("Both context sets $\\mathcal{S}_{\\text{No-CE}}(q)$ and $\\mathcal{S}_{\\text{CE}}(q)$ are formatted") == 1
-    assert "(Figure~\\ref{fig:pipeline})" in s3
+    assert "Figure~\\ref{fig:pipeline}" in s3
+    assert "\\subsection{Pre-Reranking Conditioning vs.\\ Post-Reranking Decomposition}" in s3
 
     s4 = (SECTIONS_DIR / "04_experimental_setup.tex").read_text(encoding="utf-8")
-    assert s4.count("\\item \\textbf{Confidence Intervals:}") == 1
     assert "\\texttt{numpy.random.default\\_rng(42)}" in s4
     assert "\\approx \\pm 0.05$ percentage points" in s4
-    assert s4.count("\\item Prompt tokens:") == 1
-    assert "$2{,}455{,}785$ (mean $722.29 \\pm 162.22$)" in s4
+    assert "$2{,}455{,}785$ prompt tokens (mean $722.29 \\pm 162.22$)" in s4
 
     s6 = (SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8")
     assert s6.count("Table~\\ref{tab:telemetry_and_truncation} and Figure~\\ref{fig:thinking_tokens} summarize generation telemetry") == 1
     assert s6.count("The Exploratory Pilot ($N = 50$, $100$ branches) used \\texttt{max\\_output\\_tokens} $= 128$") == 1
+    assert "\\subsection{Why Bridge Queries Underperform Comparison Queries}" in s6
+
+    # Verify across the entire paper only two list environments exist: (a) 3 contribution bullets in Sec 1, (b) 5 transition definitions in Sec 3.3
+    for sec in ALL_SECTIONS:
+        sec_clean = _strip_comments((SECTIONS_DIR / sec).read_text(encoding="utf-8"))
+        lists = re.findall(r"\\begin\{(itemize|enumerate)\}", sec_clean)
+        if sec == "01_introduction.tex":
+            assert lists == ["itemize"], f"Expected exactly 1 itemize in {sec}, got {lists}"
+        elif sec == "03_problem_formulation.tex":
+            assert lists == ["enumerate"], f"Expected exactly 1 enumerate in {sec}, got {lists}"
+        else:
+            assert lists == [], f"Forbidden bullet/numbered list {lists} in {sec}"
+
+    # Verify zero underscore code names inside \textsc{...} across all 8 sections and Tables 3 & 5
+    for fpath in [SECTIONS_DIR / s for s in ALL_SECTIONS] + [
+        TABLES_DIR / "table3_transition_categories.tex",
+        TABLES_DIR / "table5_context_change.tex",
+    ]:
+        txt = _strip_comments(fpath.read_text(encoding="utf-8"))
+        for sc in re.findall(r"\\textsc\{([^}]*)\}", txt):
+            assert "_" not in sc, f"Underscore code name \\textsc{{{sc}}} found in {fpath.name}"
 
     # Verify zero duplicate multi-sentence paragraphs across all 8 sections
     seen_paragraphs = set()
@@ -151,9 +173,11 @@ def test_task2_withdrawn_preprint_removed_and_bibliography_verified():
 
     s1 = (SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8")
     s2 = (SECTIONS_DIR / "02_related_work.tex").read_text(encoding="utf-8")
+    s6 = (SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8")
     assert "xiong2021answering" in s1
     assert "xiong2021answering" in s2
-    assert "27.73\\%" in s2 and "4.08\\%" in s2 and "53.60\\%" in s2 and "0.00\\%" in s2
+    assert "xiong2021answering" in s6
+    assert "27.73\\%" in s6 and "4.08\\%" in s6 and "53.60\\%" in s6 and "0.00\\%" in s6
 
     # 3. Exact metadata for levy2026lasagna and seetharaman2026scaling in references.bib (zero 'and others')
     assert "and others" not in bib_text, "references.bib must not truncate author rosters with 'and others'"
@@ -411,13 +435,11 @@ def test_task5_6_tables_digests_submission_archive_and_audit_reports():
         assert len(re.findall(r"\\begin\{tabular\*?\}", t_text)) == 1, f"{tname} must have exactly 1 tabular block per float"
         assert len(re.findall(r"\\end\{tabular\*?\}", t_text)) == 1, f"{tname} must have exactly 1 \\end{{tabular}} per float"
 
-    # 1b. Verify Fix 2 (gemini-2.5-flash / gemini-3.8-flash alias transparency), Fix 3 (pooled dev_distractor 66,576 / 18,005),
+    # 1b. Verify Fix 2 (gemini-2.5-flash with footnote alias in Sec 4), Fix 3 (pooled dev_distractor 66,576 / 18,005),
     #     Fix 4 (arXiv-compliant \author block), Fix 5 (single-metric vs joint p_HB reconciliation), and Fix 6 (analytical depth)
     main_txt = MAIN_TEX.read_text(encoding="utf-8")
     assert "Independent Researcher" in main_txt and "Pune, Maharashtra, India" in main_txt
     assert "rishi250111256@gmail.com" in main_txt
-    assert "gemini-2.5-flash" in main_txt or "Gemini 2.5 Flash" in main_txt
-    assert "gemini-3.8-flash" in main_txt
 
     s1 = (SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8")
     s3 = (SECTIONS_DIR / "03_problem_formulation.tex").read_text(encoding="utf-8")
@@ -430,35 +452,31 @@ def test_task5_6_tables_digests_submission_archive_and_audit_reports():
     t3 = (TABLES_DIR / "table3_transition_categories.tex").read_text(encoding="utf-8")
     t6 = (TABLES_DIR / "table6_telemetry_and_truncation.tex").read_text(encoding="utf-8")
 
-    for doc in (s1, s4, t6):
-        assert "gemini-2.5-flash" in doc and "gemini-3.8-flash" in doc
+    for doc in (s1, s4, s5, s7, s8, t6):
+        assert "gemini-2.5-flash" in doc
+    for doc in (s4, t6):
+        assert "gemini-3.8-flash" in doc
 
     for doc in (s3, s4):
         assert "66{,}576" in doc and "18{,}005" in doc and "7{,}405" in doc and "dev\\_fullwiki" in doc
 
-    for doc in (s1, s5, s7, s8, t2, t3):
+    for doc in (s5, s7, s8, t2, t3):
         assert "0.0340" in doc and "0.0680" in doc
-    for doc in (s1, s5, s7, s8, t3):
+    for doc in (s5, s7, s8, t3):
         assert "0.0308" in doc and "0.0617" in doc
 
     assert "cross-document attention" in s6 and "cross-document attention" in s7
     assert "selective reranking" in s6
 
-    # 2. All 11 frozen artifacts + final_manuscript_stats_v1.json + 4 digests in 08_conclusion.tex match live disk SHA-256
+    # 2. All 11 frozen artifacts + final_manuscript_stats_v1.json match live disk SHA-256
     inv = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
     assert len(inv["artifacts"]) == 11
-    digests_by_role = {}
     for art in inv["artifacts"]:
         disk_sha = hashlib.sha256((REPO_ROOT / art["relative_path"]).read_bytes()).hexdigest()
         assert disk_sha == art["sha256"], f"SHA-256 mismatch on {art['relative_path']}"
-        digests_by_role[art["artifact_role"]] = disk_sha
 
     stats_sha = hashlib.sha256(STATS_PATH.read_bytes()).hexdigest()
     assert stats_sha == "1a6187ae70a6a330c0eaa5286210032a4c8e99fdf25bb6b46e289d64b4e43e68"
-
-    s8 = (SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8")
-    for role in ("confirmatory_manifest", "confirmatory_run_config", "confirmatory_evaluation_records", "confirmatory_transition_records"):
-        assert digests_by_role[role] in s8, f"Missing physical SHA-256 for {role} in 08_conclusion.tex"
 
     # 3. Verify paper/arxiv_submission_package.zip exists and contains all 23 required files (including main.bbl)
     assert ARCHIVE_ZIP.exists() and ARCHIVE_ZIP.stat().st_size > 500_000
@@ -527,19 +545,19 @@ def test_sprint13_2_tie_decomposition_wording_and_independent_audit():
     assert boundary_net == 158 - 14 == 144
     assert boundary_net + (static_wins - static_losses) == 138
 
-    # Verify prose in 01, 02, 06, and sprint12_literature_comparison_matrix.md states exact tie arithmetic
+    # Verify prose in 06 and sprint12_literature_comparison_matrix.md states exact tie arithmetic
     s1 = (SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8")
-    s2 = (SECTIONS_DIR / "02_related_work.tex").read_text(encoding="utf-8")
     s6 = (SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8")
     matrix_md = LIT_MATRIX_MD.read_text(encoding="utf-8")
 
-    for doc in (s1, s2, s6, matrix_md):
+    assert "95.5\\%" in s1 and "86.1\\%" in s1
+    for doc in (s6, matrix_md):
         for tok in ("75.65\\%", "1{,}286", "1{,}228", "24.35\\%", "414", "236", "1{,}464", "86.12\\%"):
             assert tok in doc, f"Missing exact tie-decomposition token {tok!r}"
 
     # 2. Verify precision wording refinements in 04_experimental_setup.tex
     s4 = (SECTIONS_DIR / "04_experimental_setup.tex").read_text(encoding="utf-8")
-    assert "The model scores each of the $20$ candidate documents independently via joint query--passage cross-attention" in s4
+    assert "scores each of the $20$ candidate documents independently via joint query--passage cross-attention" in s4
     assert "The model scores all $20$ candidate documents jointly with the query" not in s4
     assert "Decoding uses fixed greedy parameters ($T = 0.0$, $\\text{top\\_p} = 1.0$) to eliminate decoding-time sampling variance" in s4
     assert "Decoding is strictly greedy ($T = 0.0$, $\\text{top\\_p} = 1.0$) to guarantee determinism and reproducibility" not in s4
@@ -553,8 +571,8 @@ def test_sprint13_2_tie_decomposition_wording_and_independent_audit():
     bib_text = BIB_FILE.read_text(encoding="utf-8")
     assert "and others" not in bib_text
     bib_entries = re.findall(r"@\w+\{\s*([^,\s]+)\s*,(.*?)\n\}", bib_text, re.DOTALL)
-    assert len(bib_entries) == 17
-    assert len({k for k, _ in bib_entries}) == 17
+    assert len(bib_entries) == 30
+    assert len({k for k, _ in bib_entries}) == 30
     for key, body in bib_entries:
         fields = [m.group(1).lower() for m in re.finditer(r"^\s*([a-zA-Z]+)\s*=", body, re.MULTILINE)]
         assert len(fields) == len(set(fields)), f"Duplicate BibTeX field in {key}: {fields}"
@@ -567,7 +585,7 @@ def test_sprint13_2_tie_decomposition_wording_and_independent_audit():
     assert "2.65 \\times 10^{-20}" in t2 and "5.30 \\times 10^{-20}" in t2
     s5 = (SECTIONS_DIR / "05_empirical_results.tex").read_text(encoding="utf-8")
     s8 = (SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8")
-    for doc in (MAIN_TEX.read_text(encoding="utf-8"), s1, s5, s8):
+    for doc in (s5, s8):
         assert "5.30 \\times 10^{-20}" in doc
 
     # Verify ZIP byte size and SHA-256 in audit reports
@@ -588,15 +606,15 @@ def test_sprint13_2_tie_decomposition_wording_and_independent_audit():
 def test_sprint13_3_final_6_point_punch_list():
     import pymupdf
 
-    # 1. paper/main.bbl exists on disk AND inside paper/arxiv_submission_package.zip (23 files) with all 17 \bibitem keys
+    # 1. paper/main.bbl exists on disk AND inside paper/arxiv_submission_package.zip (23 files) with all 30 \bibitem keys
     bbl_path = PAPER_DIR / "main.bbl"
     assert bbl_path.exists() and bbl_path.stat().st_size > 1000
     bbl_text = bbl_path.read_text(encoding="utf-8")
-    assert "\\begin{thebibliography}{17}" in bbl_text
+    assert "\\begin{thebibliography}{30}" in bbl_text
     assert "\\end{thebibliography}" in bbl_text
     bib_text = BIB_FILE.read_text(encoding="utf-8")
     bib_keys = set(re.findall(r"@\w+\{\s*([^,\s]+)\s*,", bib_text))
-    assert len(bib_keys) == 17
+    assert len(bib_keys) == 30
     bbl_keys = set(re.findall(r"\\bibitem\[[^\]]*\]\{([^}]+)\}", bbl_text))
     assert bbl_keys == bib_keys
 
@@ -606,7 +624,7 @@ def test_sprint13_3_final_6_point_punch_list():
         assert "main.bbl" in names
         assert zf.read("main.bbl").decode("utf-8") == bbl_text.replace("\r\n", "\n")
 
-    # 2. Abstract in paper/main.tex is < 1,750 characters in both raw LaTeX and plain text, without run_config.json or 0.075
+    # 2. Abstract in paper/main.tex is crisp (~120 words, < 1,000 characters), plain-English, and clutter-free
     main_txt = MAIN_TEX.read_text(encoding="utf-8")
     m_abs = re.search(r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}", main_txt, re.DOTALL)
     assert m_abs is not None
@@ -615,11 +633,11 @@ def test_sprint13_3_final_6_point_punch_list():
     plain_abstract = re.sub(r"\\[a-zA-Z]+", "", plain_abstract)
     plain_abstract = re.sub(r"[{}$]", "", plain_abstract)
     plain_abstract = " ".join(plain_abstract.split())
-    assert len(raw_abstract) < 1750, f"Raw LaTeX abstract length {len(raw_abstract)} >= 1750"
-    assert len(plain_abstract) < 1750, f"Plain-text abstract length {len(plain_abstract)} >= 1750"
+    assert len(raw_abstract) < 1200, f"Raw LaTeX abstract length {len(raw_abstract)} >= 1200"
+    assert len(plain_abstract) < 1200, f"Plain-text abstract length {len(plain_abstract)} >= 1200"
     assert "run_config.json" not in raw_abstract and "run\\_config.json" not in raw_abstract
     assert "0.075" not in raw_abstract
-    assert "Google Gemini 2.5 Flash thinking model, logged under harness identifier \\texttt{gemini-3.8-flash}" in raw_abstract
+    assert "gemini-3.8-flash" not in raw_abstract
     assert "\\texttt{rishi250111256@gmail.com}" in main_txt
     assert "% EDIT AUTHOR EMAIL HERE" not in main_txt
 
@@ -647,26 +665,20 @@ def test_sprint13_3_final_6_point_punch_list():
 
 
 # ============================================================================
-# SPRINT 13.4: Visual PDF Typesetting Overflows Caught in Overleaf Compilation
+# SPRINT 13.4 & 14: Clean Typesetting, Zero Hex Dumps, & Figure 1 on Page 2
 # ============================================================================
 def test_sprint13_4_overleaf_pdf_typesetting_overflow_fixes():
     # (a) \usepackage{seqsplit} is in paper/main.tex
     main_txt = _strip_comments(MAIN_TEX.read_text(encoding="utf-8"))
     assert "\\usepackage{seqsplit}" in main_txt
 
-    # (b) All 64-char hex strings in 04_experimental_setup.tex and 08_conclusion.tex use \seqsplit
+    # (b) Zero raw 64-char SHA-256 hex dumps in 04_experimental_setup.tex and 08_conclusion.tex
     s4 = _strip_comments((SECTIONS_DIR / "04_experimental_setup.tex").read_text(encoding="utf-8"))
     s8 = _strip_comments((SECTIONS_DIR / "08_conclusion.tex").read_text(encoding="utf-8"))
-    s4_hex = re.findall(r"[0-9a-f]{64}", s4)
-    s8_hex = re.findall(r"[0-9a-f]{64}", s8)
-    assert len(s4_hex) == 4
-    assert len(s8_hex) == 6
-    for h in s4_hex:
-        assert f"\\texttt{{\\seqsplit{{{h}}}}}" in s4, f"Unwrapped 64-char hex {h} in 04_experimental_setup.tex"
-    for h in s8_hex:
-        assert f"\\texttt{{\\seqsplit{{{h}}}}}" in s8, f"Unwrapped 64-char hex {h} in 08_conclusion.tex"
+    assert re.findall(r"[0-9a-f]{64}", s4) == []
+    assert re.findall(r"[0-9a-f]{64}", s8) == []
 
-    # (c) Equation (7) in 03_problem_formulation.tex uses \begin{aligned} across 3 compact lines
+    # (c) Equation (7) in 03_problem_formulation.tex uses \begin{aligned} across 4 compact lines with clean labels
     s3 = _strip_comments((SECTIONS_DIR / "03_problem_formulation.tex").read_text(encoding="utf-8"))
     eq7_match = re.search(
         r"\\begin\{equation\}\s*\\begin\{aligned\}(.*?)\\end\{aligned\}\s*\\end\{equation\}",
@@ -675,15 +687,18 @@ def test_sprint13_4_overleaf_pdf_typesetting_overflow_fixes():
     )
     assert eq7_match is not None, "Equation (7) in 03_problem_formulation.tex must use \\begin{equation}\\begin{aligned}"
     eq7_body = eq7_match.group(1).strip()
-    assert "\\textsc{Promoted}" in eq7_body and "380 + 566 + 131 + 34 + 589 = 1{,}700." in eq7_body
+    assert "\\textsc{Promoted}" in eq7_body and "\\textsc{Already Saturated}" in eq7_body
+    assert "380 + 566 + 131 + 34 + 589 = 1{,}700." in eq7_body
     eq7_lines = [ln.strip() for ln in eq7_body.splitlines() if ln.strip()]
-    assert len(eq7_lines) in (3, 4), f"Equation (7) aligned block should have 3 compact lines, got {len(eq7_lines)}"
+    assert len(eq7_lines) in (3, 4), f"Equation (7) aligned block should have 3-4 compact lines, got {len(eq7_lines)}"
 
-    # (d) All 6 figures (fig1-fig6) use \begin{figure*}[t] and \end{figure*}
+    # (d) All 6 figures (fig1-fig6) use \begin{figure*}[t] and \end{figure*}, with Figure 1 in 01_introduction.tex
     all_sec_txt = "\n".join(_strip_comments((SECTIONS_DIR / s).read_text(encoding="utf-8")) for s in ALL_SECTIONS)
     assert len(re.findall(r"\\begin\{figure\*\}\[t\]", all_sec_txt)) == 6
     assert len(re.findall(r"\\end\{figure\*\}", all_sec_txt)) == 6
     assert "\\begin{figure}" not in all_sec_txt and "\\end{figure}" not in all_sec_txt
+    s1 = _strip_comments((SECTIONS_DIR / "01_introduction.tex").read_text(encoding="utf-8"))
+    assert "\\includegraphics[width=0.95\\textwidth]{figures/fig1_experimental_pipeline_and_taxonomy.pdf}" in s1
     s6 = _strip_comments((SECTIONS_DIR / "06_mechanistic_and_truncation_analysis.tex").read_text(encoding="utf-8"))
     assert "\\includegraphics[width=0.9\\textwidth]{figures/fig6_thinking_token_starvation_distribution.pdf}" in s6
 

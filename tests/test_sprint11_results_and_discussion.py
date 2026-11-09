@@ -97,12 +97,14 @@ def test_all_six_tables_input_exactly_once():
 
 
 def test_figures_referenced_exist():
+    s1 = read("01_introduction.tex")
+    figs_s1 = re.findall(r"\\includegraphics\[[^\]]*\]\{(figures/[^}]+)\}", s1)
+    assert figs_s1 == ["figures/fig1_experimental_pipeline_and_taxonomy.pdf"]
     combined_new = "".join(read(n) for n in NEW_SECTIONS)
     figs_new = re.findall(r"\\includegraphics\[[^\]]*\]\{(figures/[^}]+)\}", combined_new)
     assert len(figs_new) == 5  # Figures 2-6 in Sections 05-06
-    combined_all = "".join(read(n) for n in ALL_SECTIONS)
-    figs_all = re.findall(r"\\includegraphics\[[^\]]*\]\{(figures/[^}]+)\}", combined_all)
-    assert len(figs_all) == 6  # Figures 1-6 across Sections 03-07
+    figs_all = figs_s1 + figs_new
+    assert len(figs_all) == 6  # Figures 1-6 across Sections 01, 05, 06
     for f in figs_all:
         assert (REPO_ROOT / "paper" / f).exists(), f
 
@@ -110,7 +112,7 @@ def test_figures_referenced_exist():
 def test_all_table_and_figure_refs_resolve():
     labels = set()
     refs = set()
-    for p in sorted(TABLES_DIR.glob("*.tex")) + [SECTIONS_DIR / n for n in ALL_SECTIONS]:
+    for p in sorted(TABLES_DIR.glob("*.tex")) + sorted(SECTIONS_DIR.glob("*.tex")):
         text = strip_comments(p.read_text(encoding="utf-8"))
         labels.update(re.findall(r"\\label\{([^}]+)\}", text))
         refs.update(re.findall(r"\\ref\{([^}]+)\}", text))
